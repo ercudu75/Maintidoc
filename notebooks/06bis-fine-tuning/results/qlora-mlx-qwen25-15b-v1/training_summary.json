@@ -1,0 +1,10 @@
+{
+  "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+  "bits": 4,
+  "steps": 30,
+  "trainable_parameters": 1089536,
+  "seconds": 123.39908908301732,
+  "peak_mlx_gib": 1.877459641546011,
+  "complete": true
+}

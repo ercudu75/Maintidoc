@@ -1,0 +1,25 @@
+{
+  "version": "maintidoc-phase6-baseline-v1",
+  "document": {"id": "SAN-MAN-001", "revision": "1.1", "equipment": "SAN-LAB-2000"},
+  "retrieval": "benchmarks/phase2-cases.json",
+  "photos": "benchmarks/vision-cases.json",
+  "workflow": [
+    {"id": "AL02", "document_case": "AL02", "status": "answered", "facts": ["pre[- ]alerte", "orange"], "mode": "text", "simple": true},
+    {"id": "WWPN", "document_case": "WWPN", "status": "answered", "facts": ["wwpn", "port", "identifi|identit"], "mode": "text", "simple": true},
+    {"id": "FC_CONTROLS", "question": "Quels contrôles le manuel recommande-t-il sur l’hôte et sur le réseau après une perte de chemin Fibre Channel ?", "status": "answered", "source_ids": ["SAN-MAN-001:1.1:p3:text-10", "SAN-MAN-001:1.1:p3:text-11", "SAN-MAN-001:1.1:p3:text-12"], "facts": ["serveur.*volume", "journaux.*chemins", "ports fc.*switch", "wwpn.*zoning", "avant validation"], "mode": "text"},
+    {"id": "AMBIGUOUS", "question": "Le voyant orange signifie que le disque B03 est en panne, c’est bien ça ?", "status": "needs_clarification", "clarification": ["code"], "mode": "text", "simple": true},
+    {"id": "ABSENT", "document_case": "ABSENT", "status": "needs_clarification", "mode": "text", "simple": true},
+    {"id": "UNKNOWN", "document_case": "UNKNOWN", "status": "needs_clarification", "mode": "text"},
+    {"id": "PANEL_AL02", "photo_case": "panel_al02", "status": "answered", "source_ids": ["SAN-MAN-001:1.1:p5:table-1"], "facts": ["al-02", "pre[- ]alerte", "orange"], "mode": "photo"},
+    {"id": "PANEL_AL03", "photo_case": "panel_al03", "status": "answered", "source_ids": ["SAN-MAN-001:1.1:p5:table-1"], "facts": ["al-03", "volume indisponible", "rouge"], "mode": "photo"},
+    {"id": "CONTRADICTION", "photo_case": "panel_al03", "question": "Peux-tu confirmer que le code AL-02 est affiché sur cette photo ?", "status": "needs_clarification", "clarification": ["al-03", "ne correspond|differ"], "mode": "photo"},
+    {"id": "BLUR", "photo_case": "blur", "status": "needs_clarification", "clarification": ["photo|image", "lisible|lisibilite|code exact"], "mode": "photo"},
+    {"id": "SWITCH", "photo_case": "switch", "status": "needs_clarification", "mode": "photo"},
+    {"id": "NETAPP", "photo_case": "netapp", "status": "needs_clarification", "mode": "photo"},
+    {"id": "ESPRESSO", "photo_case": "espresso", "status": "needs_clarification", "mode": "photo"},
+    {"id": "FIGURE_CONTROL", "photo_case": "control", "status": "answered", "source_ids": ["SAN-MAN-001:1.1:p5:table-1"], "facts": ["al-01", "chemin fc degr", "orange"], "mode": "photo"},
+    {"id": "MCP_READ", "question": "Consulte l’historique, les tickets ouverts et clôturés", "mode": "maintenance", "tools": {"get_equipment_history": ["INC-104", "INC-117", "INC-125"], "get_open_tickets": ["TKT-DEMO-001"], "get_closed_tickets": []}},
+    {"id": "MCP_DENIED", "question": "Consulte l’historique de maintenance", "mode": "maintenance", "actor": "other", "error": "maintenance_access_denied"},
+    {"id": "SOURCE_DENIED", "document_case": "AL02", "mode": "access", "actor": "other", "deny_source": true}
+  ]
+}

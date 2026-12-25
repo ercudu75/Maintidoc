@@ -1,0 +1,59 @@
+pair_id,question,passage,label
+84913a3c24452212152e2823,Que signifie le voyant orange ?,"Protection donnees
+Groupe de disques protege ; details RAID non specifies",
+8cb9ac5bd4ded7fe98c10731,Que signifie AL-99 ?,"Champ | Valeur pedagogique
+Equipement | SAN-LAB 2000 (fictif)
+Controleurs | A et B, haute disponibilite conceptuelle
+Connectivite | 2 fabrics FC A/B ; zoning et LUN masking
+Protection donnees | Groupe de disques protege ; details RAID non specifies
+Supervision | Etat controleurs, disques, ports, chemins et capacite
+Exclusions | Aucune instruction de remplacement a chaud ni modification de zoning en production",
+873d8b615eef366581e0349d,Que signifie HBA ?,"Champ | Exemple
+Equipment ID | SAN-LAB-2000
+Titre | Alerte AL-01 sur fabric A
+Description | Chemin FC degrade sur HBA1, recurrence a verifier
+Preuves | ALARM-TAB-01, FIG-02, INC-104
+Statut | Brouillon - approbation requise",
+a4f80d6613e94c15e358a87c,Quel incident indiquait une capacité à 88 % ?,"Ticket | Date | Actif | Observation / suite
+INC-104 | 2026-09-18 | Fabric A | Perte temporaire de chemin HBA1 ; surveillance
+INC-117 | 2026-10-02 | Disque B03 | Pre-alerte ; examen du groupe de protection
+INC-125 | 2026-10-20 | Volume VOL-DB | Capacite a 88 % ; analyse de tendance
+INC-130 | 2026-10-25 | Controleur B | Evenement non reproductible ; suivi",
+af620904c3da4bb15bfc25d0,Que signifie AL-99 ?,"Element | Symptome possible | Verification documentaire
+Controleur A/B | Degrade ou indisponible | Statut, journaux, etat HA
+Enceinte | Perte de liaison | Inventaire et alertes de connexion
+Disque Bxx | Defaut ou pre-alerte | ID exact, groupe, reconstruction
+Volume LUN | Saturation / latence | Capacite, IOPS, latence, alertes",
+4c94c0969e37ee43b2ca53e9,Que signifie AL-99 ?,"AL-00
+Vert
+Etat nominal declare
+Aucune action preventive imposee",
+0379646d1c5a1de73aca8c76,Que signifie le code AL-00 ?,"AL-03
+Rouge
+Volume indisponible
+Escalade prioritaire au responsable SAN",
+41c06a444c91d3f002f37f67,Que signifie HBA ?,"Terme | Definition / verification
+HBA | Carte de connexion FC cote hote ; etat du port et WWPN",
+38c103ee352ff0ae04df2fd8,Que signifie le code AL-01 ?,"Preuves
+ALARM-TAB-01, FIG-02, INC-104",
+588a8c3df046050578a87988,Que signifie le code AL-01 ?,"Code | Etat | Signification pour le simulateur | Reponse documentaire
+AL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02",
+af01029e14aa05679d56331f,Que signifie AL-99 ?,FIG-01 : schema logique. Les lignes illustrent des chemins de communication et non un cablage,
+3e0b476548446671e3fb7afe,Que signifie le code AL-00 ?,"AL-00
+Vert
+Etat nominal declare
+Aucune action preventive imposee",
+bcc1b4792dd220832e546821,Que signifie le voyant orange ?,"Code | Etat | Signification pour le simulateur | Reponse documentaire
+AL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02
+AL-02 | Orange | Disque en pre-alerte | Consulter FIG-03 et DISC-02
+AL-03 | Rouge | Volume indisponible | Escalade prioritaire au responsable SAN
+AL-04 | Orange | Capacite libre faible | Consulter tendances et politique capacite
+AL-00 | Vert | Etat nominal declare | Aucune action preventive imposee",
+42a95145340240417f775024,Où intervient le zoning ?,"Terme | Definition / verification
+Zoning | Regles de visibilite des ports dans une fabric",
+cb5a1f431c64f2f8138d4433,Que signifie le voyant orange ?,"AL-01
+Orange
+Chemin FC degrade
+Verifier DIAG-FC-01 et FIG-02",
+881fca538b9676389687bd12,Que signifie le voyant orange ?,"panneau, puis confronter ces elements aux documents autorises.",
+cfa36ffc062b27fba1844c20,Que signifie le voyant orange ?,logiques (LUN).,

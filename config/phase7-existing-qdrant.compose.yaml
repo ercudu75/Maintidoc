@@ -1,0 +1,10 @@
+# Keep the original Kiri network and Qdrant volume when starting Streamlit.
+networks:
+  default:
+    external: true
+    name: maintidoc-san_default
+
+volumes:
+  qdrant_storage:
+    external: true
+    name: maintidoc-san_qdrant_storage

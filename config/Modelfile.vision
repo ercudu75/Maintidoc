@@ -1,0 +1,6 @@
+# Reuse the installed 2B weights with Ollama's non-thinking vision renderer/parser.
+FROM qwen3-vl:2b
+RENDERER qwen3-vl-instruct
+PARSER qwen3-vl-instruct
+PARAMETER temperature 0
+PARAMETER num_ctx 4096

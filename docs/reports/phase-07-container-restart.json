@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "health_seconds": 3.976,
+  "before": {
+    "catalog.sqlite3": {
+      "integrity": "ok",
+      "rows": 468
+    },
+    "identity.sqlite3": {
+      "integrity": "ok",
+      "rows": 4
+    },
+    "maintenance-demo.sqlite3": {
+      "integrity": "ok",
+      "rows": 4
+    },
+    "workflow/workflow.sqlite3": {
+      "integrity": "ok",
+      "rows": 4
+    }
+  },
+  "after": {
+    "catalog.sqlite3": {
+      "integrity": "ok",
+      "rows": 468
+    },
+    "identity.sqlite3": {
+      "integrity": "ok",
+      "rows": 4
+    },
+    "maintenance-demo.sqlite3": {
+      "integrity": "ok",
+      "rows": 4
+    },
+    "workflow/workflow.sqlite3": {
+      "integrity": "ok",
+      "rows": 4
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "ready": false,
+  "checks": {
+    "qdrant": {
+      "ok": false,
+      "error": "ConnectError",
+      "seconds": 0.026
+    },
+    "ollama": {
+      "ok": true,
+      "version": "0.40.21",
+      "seconds": 0.005
+    },
+    "ollama_models": {
+      "ok": true,
+      "missing": [],
+      "installed": {
+        "qwen3:4b": {
+          "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "bytes": 2497293931
+        },
+        "maintidoc-qwen3-vl:2b": {
+          "digest": "e8c1f8a756378d8438cc540900517064d70892f003f1b9102de25aa9878e4a4d",
+          "bytes": 1889519330
+        }
+      },
+      "seconds": 0.021
+    },
+    "catalog": {
+      "ok": true,
+      "active_documents": 1
+    },
+    "tesseract": {
+      "ok": true
+    },
+    "streamlit": {
+      "ok": true,
+      "seconds": 0.006
+    }
+  }
+}

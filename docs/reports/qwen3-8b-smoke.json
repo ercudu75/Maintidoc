@@ -1,0 +1,122 @@
+{
+  "model": "qwen3:8b",
+  "question": "Que signifie le code AL-01 dans le manuel SAN-LAB 2000 ?",
+  "used_images": false,
+  "answer": {
+    "status": "answered",
+    "answer": "Le code AL-01 dans le manuel SAN-LAB 2000 signifie que le chemin Fibre Channel est dégradé.",
+    "citations": [
+      {
+        "id": "SAN-MAN-001:1.1:p5:text-5",
+        "page": 5
+      },
+      {
+        "id": "SAN-MAN-001:1.1:p5:table-1",
+        "page": 5
+      }
+    ],
+    "uncertainties": []
+  },
+  "citation_membership_passed": true,
+  "evidence_ids": [
+    "SAN-MAN-001:1.1:p1:text-1",
+    "SAN-MAN-001:1.1:p1:text-2",
+    "SAN-MAN-001:1.1:p1:text-3",
+    "SAN-MAN-001:1.1:p1:text-4",
+    "SAN-MAN-001:1.1:p1:text-5",
+    "SAN-MAN-001:1.1:p1:text-6",
+    "SAN-MAN-001:1.1:p1:text-7",
+    "SAN-MAN-001:1.1:p1:text-8",
+    "SAN-MAN-001:1.1:p1:text-9",
+    "SAN-MAN-001:1.1:p1:text-10",
+    "SAN-MAN-001:1.1:p1:text-11",
+    "SAN-MAN-001:1.1:p1:text-12",
+    "SAN-MAN-001:1.1:p5:text-1",
+    "SAN-MAN-001:1.1:p5:text-2",
+    "SAN-MAN-001:1.1:p5:text-3",
+    "SAN-MAN-001:1.1:p5:text-4",
+    "SAN-MAN-001:1.1:p5:text-5",
+    "SAN-MAN-001:1.1:p5:text-6",
+    "SAN-MAN-001:1.1:p5:text-7",
+    "SAN-MAN-001:1.1:p5:text-8",
+    "SAN-MAN-001:1.1:p5:text-9",
+    "SAN-MAN-001:1.1:p5:text-10",
+    "SAN-MAN-001:1.1:p5:text-11",
+    "SAN-MAN-001:1.1:p5:text-12",
+    "SAN-MAN-001:1.1:p5:text-13",
+    "SAN-MAN-001:1.1:p5:text-14",
+    "SAN-MAN-001:1.1:p5:text-15",
+    "SAN-MAN-001:1.1:p5:table-1",
+    "SAN-MAN-001:1.1:p2:text-1",
+    "SAN-MAN-001:1.1:p2:text-2",
+    "SAN-MAN-001:1.1:p2:text-3",
+    "SAN-MAN-001:1.1:p2:text-4",
+    "SAN-MAN-001:1.1:p2:text-5",
+    "SAN-MAN-001:1.1:p2:text-6",
+    "SAN-MAN-001:1.1:p2:text-7",
+    "SAN-MAN-001:1.1:p2:text-8",
+    "SAN-MAN-001:1.1:p2:text-9",
+    "SAN-MAN-001:1.1:p2:text-10",
+    "SAN-MAN-001:1.1:p2:text-11",
+    "SAN-MAN-001:1.1:p2:text-12",
+    "SAN-MAN-001:1.1:p2:text-13",
+    "SAN-MAN-001:1.1:p2:text-14",
+    "SAN-MAN-001:1.1:p2:text-15",
+    "SAN-MAN-001:1.1:p2:text-16",
+    "SAN-MAN-001:1.1:p2:text-17",
+    "SAN-MAN-001:1.1:p2:table-1"
+  ],
+  "retrieved_pages": [
+    {
+      "document_id": "SAN-MAN-001",
+      "revision": "1.1",
+      "page": 1,
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "rrf": 0.031544957774465976
+    },
+    {
+      "document_id": "SAN-MAN-001",
+      "revision": "1.1",
+      "page": 5,
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "rrf": 0.03125763125763126
+    },
+    {
+      "document_id": "SAN-MAN-001",
+      "revision": "1.1",
+      "page": 2,
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "rrf": 0.03055037313432836
+    },
+    {
+      "document_id": "SAN-MAN-001",
+      "revision": "1.1",
+      "page": 7,
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "rrf": 0.01639344262295082
+    },
+    {
+      "document_id": "SAN-MAN-001",
+      "revision": "1.1",
+      "page": 3,
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "rrf": 0.016129032258064516
+    },
+    {
+      "document_id": "SAN-MAN-001",
+      "revision": "1.1",
+      "page": 6,
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "rrf": 0.015384615384615385
+    },
+    {
+      "document_id": "SAN-MAN-001",
+      "revision": "1.1",
+      "page": 4,
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "rrf": 0.015151515151515152
+    }
+  ],
+  "elapsed_seconds": 76.19,
+  "scope": "One local smoke test; citation membership is structural, not a full quality evaluation."
+}

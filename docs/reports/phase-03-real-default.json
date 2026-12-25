@@ -1,0 +1,137 @@
+{
+  "run_id": "d5f93e50-00b8-4f15-95b6-9d8175ce626e",
+  "request": {
+    "request_id": "cfb9199c-c69b-4a8e-93f8-80dd3753b6e3",
+    "question": "Que signifie le code AL-01 ?",
+    "equipment": "SAN-LAB-2000",
+    "document_ids": [
+      "SAN-MAN-001"
+    ],
+    "groups": [
+      "san-demo"
+    ],
+    "model": "qwen3:8b",
+    "vision_model": null,
+    "rerank": false
+  },
+  "execution": "failed",
+  "elapsed": 60.03482154100038,
+  "calls": 1,
+  "error": "deadline_exceeded",
+  "response": {
+    "request_id": "cfb9199c-c69b-4a8e-93f8-80dd3753b6e3",
+    "status": "error",
+    "answer": "La limite de travail automatique est atteinte. Aucun diagnostic non vérifié n’est affiché.",
+    "citations": [],
+    "claims": [],
+    "observations": [],
+    "uncertainties": [
+      "deadline_exceeded"
+    ],
+    "clarification_question": null
+  },
+  "trace": [
+    {
+      "node": "validate",
+      "duration_seconds": 1.5768,
+      "elapsed_seconds": 1.5795,
+      "model_calls": 0,
+      "execution": "running",
+      "error": null,
+      "workflow_version": "controlled-workflow-v1"
+    },
+    {
+      "node": "intent",
+      "duration_seconds": 0.0004,
+      "elapsed_seconds": 1.5823,
+      "model_calls": 0,
+      "execution": "running",
+      "error": null,
+      "workflow_version": "controlled-workflow-v1"
+    },
+    {
+      "node": "retrieve",
+      "duration_seconds": 24.3925,
+      "elapsed_seconds": 25.9754,
+      "model_calls": 0,
+      "execution": "running",
+      "error": null,
+      "workflow_version": "controlled-workflow-v1"
+    },
+    {
+      "node": "assess",
+      "duration_seconds": 0.0015,
+      "elapsed_seconds": 25.9809,
+      "model_calls": 0,
+      "execution": "running",
+      "error": null,
+      "workflow_version": "controlled-workflow-v1"
+    },
+    {
+      "node": "generate",
+      "duration_seconds": 34.0453,
+      "elapsed_seconds": 60.0266,
+      "model_calls": 1,
+      "execution": "failed",
+      "error": "deadline_exceeded",
+      "workflow_version": "controlled-workflow-v1"
+    },
+    {
+      "node": "finish",
+      "duration_seconds": 0.002,
+      "elapsed_seconds": 60.0348,
+      "model_calls": 1,
+      "execution": "failed",
+      "error": "deadline_exceeded",
+      "workflow_version": "controlled-workflow-v1"
+    }
+  ],
+  "versions": {
+    "workflow": "controlled-workflow-v1",
+    "prompts": {
+      "workflow_policy_v1.json": "94d3b1c3a9c222de2158179827c40732d3142d5cbdae8e497fa8551576dd221c",
+      "answer_v2.txt": "d6e6b1ab4f0a9f94828024fcf01adc37aae100a235736e972bab241abedc0ffb",
+      "evidence_check_v1.txt": "a43baf17ddc102631bb237c8e4ea0289ea5f7066156c81c82b9c2c8db7a7a912",
+      "photo_assessment_v1.txt": "1fc88b8d58e18a99f8b9fc65013e5027aff1d3ae864b96386359220ceb983716"
+    },
+    "langgraph": "1.2.22",
+    "langchain_core": "1.8.3",
+    "retrieval": {
+      "retrieval": "hybrid-multilingual-v1",
+      "encoders": {
+        "text": {
+          "name": "BAAI/bge-m3",
+          "dimensions": 1024,
+          "normalized": true,
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+        },
+        "image": {
+          "name": "sentence-transformers/clip-ViT-B-32",
+          "dimensions": 512,
+          "normalized": true,
+          "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+        }
+      },
+      "ranking": {
+        "visual_text": {
+          "name": "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+          "dimensions": 512,
+          "license": "Apache-2.0",
+          "revision": "58edf8cada9e398793dca955574a48cbb7f18be2"
+        },
+        "reranker": {
+          "name": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+          "license": "Apache-2.0",
+          "revision": "1427fd652930e4ba29e8149678df786c240d8825"
+        }
+      },
+      "indexes": {
+        "SAN-MAN-001": "6bf0f3a3-ccb6-4e97-9d8a-a64bf86dd74e"
+      },
+      "workflow_evidence": "workflow-evidence-v1"
+    }
+  },
+  "wall_seconds": 60.06,
+  "profile": "default-60s",
+  "recorded_date": "2026-11-19"
+}

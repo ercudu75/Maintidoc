@@ -1,0 +1,14 @@
+{
+  "text": {
+    "name": "BAAI/bge-m3",
+    "dimensions": 1024,
+    "normalized": true,
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+  },
+  "image": {
+    "name": "sentence-transformers/clip-ViT-B-32",
+    "dimensions": 512,
+    "normalized": true,
+    "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+  }
+}

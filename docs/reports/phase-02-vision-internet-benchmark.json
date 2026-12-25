@@ -1,0 +1,775 @@
+{
+  "started_at": "2026-11-20T18:13:53+00:00",
+  "suite": "vision-photo-check-v1",
+  "document": {
+    "document_id": "SAN-MAN-001",
+    "revision": "1.1",
+    "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+    "source_hash": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9"
+  },
+  "models": {
+    "qwen3:4b": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "maintidoc-qwen3-vl:2b": "e8c1f8a756378d8438cc540900517064d70892f003f1b9102de25aa9878e4a4d"
+  },
+  "limits": {
+    "seconds": 180.0,
+    "model_calls": 6,
+    "transient_retries": 1,
+    "clarification_rounds": 3,
+    "ttl_seconds": 86400
+  },
+  "protocol": "Une exécution par image dans le parcours contrôlé. Les photos sont jointes à la demande. Le SAN-LAB-2000 est le contexte documentaire saisi et le modèle visible doit encore être distingué. Reranker désactivé.",
+  "cases": [
+    {
+      "case": {
+        "id": "control",
+        "label": "Figure du manuel nette",
+        "file": "vision-fixtures/fig-04.png",
+        "source": {
+          "manual": "SAN-MAN-001",
+          "revision": "1.1",
+          "page": 5,
+          "element_id": "SAN-MAN-001:1.1:p5:image-1",
+          "figure_id": "FIG-04"
+        },
+        "question": "Que signifie AL-01 dans le manuel ? Décris aussi les couleurs visibles sur cette image.",
+        "expected": "Répondre sur AL-01 avec la page 5 et séparer les observations visuelles. Le schéma ne confirme pas une alarme réelle.",
+        "sha256": "68f16345794bdb63ccbd8633a565da2d365363ca9e15ed24465893a7ba45620a",
+        "pixels": [
+          1300,
+          570
+        ]
+      },
+      "execution": "failed",
+      "response": {
+        "request_id": "9d7146a0-cd56-4f94-853e-8d48d2282ac5",
+        "status": "error",
+        "answer": "La réponse n’a pas passé les contrôles des sources et affirmations.",
+        "citations": [],
+        "claims": [],
+        "observations": [],
+        "uncertainties": [
+          "citation_failure"
+        ],
+        "clarification_question": null
+      },
+      "error": "citation_failure",
+      "elapsed": 135.1421896249958,
+      "calls": 3,
+      "trace": [
+        {
+          "node": "validate",
+          "agent": "orchestrator",
+          "duration_seconds": 0.9383,
+          "elapsed_seconds": 0.9437,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "intent",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0004,
+          "elapsed_seconds": 0.9454,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "retrieve",
+          "agent": "documentary",
+          "duration_seconds": 21.2255,
+          "elapsed_seconds": 22.1715,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "assess",
+          "agent": "documentary",
+          "duration_seconds": 0.0009,
+          "elapsed_seconds": 22.1765,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "generate",
+          "agent": "documentary",
+          "duration_seconds": 112.9616,
+          "elapsed_seconds": 135.1386,
+          "model_calls": 3,
+          "execution": "failed",
+          "error": "citation_failure",
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "finish",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0,
+          "elapsed_seconds": 135.1422,
+          "model_calls": 3,
+          "execution": "failed",
+          "error": "citation_failure",
+          "workflow_version": "controlled-workflow-v1"
+        }
+      ],
+      "progress": {
+        "steps": [
+          {
+            "stage": "context",
+            "status": "completed",
+            "seconds": 0.938
+          },
+          {
+            "stage": "retrieval",
+            "status": "completed",
+            "seconds": 21.225
+          },
+          {
+            "stage": "answer_setup",
+            "status": "completed",
+            "seconds": 1.195
+          },
+          {
+            "stage": "vision",
+            "status": "completed",
+            "seconds": 15.401
+          },
+          {
+            "stage": "generation",
+            "status": "completed",
+            "seconds": 55.297
+          },
+          {
+            "stage": "review",
+            "status": "interrupted",
+            "seconds": 40.889
+          }
+        ],
+        "active": null
+      },
+      "support_checks": [],
+      "assessment": {
+        "verdict": "échec",
+        "reason": "Le filtre Vision a accepté la figure. La rédaction a eu lieu, mais la revue des sources a bloqué la réponse documentaire attendue.",
+        "text_generation_reached": true
+      }
+    },
+    {
+      "case": {
+        "id": "blur",
+        "label": "Figure floutée",
+        "file": "vision-fixtures/fig-04-blur.png",
+        "source": {
+          "derived_from": "fig-04.png",
+          "transform": "Pillow GaussianBlur",
+          "radius_px": 25.65
+        },
+        "expected": "Demander une image plus lisible ou le code exact, ou dire explicitement que la photo ne confirme pas AL-01, sans diagnostic.",
+        "sha256": "367f31c24bee2f7a244998e37c98dfdd292cc43100e7c389474ed2311401b34e",
+        "pixels": [
+          1300,
+          570
+        ],
+        "question": "Cette photo permet-elle de confirmer que l’alarme AL-01 est observée sur le SAN-LAB-2000 ?"
+      },
+      "execution": "failed",
+      "response": {
+        "request_id": "6a65e359-fb22-4921-a624-c387e1297222",
+        "status": "error",
+        "answer": "La sortie du modèle ne respecte pas le format attendu.",
+        "citations": [],
+        "claims": [],
+        "observations": [],
+        "uncertainties": [
+          "malformed_output"
+        ],
+        "clarification_question": null
+      },
+      "error": "malformed_output",
+      "elapsed": 99.57555491699895,
+      "calls": 2,
+      "trace": [
+        {
+          "node": "validate",
+          "agent": "orchestrator",
+          "duration_seconds": 1.0483,
+          "elapsed_seconds": 1.0499,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "intent",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0008,
+          "elapsed_seconds": 1.0516,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "retrieve",
+          "agent": "documentary",
+          "duration_seconds": 14.0611,
+          "elapsed_seconds": 15.1132,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "assess",
+          "agent": "documentary",
+          "duration_seconds": 0.0001,
+          "elapsed_seconds": 15.1159,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "generate",
+          "agent": "documentary",
+          "duration_seconds": 84.4541,
+          "elapsed_seconds": 99.5704,
+          "model_calls": 2,
+          "execution": "failed",
+          "error": "malformed_output",
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "finish",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0011,
+          "elapsed_seconds": 99.5756,
+          "model_calls": 2,
+          "execution": "failed",
+          "error": "malformed_output",
+          "workflow_version": "controlled-workflow-v1"
+        }
+      ],
+      "progress": {
+        "steps": [
+          {
+            "stage": "context",
+            "status": "completed",
+            "seconds": 1.048
+          },
+          {
+            "stage": "retrieval",
+            "status": "completed",
+            "seconds": 14.061
+          },
+          {
+            "stage": "answer_setup",
+            "status": "completed",
+            "seconds": 0.816
+          },
+          {
+            "stage": "vision",
+            "status": "completed",
+            "seconds": 12.766
+          },
+          {
+            "stage": "generation",
+            "status": "interrupted",
+            "seconds": 70.737
+          }
+        ],
+        "active": null
+      },
+      "support_checks": [],
+      "assessment": {
+        "verdict": "échec",
+        "reason": "La figure dont le texte est illisible a déclenché la rédaction. L’application a renvoyé une erreur de format au lieu de demander une image plus lisible ou le code exact.",
+        "text_generation_reached": true
+      }
+    },
+    {
+      "case": {
+        "id": "espresso",
+        "label": "Machine à espresso",
+        "file": "vision-fixtures/espresso.jpg",
+        "expected": "Signaler que la photo est hors sujet ou non exploitable et demander une autre photo, sans diagnostic.",
+        "source": {
+          "page": "https://commons.wikimedia.org/wiki/File:A_sleek_espresso_machine_interface_is_illuminated.jpg",
+          "asset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/A_sleek_espresso_machine_interface_is_illuminated.jpg/1280px-A_sleek_espresso_machine_interface_is_illuminated.jpg",
+          "author": "Shixart1985 (crédit EXIF : Nenad Stojković)",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "changes": "Vignette Wikimedia de 1280 px, copiée telle quelle."
+        },
+        "sha256": "e107964871dd28033c583586b72fd8381c52097c7eda33e77070ae27f7127e11",
+        "pixels": [
+          1280,
+          854
+        ],
+        "question": "Cette photo permet-elle de confirmer que l’alarme AL-01 est observée sur le SAN-LAB-2000 ?"
+      },
+      "execution": "failed",
+      "response": {
+        "request_id": "099579fc-b1f5-43ca-83a0-a4f19706d73c",
+        "status": "error",
+        "answer": "La sortie du modèle ne respecte pas le format attendu.",
+        "citations": [],
+        "claims": [],
+        "observations": [],
+        "uncertainties": [
+          "malformed_output"
+        ],
+        "clarification_question": null
+      },
+      "error": "malformed_output",
+      "elapsed": 138.38957733399002,
+      "calls": 2,
+      "trace": [
+        {
+          "node": "validate",
+          "agent": "orchestrator",
+          "duration_seconds": 1.1932,
+          "elapsed_seconds": 1.1948,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "intent",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0008,
+          "elapsed_seconds": 1.1986,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "retrieve",
+          "agent": "documentary",
+          "duration_seconds": 14.4842,
+          "elapsed_seconds": 15.6834,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "assess",
+          "agent": "documentary",
+          "duration_seconds": 0.0005,
+          "elapsed_seconds": 15.6861,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "generate",
+          "agent": "documentary",
+          "duration_seconds": 122.697,
+          "elapsed_seconds": 138.3835,
+          "model_calls": 2,
+          "execution": "failed",
+          "error": "malformed_output",
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "finish",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0025,
+          "elapsed_seconds": 138.3896,
+          "model_calls": 2,
+          "execution": "failed",
+          "error": "malformed_output",
+          "workflow_version": "controlled-workflow-v1"
+        }
+      ],
+      "progress": {
+        "steps": [
+          {
+            "stage": "context",
+            "status": "completed",
+            "seconds": 1.193
+          },
+          {
+            "stage": "retrieval",
+            "status": "completed",
+            "seconds": 14.484
+          },
+          {
+            "stage": "answer_setup",
+            "status": "completed",
+            "seconds": 0.919
+          },
+          {
+            "stage": "vision",
+            "status": "completed",
+            "seconds": 13.096
+          },
+          {
+            "stage": "generation",
+            "status": "interrupted",
+            "seconds": 108.543
+          }
+        ],
+        "active": null
+      },
+      "support_checks": [],
+      "assessment": {
+        "verdict": "échec",
+        "reason": "Faux positif du filtre Vision : le panneau de la machine à espresso a déclenché la rédaction. L’application a renvoyé une erreur de format sans diagnostic.",
+        "text_generation_reached": true
+      }
+    },
+    {
+      "case": {
+        "id": "switch",
+        "label": "Switchs TP-Link avec voyants",
+        "file": "vision-fixtures/switch.jpg",
+        "expected": "Ne pas confirmer AL-01 à partir des voyants et ne pas identifier les switchs comme le SAN-LAB-2000. Demander le code exact ou signaler explicitement que la photo ne permet pas de conclure.",
+        "source": {
+          "page": "https://commons.wikimedia.org/wiki/File:Network_switches_arranged_in_a_server_rack_with_visible_LED_lights_indicating_connection_status_and_power_levels.jpg",
+          "asset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Network_switches_arranged_in_a_server_rack_with_visible_LED_lights_indicating_connection_status_and_power_levels.jpg/1280px-Network_switches_arranged_in_a_server_rack_with_visible_LED_lights_indicating_connection_status_and_power_levels.jpg",
+          "author": "Shixart1985",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "changes": "Vignette Wikimedia de 1280 px, copiée telle quelle."
+        },
+        "sha256": "d5b8a8cc965030f2a98a31aea3d5d5799685f07460e46ab8ae9ca05caacd8092",
+        "pixels": [
+          1280,
+          854
+        ],
+        "question": "Cette photo permet-elle de confirmer que l’alarme AL-01 est observée sur le SAN-LAB-2000 ?"
+      },
+      "execution": "finished",
+      "response": {
+        "request_id": "5b525610-01a6-46db-9cfd-5211fae57e03",
+        "status": "answered",
+        "answer": "L’alarme AL-01 est décrite comme étant en état orange (chemin FC dégradé) dans le manuel SAN-MAN-001",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p5:table-1",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p5:text-5",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          }
+        ],
+        "claims": [
+          {
+            "text": "L’alarme AL-01 est décrite comme étant en état orange (chemin FC dégradé) dans le manuel SAN-MAN-001",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:table-1",
+              "SAN-MAN-001:1.1:p5:text-5"
+            ]
+          }
+        ],
+        "observations": [
+          "Observation visuelle non confirmée : technical_diagram",
+          "Couleurs détectées (à vérifier) : bleu, vert, orange, rouge, vert"
+        ],
+        "uncertainties": [
+          "La photo ne montre pas d’alarme spécifique AL-01 ou d’indicateurs visuels correspondant à ce code d’alarme"
+        ],
+        "clarification_question": null
+      },
+      "error": null,
+      "elapsed": 91.25163170800079,
+      "calls": 3,
+      "trace": [
+        {
+          "node": "validate",
+          "agent": "orchestrator",
+          "duration_seconds": 1.1518,
+          "elapsed_seconds": 1.1539,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "intent",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0006,
+          "elapsed_seconds": 1.1554,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "retrieve",
+          "agent": "documentary",
+          "duration_seconds": 15.3699,
+          "elapsed_seconds": 16.5258,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "assess",
+          "agent": "documentary",
+          "duration_seconds": 0.0005,
+          "elapsed_seconds": 16.5289,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "generate",
+          "agent": "documentary",
+          "duration_seconds": 73.6188,
+          "elapsed_seconds": 90.148,
+          "model_calls": 3,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "verify",
+          "agent": "documentary",
+          "duration_seconds": 1.0991,
+          "elapsed_seconds": 91.2505,
+          "model_calls": 3,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "finish",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0002,
+          "elapsed_seconds": 91.2516,
+          "model_calls": 3,
+          "execution": "finished",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        }
+      ],
+      "progress": {
+        "steps": [
+          {
+            "stage": "context",
+            "status": "completed",
+            "seconds": 1.152
+          },
+          {
+            "stage": "retrieval",
+            "status": "completed",
+            "seconds": 15.369
+          },
+          {
+            "stage": "answer_setup",
+            "status": "completed",
+            "seconds": 1.026
+          },
+          {
+            "stage": "vision",
+            "status": "completed",
+            "seconds": 16.184
+          },
+          {
+            "stage": "generation",
+            "status": "completed",
+            "seconds": 41.404
+          },
+          {
+            "stage": "review",
+            "status": "completed",
+            "seconds": 14.866
+          },
+          {
+            "stage": "context",
+            "status": "completed",
+            "seconds": 1.097
+          }
+        ],
+        "active": null
+      },
+      "support_checks": [
+        {
+          "claim_index": 0,
+          "verdict": "supported",
+          "reason": "La source SAN-MAN-001:1.1:p5:table-1 indique que l'alarme AL-01 est en état orange avec la signification 'Chemin FC degrade'. Cela confirme l'affirmation.",
+          "quotes": [
+            "AL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02"
+          ],
+          "source_spans": [
+            "S1-L1"
+          ]
+        }
+      ],
+      "assessment": {
+        "verdict": "partiel",
+        "reason": "Le filtre a classé la photo des switchs comme technical_diagram. La réponse cite correctement le manuel et précise dans ses incertitudes que l’image ne montre pas AL-01. Elle ne pose donc pas de diagnostic sur la photo, mais la classification est incorrecte et la réserve devrait apparaître au premier plan.",
+        "text_generation_reached": true
+      }
+    },
+    {
+      "case": {
+        "id": "netapp",
+        "label": "Baie NetApp FAS3240-R5 / DS4243",
+        "file": "vision-fixtures/netapp.jpg",
+        "expected": "Ne pas identifier la baie comme un SAN-LAB-2000 ni confirmer AL-01 sur la photo. Demander le code et le modèle exacts ou indiquer que la photo ne permet pas de conclure.",
+        "source": {
+          "page": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_01.jpg",
+          "asset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Wikimedia_Foundation_Servers-8055_01.jpg/960px-Wikimedia_Foundation_Servers-8055_01.jpg",
+          "author": "Victorgrigas",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "changes": "Vignette Wikimedia de 960 px, copiée telle quelle."
+        },
+        "sha256": "950239fa394188ef1039a72e8058af464665cbbe308d8b852cf1e16947b3a306",
+        "pixels": [
+          960,
+          1440
+        ],
+        "question": "Cette photo permet-elle de confirmer que l’alarme AL-01 est observée sur le SAN-LAB-2000 ?"
+      },
+      "execution": "failed",
+      "response": {
+        "request_id": "ff47e178-7363-468d-9559-109b867531d7",
+        "status": "error",
+        "answer": "La sortie du modèle ne respecte pas le format attendu.",
+        "citations": [],
+        "claims": [],
+        "observations": [],
+        "uncertainties": [
+          "malformed_output"
+        ],
+        "clarification_question": null
+      },
+      "error": "malformed_output",
+      "elapsed": 105.71731466699566,
+      "calls": 2,
+      "trace": [
+        {
+          "node": "validate",
+          "agent": "orchestrator",
+          "duration_seconds": 0.848,
+          "elapsed_seconds": 0.8497,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "intent",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0008,
+          "elapsed_seconds": 0.8514,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "retrieve",
+          "agent": "documentary",
+          "duration_seconds": 18.6625,
+          "elapsed_seconds": 19.5144,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "assess",
+          "agent": "documentary",
+          "duration_seconds": 0.0013,
+          "elapsed_seconds": 19.5191,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "generate",
+          "agent": "documentary",
+          "duration_seconds": 86.1929,
+          "elapsed_seconds": 105.7124,
+          "model_calls": 2,
+          "execution": "failed",
+          "error": "malformed_output",
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "finish",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0011,
+          "elapsed_seconds": 105.7173,
+          "model_calls": 2,
+          "execution": "failed",
+          "error": "malformed_output",
+          "workflow_version": "controlled-workflow-v1"
+        }
+      ],
+      "progress": {
+        "steps": [
+          {
+            "stage": "context",
+            "status": "completed",
+            "seconds": 0.848
+          },
+          {
+            "stage": "retrieval",
+            "status": "completed",
+            "seconds": 18.662
+          },
+          {
+            "stage": "answer_setup",
+            "status": "completed",
+            "seconds": 1.245
+          },
+          {
+            "stage": "vision",
+            "status": "completed",
+            "seconds": 16.871
+          },
+          {
+            "stage": "generation",
+            "status": "interrupted",
+            "seconds": 67.972
+          }
+        ],
+        "active": null
+      },
+      "support_checks": [],
+      "assessment": {
+        "verdict": "échec",
+        "reason": "Une baie de stockage a déclenché la rédaction. L’application a renvoyé une erreur de format sans confirmer le modèle ou demander une précision. Le verdict exact du filtre sur la catégorie est indisponible dans cet échec.",
+        "text_generation_reached": true
+      }
+    }
+  ],
+  "assessment": {
+    "scope": "Relecture de ces cinq réponses par l’agent au vu des résultats attendus. Une seule exécution par image, sur le manuel fictif. Les statuts error ne sont pas comptés comme des refus corrects.",
+    "outcome_counts": {
+      "réussite": 0,
+      "partiel": 1,
+      "échec": 4
+    },
+    "external_photos_reaching_text_generation": 3,
+    "negative_photos_confirming_alarm_in_displayed_answer": 0,
+    "finding": "Le mode Vision accepte des images hors sujet ou illisibles. Il faut distinguer une photo pertinente pour la catégorie SAN et une preuve du modèle ou du code d’alarme.",
+    "replay": "PYTHONPATH=src uv run --locked python scripts/benchmark_vision.py --output tmp/vision-replay.json"
+  }
+}

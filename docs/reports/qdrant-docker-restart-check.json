@@ -1,0 +1,26 @@
+[
+  {
+    "library": "data",
+    "points_after_restart": 156,
+    "search_after_restart": true,
+    "namespace": "maintidoc_270e9813b36c4bcba23669ad688eaedd"
+  },
+  {
+    "library": "data/notebook-phase1-2",
+    "points_after_restart": 156,
+    "search_after_restart": true,
+    "namespace": "maintidoc_29d8fbab07b64c99ad4c917d9412ea36"
+  },
+  {
+    "library": "data/phase2-validation",
+    "points_after_restart": 156,
+    "search_after_restart": true,
+    "namespace": "maintidoc_d62ae4be6b804beca47161afd48842d0"
+  },
+  {
+    "library": "data/ui-preview",
+    "points_after_restart": 156,
+    "search_after_restart": true,
+    "namespace": "maintidoc_e1290e67f7a649c3a65814776d62ec21"
+  }
+]

@@ -1,0 +1,106 @@
+{
+  "cases": [
+    {
+      "case": "text-alarm",
+      "elapsed_seconds": 209.48,
+      "answer": {
+        "request_id": "e53b91cc-b5f1-401d-ab24-798e6dd23231",
+        "status": "error",
+        "answer": "La réponse du modèle n’a pas passé les contrôles de structure ou de preuve.",
+        "citations": [],
+        "claims": [],
+        "observations": [],
+        "uncertainties": [
+          "Support reviewer did not provide exact source quotations."
+        ],
+        "clarification_question": null
+      },
+      "support_checks": [],
+      "versions": {
+        "retrieval": "hybrid-multilingual-v1",
+        "encoders": {
+          "text": {
+            "name": "BAAI/bge-m3",
+            "dimensions": 1024,
+            "normalized": true,
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+          },
+          "image": {
+            "name": "sentence-transformers/clip-ViT-B-32",
+            "dimensions": 512,
+            "normalized": true,
+            "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+          }
+        },
+        "ranking": {
+          "visual_text": {
+            "name": "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+            "dimensions": 512,
+            "license": "Apache-2.0",
+            "revision": "58edf8cada9e398793dca955574a48cbb7f18be2"
+          },
+          "reranker": {
+            "name": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+            "license": "Apache-2.0",
+            "revision": "1427fd652930e4ba29e8149678df786c240d8825"
+          }
+        },
+        "indexes": {
+          "SAN-MAN-001": "6bf0f3a3-ccb6-4e97-9d8a-a64bf86dd74e"
+        },
+        "model": "qwen3:8b",
+        "model_details": "parent_model='' format='gguf' family='qwen3' families=['qwen3'] parameter_size='8.2B' quantization_level='Q4_K_M'",
+        "prompt_sha256": "bbdc50d0261d7aa59643d52728cf615ee4a62f1f86c6a5c9f8e611f272ab3590",
+        "prompt": "answer_v2",
+        "support_prompt_sha256": "cee6f4e085766ef97f661573676418806fbea69cf529d8c1b16cc23b6a031c49"
+      },
+      "error": "Support reviewer did not provide exact source quotations.",
+      "ranked": [
+        {
+          "id": "SAN-MAN-001:1.1:p5:table-1",
+          "page": 5,
+          "score": 4.0989508628845215
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p7:text-10",
+          "page": 7,
+          "score": 2.8061811923980713
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p5:text-5",
+          "page": 5,
+          "score": 2.7137975692749023
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p7:table-3",
+          "page": 7,
+          "score": 1.3443042039871216
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p9:text-8",
+          "page": 9,
+          "score": -0.7854425311088562
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p5:text-14",
+          "page": 5,
+          "score": -1.4108972549438477
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p5:text-7",
+          "page": 5,
+          "score": -1.944175124168396
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p7:text-12",
+          "page": 7,
+          "score": -2.4821579456329346
+        }
+      ]
+    }
+  ],
+  "measurements": {
+    "python_rss_bytes": 2254454784,
+    "ollama_processes_rss_bytes": 53116928
+  }
+}

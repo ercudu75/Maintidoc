@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "elapsed_seconds": 10.991,
+  "browser": "158.0.8127.109",
+  "results": {
+    "unauthenticated_gate": true,
+    "session_after_refresh": true,
+    "answer_with_page_3": true,
+    "wall_answer_seconds": 5.041,
+    "logout_returns_to_login": true
+  }
+}

@@ -1,0 +1,742 @@
+{
+  "titre": "Lecture directe de la procédure Fibre Channel",
+  "cas": {
+    "id": "DIAG_FC",
+    "question": "Quels contrôles le manuel recommande-t-il sur l’hôte et sur le réseau après une perte de chemin Fibre Channel ?",
+    "equipment": "SAN-LAB-2000",
+    "expected_status": "answered",
+    "expected_page": 3,
+    "expected_behavior": "Consulter les journaux et l’état des chemins sur l’hôte. Vérifier les ports FC et les deux switches. Page 3."
+  },
+  "document": {
+    "document_id": "SAN-MAN-001",
+    "revision": "1.1",
+    "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+    "source_hash": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9"
+  },
+  "models": {
+    "qwen3:4b": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  },
+  "methode": "Même question et même version du manuel. Un rejeu sous le budget de comparaison de 180 s et un sous le budget standard de 60 s. Vérification du texte des cinq étapes, des citations de la page 3 et de la couverture des contrôles sur l’hôte et sur le réseau.",
+  "source_avant": "docs/reports/maintidoc-fibre-channel-replay.json",
+  "avant": {
+    "execution": "finished",
+    "response": {
+      "request_id": "743757e6-e0cf-4a2f-8e49-0fc5ebb8f5b1",
+      "status": "answered",
+      "answer": "1. Identifier le serveur et le volume affecté. 2. Consulter les journaux et l'état des chemins sur l'hôte. 3. Vérifier l'état des ports FC et des deux switches.",
+      "citations": [
+        {
+          "id": "SAN-MAN-001:1.1:p3:text-10",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 3
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p3:text-11",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 3
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p3:text-12",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 3
+        }
+      ],
+      "claims": [
+        {
+          "text": "1. Identifier le serveur et le volume affecté.",
+          "citations": [
+            "SAN-MAN-001:1.1:p3:text-10"
+          ]
+        },
+        {
+          "text": "2. Consulter les journaux et l'état des chemins sur l'hôte.",
+          "citations": [
+            "SAN-MAN-001:1.1:p3:text-10"
+          ]
+        },
+        {
+          "text": "3. Vérifier l'état des ports FC et des deux switches.",
+          "citations": [
+            "SAN-MAN-001:1.1:p3:text-11"
+          ]
+        }
+      ],
+      "observations": [],
+      "uncertainties": [],
+      "clarification_question": null
+    },
+    "error": null,
+    "elapsed": 86.94055749999825,
+    "calls": 2,
+    "trace": [
+      {
+        "node": "validate",
+        "agent": "orchestrator",
+        "duration_seconds": 0.7461,
+        "elapsed_seconds": 0.7504,
+        "model_calls": 0,
+        "execution": "running",
+        "error": null,
+        "workflow_version": "controlled-workflow-v1"
+      },
+      {
+        "node": "intent",
+        "agent": "orchestrator",
+        "duration_seconds": 0.0014,
+        "elapsed_seconds": 0.7531,
+        "model_calls": 0,
+        "execution": "running",
+        "error": null,
+        "workflow_version": "controlled-workflow-v1"
+      },
+      {
+        "node": "retrieve",
+        "agent": "documentary",
+        "duration_seconds": 12.1902,
+        "elapsed_seconds": 12.944,
+        "model_calls": 0,
+        "execution": "running",
+        "error": null,
+        "workflow_version": "controlled-workflow-v1"
+      },
+      {
+        "node": "assess",
+        "agent": "documentary",
+        "duration_seconds": 0.0007,
+        "elapsed_seconds": 12.947,
+        "model_calls": 0,
+        "execution": "running",
+        "error": null,
+        "workflow_version": "controlled-workflow-v1"
+      },
+      {
+        "node": "generate",
+        "agent": "documentary",
+        "duration_seconds": 73.0299,
+        "elapsed_seconds": 85.9774,
+        "model_calls": 2,
+        "execution": "running",
+        "error": null,
+        "workflow_version": "controlled-workflow-v1"
+      },
+      {
+        "node": "verify",
+        "agent": "documentary",
+        "duration_seconds": 0.9582,
+        "elapsed_seconds": 86.9393,
+        "model_calls": 2,
+        "execution": "running",
+        "error": null,
+        "workflow_version": "controlled-workflow-v1"
+      },
+      {
+        "node": "finish",
+        "agent": "orchestrator",
+        "duration_seconds": 0.0003,
+        "elapsed_seconds": 86.9406,
+        "model_calls": 2,
+        "execution": "finished",
+        "error": null,
+        "workflow_version": "controlled-workflow-v1"
+      }
+    ],
+    "progress": {
+      "steps": [
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.746
+        },
+        {
+          "stage": "retrieval",
+          "status": "completed",
+          "seconds": 12.19
+        },
+        {
+          "stage": "answer_setup",
+          "status": "completed",
+          "seconds": 0.801
+        },
+        {
+          "stage": "generation",
+          "status": "completed",
+          "seconds": 45.705
+        },
+        {
+          "stage": "review",
+          "status": "completed",
+          "seconds": 26.387
+        },
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.958
+        }
+      ],
+      "active": null
+    },
+    "versions": {
+      "workflow": "controlled-workflow-v1",
+      "prompts": {
+        "workflow_policy_v1.json": "317c18e74041783ce65e44bbde844b3fc213669e91ea86933fbc170fdd37fbf8",
+        "answer_v2.txt": "288e652cc144920e25d18c02a42e2721ef5db42b3810971765b05cdbb8f80eab",
+        "evidence_check_v1.txt": "a4d99403b3ef2c092a1eb4c2ed23a601d79de719f95e60c0c4e4e1f07ddc4892",
+        "photo_assessment_v1.txt": "1fc88b8d58e18a99f8b9fc65013e5027aff1d3ae864b96386359220ceb983716"
+      },
+      "langgraph": "1.2.22",
+      "langchain_core": "1.8.3",
+      "retrieval": {
+        "retrieval": "hybrid-multilingual-v1",
+        "encoders": {
+          "text": {
+            "name": "BAAI/bge-m3",
+            "dimensions": 1024,
+            "normalized": true,
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+          },
+          "image": {
+            "name": "sentence-transformers/clip-ViT-B-32",
+            "dimensions": 512,
+            "normalized": true,
+            "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+          }
+        },
+        "ranking": {
+          "visual_text": {
+            "name": "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+            "dimensions": 512,
+            "license": "Apache-2.0",
+            "revision": "58edf8cada9e398793dca955574a48cbb7f18be2"
+          },
+          "reranker": {
+            "name": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+            "license": "Apache-2.0",
+            "revision": "1427fd652930e4ba29e8149678df786c240d8825"
+          }
+        },
+        "indexes": {
+          "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+        },
+        "procedure_context": "adjacent-numbered-blocks-v1",
+        "workflow_evidence": "workflow-evidence-v1"
+      },
+      "answer": {
+        "retrieval": "hybrid-multilingual-v1",
+        "encoders": {
+          "text": {
+            "name": "BAAI/bge-m3",
+            "dimensions": 1024,
+            "normalized": true,
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+          },
+          "image": {
+            "name": "sentence-transformers/clip-ViT-B-32",
+            "dimensions": 512,
+            "normalized": true,
+            "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+          }
+        },
+        "ranking": {
+          "visual_text": {
+            "name": "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+            "dimensions": 512,
+            "license": "Apache-2.0",
+            "revision": "58edf8cada9e398793dca955574a48cbb7f18be2"
+          },
+          "reranker": {
+            "name": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+            "license": "Apache-2.0",
+            "revision": "1427fd652930e4ba29e8149678df786c240d8825"
+          }
+        },
+        "indexes": {
+          "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+        },
+        "procedure_context": "adjacent-numbered-blocks-v1",
+        "workflow_evidence": "workflow-evidence-v1",
+        "model": "qwen3:4b",
+        "model_details": "parent_model='' format='gguf' family='qwen3' families=['qwen3'] parameter_size='4.0B' quantization_level='Q4_K_M'",
+        "prompt_sha256": "2015ecf5762b97f9efed8edd90c82e3d2ee1949741b9f517f3578cb4139e1c3f",
+        "prompt": "answer_v2",
+        "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "support_prompt_sha256": "a4d99403b3ef2c092a1eb4c2ed23a601d79de719f95e60c0c4e4e1f07ddc4892",
+        "support_review_scope": "cited_sources_v1",
+        "workflow_generation": {
+          "num_predict": 900,
+          "num_ctx": 8192,
+          "temperature": 0
+        }
+      }
+    },
+    "support_checks": [
+      {
+        "claim_index": 0,
+        "verdict": "supported",
+        "reason": "The claim '1. Identifier le serveur et le volume affecté.' is directly stated in the source text: '1. Identifier le serveur et le volume affecte.' (Note: 'affecte' is likely a typo for 'affecté' but the claim is still supported as it matches the intended meaning).",
+        "quotes": [
+          "1. Identifier le serveur et le volume affecte. 2. Consulter les journaux et l’etat des chemins sur l’hote. 3."
+        ],
+        "source_spans": [
+          "S1-L0"
+        ]
+      },
+      {
+        "claim_index": 1,
+        "verdict": "supported",
+        "reason": "The claim '2. Consulter les journaux et l'état des chemins sur l'hôte.' is directly stated in the source text: '2. Consulter les journaux et l’etat des chemins sur l’hote.'",
+        "quotes": [
+          "1. Identifier le serveur et le volume affecte. 2. Consulter les journaux et l’etat des chemins sur l’hote. 3."
+        ],
+        "source_spans": [
+          "S1-L0"
+        ]
+      },
+      {
+        "claim_index": 2,
+        "verdict": "supported",
+        "reason": "The claim '3. Vérifier l'état des ports FC et des deux switches.' is directly stated in the source text: 'Verifier l’etat des ports FC et des deux switches.'",
+        "quotes": [
+          "Verifier l’etat des ports FC et des deux switches. 4. Comparer les WWPN et le zoning aux configurations"
+        ],
+        "source_spans": [
+          "S2-L0"
+        ]
+      }
+    ],
+    "evaluation": {
+      "conforme": true,
+      "controles": {
+        "controle_hote_et_citation": true,
+        "controle_reseau_et_citation": true,
+        "revue_complete": true,
+        "deux_appels_ollama": true
+      }
+    }
+  },
+  "lecture_directe": [
+    {
+      "date_essai": "2026-11-21T14:46:07+00:00",
+      "limits": {
+        "seconds": 180.0,
+        "model_calls": 6,
+        "transient_retries": 1,
+        "clarification_rounds": 3,
+        "ttl_seconds": 86400
+      },
+      "conforme": true,
+      "execution": "finished",
+      "response": {
+        "request_id": "74a91a48-172e-40c0-8c84-985187cd2a42",
+        "status": "answered",
+        "answer": "1. Identifier le serveur et le volume affecte. 2. Consulter les journaux et l’etat des chemins sur l’hote. 3. Verifier l’etat des ports FC et des deux switches. 4. Comparer les WWPN et le zoning aux configurations approuvees. 5. Ne rien modifier avant validation de l’equipe stockage/reseau.",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p3:text-10",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 3
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p3:text-11",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 3
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p3:text-12",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 3
+          }
+        ],
+        "claims": [
+          {
+            "text": "1. Identifier le serveur et le volume affecte. 2. Consulter les journaux et l’etat des chemins sur l’hote. 3. Verifier l’etat des ports FC et des deux switches. 4. Comparer les WWPN et le zoning aux configurations approuvees. 5. Ne rien modifier avant validation de l’equipe stockage/reseau.",
+            "citations": [
+              "SAN-MAN-001:1.1:p3:text-10",
+              "SAN-MAN-001:1.1:p3:text-11",
+              "SAN-MAN-001:1.1:p3:text-12"
+            ]
+          }
+        ],
+        "observations": [],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "error": null,
+      "elapsed": 2.4675767089938745,
+      "calls": 0,
+      "trace": [
+        {
+          "node": "validate",
+          "agent": "orchestrator",
+          "duration_seconds": 0.7045,
+          "elapsed_seconds": 0.7078,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "intent",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0002,
+          "elapsed_seconds": 0.7093,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "procedure_lookup",
+          "agent": "documentary",
+          "duration_seconds": 0.829,
+          "elapsed_seconds": 1.5389,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "verify",
+          "agent": "documentary",
+          "duration_seconds": 0.9238,
+          "elapsed_seconds": 2.4662,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "finish",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0003,
+          "elapsed_seconds": 2.4676,
+          "model_calls": 0,
+          "execution": "finished",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        }
+      ],
+      "progress": {
+        "steps": [
+          {
+            "stage": "context",
+            "status": "completed",
+            "seconds": 0.704
+          },
+          {
+            "stage": "procedure_lookup",
+            "status": "completed",
+            "seconds": 0.829
+          },
+          {
+            "stage": "context",
+            "status": "completed",
+            "seconds": 0.923
+          }
+        ],
+        "active": null
+      },
+      "versions": {
+        "workflow": "controlled-workflow-v1",
+        "prompts": {
+          "workflow_policy_v1.json": "317c18e74041783ce65e44bbde844b3fc213669e91ea86933fbc170fdd37fbf8",
+          "answer_v2.txt": "288e652cc144920e25d18c02a42e2721ef5db42b3810971765b05cdbb8f80eab",
+          "evidence_check_v1.txt": "a4d99403b3ef2c092a1eb4c2ed23a601d79de719f95e60c0c4e4e1f07ddc4892",
+          "photo_assessment_v1.txt": "1fc88b8d58e18a99f8b9fc65013e5027aff1d3ae864b96386359220ceb983716"
+        },
+        "langgraph": "1.2.22",
+        "langchain_core": "1.8.3",
+        "answer": {
+          "support_review_scope": "numbered_procedure_v1"
+        }
+      },
+      "evidence": [
+        {
+          "id": "SAN-MAN-001:1.1:p3:text-10",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 3,
+          "type": "text",
+          "bbox": [
+            55.0,
+            522.162109375,
+            524.2330932617188,
+            531.162109375
+          ],
+          "content": "1. Identifier le serveur et le volume affecte. 2. Consulter les journaux et l’etat des chemins sur l’hote. 3.",
+          "extraction_method": "native"
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p3:text-11",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 3,
+          "type": "text",
+          "bbox": [
+            55.0,
+            536.162109375,
+            523.4771118164062,
+            545.162109375
+          ],
+          "content": "Verifier l’etat des ports FC et des deux switches. 4. Comparer les WWPN et le zoning aux configurations",
+          "extraction_method": "native"
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p3:text-12",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 3,
+          "type": "text",
+          "bbox": [
+            55.0,
+            550.162109375,
+            406.72900390625,
+            559.162109375
+          ],
+          "content": "approuvees. 5. Ne rien modifier avant validation de l’equipe stockage/reseau.",
+          "extraction_method": "native"
+        }
+      ],
+      "support_checks": [
+        {
+          "claim_index": 0,
+          "verdict": "supported",
+          "reason": "Étapes numérotées reproduites depuis les blocs cités.",
+          "quotes": [
+            "1. Identifier le serveur et le volume affecte. 2. Consulter les journaux et l’etat des chemins sur l’hote. 3.",
+            "Verifier l’etat des ports FC et des deux switches. 4. Comparer les WWPN et le zoning aux configurations",
+            "approuvees. 5. Ne rien modifier avant validation de l’equipe stockage/reseau."
+          ],
+          "source_spans": []
+        }
+      ]
+    },
+    {
+      "date_essai": "2026-11-21T14:46:11+00:00",
+      "limits": {
+        "seconds": 60.0,
+        "model_calls": 6,
+        "transient_retries": 1,
+        "clarification_rounds": 3,
+        "ttl_seconds": 86400
+      },
+      "conforme": true,
+      "execution": "finished",
+      "response": {
+        "request_id": "95502b7e-dec7-4b90-8454-96c893158ba1",
+        "status": "answered",
+        "answer": "1. Identifier le serveur et le volume affecte. 2. Consulter les journaux et l’etat des chemins sur l’hote. 3. Verifier l’etat des ports FC et des deux switches. 4. Comparer les WWPN et le zoning aux configurations approuvees. 5. Ne rien modifier avant validation de l’equipe stockage/reseau.",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p3:text-10",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 3
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p3:text-11",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 3
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p3:text-12",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 3
+          }
+        ],
+        "claims": [
+          {
+            "text": "1. Identifier le serveur et le volume affecte. 2. Consulter les journaux et l’etat des chemins sur l’hote. 3. Verifier l’etat des ports FC et des deux switches. 4. Comparer les WWPN et le zoning aux configurations approuvees. 5. Ne rien modifier avant validation de l’equipe stockage/reseau.",
+            "citations": [
+              "SAN-MAN-001:1.1:p3:text-10",
+              "SAN-MAN-001:1.1:p3:text-11",
+              "SAN-MAN-001:1.1:p3:text-12"
+            ]
+          }
+        ],
+        "observations": [],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "error": null,
+      "elapsed": 2.313338834006572,
+      "calls": 0,
+      "trace": [
+        {
+          "node": "validate",
+          "agent": "orchestrator",
+          "duration_seconds": 0.9556,
+          "elapsed_seconds": 0.9606,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "intent",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0004,
+          "elapsed_seconds": 0.9623,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "procedure_lookup",
+          "agent": "documentary",
+          "duration_seconds": 0.6953,
+          "elapsed_seconds": 1.6582,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "verify",
+          "agent": "documentary",
+          "duration_seconds": 0.6531,
+          "elapsed_seconds": 2.3122,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "finish",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0,
+          "elapsed_seconds": 2.3133,
+          "model_calls": 0,
+          "execution": "finished",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        }
+      ],
+      "progress": {
+        "steps": [
+          {
+            "stage": "context",
+            "status": "completed",
+            "seconds": 0.954
+          },
+          {
+            "stage": "procedure_lookup",
+            "status": "completed",
+            "seconds": 0.695
+          },
+          {
+            "stage": "context",
+            "status": "completed",
+            "seconds": 0.653
+          }
+        ],
+        "active": null
+      },
+      "versions": {
+        "workflow": "controlled-workflow-v1",
+        "prompts": {
+          "workflow_policy_v1.json": "317c18e74041783ce65e44bbde844b3fc213669e91ea86933fbc170fdd37fbf8",
+          "answer_v2.txt": "288e652cc144920e25d18c02a42e2721ef5db42b3810971765b05cdbb8f80eab",
+          "evidence_check_v1.txt": "a4d99403b3ef2c092a1eb4c2ed23a601d79de719f95e60c0c4e4e1f07ddc4892",
+          "photo_assessment_v1.txt": "1fc88b8d58e18a99f8b9fc65013e5027aff1d3ae864b96386359220ceb983716"
+        },
+        "langgraph": "1.2.22",
+        "langchain_core": "1.8.3",
+        "answer": {
+          "support_review_scope": "numbered_procedure_v1"
+        }
+      },
+      "evidence": [
+        {
+          "id": "SAN-MAN-001:1.1:p3:text-10",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 3,
+          "type": "text",
+          "bbox": [
+            55.0,
+            522.162109375,
+            524.2330932617188,
+            531.162109375
+          ],
+          "content": "1. Identifier le serveur et le volume affecte. 2. Consulter les journaux et l’etat des chemins sur l’hote. 3.",
+          "extraction_method": "native"
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p3:text-11",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 3,
+          "type": "text",
+          "bbox": [
+            55.0,
+            536.162109375,
+            523.4771118164062,
+            545.162109375
+          ],
+          "content": "Verifier l’etat des ports FC et des deux switches. 4. Comparer les WWPN et le zoning aux configurations",
+          "extraction_method": "native"
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p3:text-12",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 3,
+          "type": "text",
+          "bbox": [
+            55.0,
+            550.162109375,
+            406.72900390625,
+            559.162109375
+          ],
+          "content": "approuvees. 5. Ne rien modifier avant validation de l’equipe stockage/reseau.",
+          "extraction_method": "native"
+        }
+      ],
+      "support_checks": [
+        {
+          "claim_index": 0,
+          "verdict": "supported",
+          "reason": "Étapes numérotées reproduites depuis les blocs cités.",
+          "quotes": [
+            "1. Identifier le serveur et le volume affecte. 2. Consulter les journaux et l’etat des chemins sur l’hote. 3.",
+            "Verifier l’etat des ports FC et des deux switches. 4. Comparer les WWPN et le zoning aux configurations",
+            "approuvees. 5. Ne rien modifier avant validation de l’equipe stockage/reseau."
+          ],
+          "source_spans": []
+        }
+      ]
+    }
+  ],
+  "bilan": {
+    "gain_s": 84.473,
+    "reduction_pct": 97.16,
+    "facteur_temps": 35.23,
+    "appels_ollama_avant": 2,
+    "appels_ollama_apres": 0
+  }
+}

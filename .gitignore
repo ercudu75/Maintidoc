@@ -1,0 +1,40 @@
+# Python
+.venv
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# macOS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# Local assistant settings (links into .venv)
+.agents/
+.claude/
+
+# Runtime state: accounts, tickets, vectors, model weights, backups
+data/
+!notebooks/06bis-fine-tuning/data/
+tmp/
+.langgraph_api/
+mlruns/
+
+# Secrets and personal settings: copy the matching *.example file
+.env
+.env.*
+!.env.example
+config/invitation-settings.json
+config/provider-approvals.json
+config/privacy-notice.md
+config/privacy-deployment.json
+
+# Kept locally only: course brief and an old copy of the phase files
+docs/Projet IA*.pdf
+phases/*.zip

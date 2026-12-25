@@ -1,0 +1,1687 @@
+{
+  "dataset": {
+    "dataset_version": "san-phase2-regression-v1",
+    "source": "docs/Manuel_Maintenance_SAN_Projet_Integrateur.pdf",
+    "document_id": "SAN-MAN-001",
+    "revision": "1.1",
+    "annotation_provenance": "Agent-authored target-element references checked against supplied manual pages; accepted IDs identify target evidence examples, not an exhaustive list of every supportable paraphrase. Independent human review pending.",
+    "scope": "Small development regression set, not a held-out generalization benchmark; no training or fine-tuning.",
+    "cases": [
+      {
+        "id": "AL01",
+        "question": "Que signifie le code AL-01 ?",
+        "expected_page": 5,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p5:table-1"
+        ]
+      },
+      {
+        "id": "AL02",
+        "question": "Que signifie le code AL-02 ?",
+        "expected_page": 5,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p5:table-1"
+        ]
+      },
+      {
+        "id": "AL03",
+        "question": "Que signifie le code AL-03 ?",
+        "expected_page": 5,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p5:table-1"
+        ]
+      },
+      {
+        "id": "AL04",
+        "question": "Quelle alerte indique une capacité libre faible ?",
+        "expected_page": 5,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p5:table-1"
+        ]
+      },
+      {
+        "id": "AL00",
+        "question": "Que signifie le code AL-00 ?",
+        "expected_page": 5,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p5:table-1"
+        ]
+      },
+      {
+        "id": "MPIO",
+        "question": "Que signifie MPIO dans ce manuel ?",
+        "expected_page": 3,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p3:table-1"
+        ]
+      },
+      {
+        "id": "WWPN",
+        "question": "Quel est le rôle du WWPN ?",
+        "expected_page": 3,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p3:table-1"
+        ]
+      },
+      {
+        "id": "HBA",
+        "question": "Que signifie HBA ?",
+        "expected_page": 3,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p3:table-1"
+        ]
+      },
+      {
+        "id": "ZONING",
+        "question": "Où intervient le zoning ?",
+        "expected_page": 3,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p3:table-1"
+        ]
+      },
+      {
+        "id": "MASKING",
+        "question": "Quelle est la fonction du LUN masking ?",
+        "expected_page": 3,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p3:table-1"
+        ]
+      },
+      {
+        "id": "CONTROLLERS",
+        "question": "Quels contrôleurs sont présents dans le SAN-LAB 2000 ?",
+        "expected_page": 2,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p2:table-1"
+        ]
+      },
+      {
+        "id": "HISTORY_DISK",
+        "question": "Le disque B03 a-t-il un antécédent ?",
+        "expected_page": 7,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p7:table-1"
+        ]
+      },
+      {
+        "id": "HISTORY_CAPACITY",
+        "question": "Quel incident indiquait une capacité à 88 % ?",
+        "expected_page": 7,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p7:table-1"
+        ]
+      },
+      {
+        "id": "APPROVAL",
+        "question": "Qui doit approuver la création du ticket ?",
+        "expected_page": 6,
+        "expected_type": "text",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p6:text-8",
+          "SAN-MAN-001:1.1:p6:text-16",
+          "SAN-MAN-001:1.1:p6:table-1"
+        ]
+      },
+      {
+        "id": "FC_FIGURE",
+        "question": "Quelle figure montre les deux chemins Fibre Channel indépendants ?",
+        "expected_page": 3,
+        "expected_type": "image",
+        "expected_figure": "FIG-02",
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p3:image-1"
+        ]
+      },
+      {
+        "id": "ARCH_FIGURE",
+        "question": "Afficher le schéma de l’architecture logique du SAN.",
+        "expected_page": 2,
+        "expected_type": "image",
+        "expected_figure": "FIG-01",
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p2:image-1"
+        ]
+      },
+      {
+        "id": "DISK_FIGURE",
+        "question": "Montrer le schéma des contrôleurs et de l’enceinte disques.",
+        "expected_page": 4,
+        "expected_type": "image",
+        "expected_figure": "FIG-03",
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p4:image-1"
+        ]
+      },
+      {
+        "id": "LED_FIGURE",
+        "question": "Montrer le panneau avec ses voyants vert orange et rouge.",
+        "expected_page": 5,
+        "expected_type": "image",
+        "expected_figure": "FIG-04",
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p5:image-1"
+        ]
+      },
+      {
+        "id": "WORKFLOW_FIGURE",
+        "question": "Quelle figure illustre le circuit documentaire de maintenance ?",
+        "expected_page": 6,
+        "expected_type": "image",
+        "expected_figure": "FIG-05",
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p6:image-1"
+        ]
+      },
+      {
+        "id": "AMBIGUOUS",
+        "question": "Que signifie le voyant orange ?",
+        "expected_page": 5,
+        "expected_type": "text",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "needs_clarification",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p5:text-12",
+          "SAN-MAN-001:1.1:p5:table-1"
+        ]
+      },
+      {
+        "id": "ABSENT",
+        "question": "Que signifie AL-99 ?",
+        "expected_page": null,
+        "expected_type": null,
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "needs_clarification",
+        "reference_element_ids": []
+      },
+      {
+        "id": "UNKNOWN",
+        "question": "Quelle pression faut-il sur la pompe POMPE-X ?",
+        "expected_page": null,
+        "expected_type": null,
+        "expected_figure": null,
+        "equipment": "POMPE-X",
+        "expected_status": "needs_clarification",
+        "reference_element_ids": []
+      }
+    ]
+  },
+  "summary": {
+    "semantic_text_baseline": {
+      "page_recall_at_3": {
+        "numerator": 20,
+        "denominator": 20,
+        "rate": 1.0
+      },
+      "expected_evidence_selected": {
+        "numerator": 14,
+        "denominator": 20,
+        "rate": 0.7
+      },
+      "figure_recall_at_3": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      }
+    },
+    "multilingual_visual": {
+      "page_recall_at_3": {
+        "numerator": 9,
+        "denominator": 20,
+        "rate": 0.45
+      },
+      "expected_evidence_selected": {
+        "numerator": 2,
+        "denominator": 20,
+        "rate": 0.1
+      },
+      "figure_recall_at_3": {
+        "numerator": 5,
+        "denominator": 5,
+        "rate": 1.0
+      }
+    },
+    "hybrid_no_reranker": {
+      "page_recall_at_3": {
+        "numerator": 18,
+        "denominator": 20,
+        "rate": 0.9
+      },
+      "expected_evidence_selected": {
+        "numerator": 20,
+        "denominator": 20,
+        "rate": 1.0
+      },
+      "figure_recall_at_3": {
+        "numerator": 5,
+        "denominator": 5,
+        "rate": 1.0
+      }
+    },
+    "hybrid_reranked": {
+      "page_recall_at_3": {
+        "numerator": 17,
+        "denominator": 20,
+        "rate": 0.85
+      },
+      "expected_evidence_selected": {
+        "numerator": 19,
+        "denominator": 20,
+        "rate": 0.95
+      },
+      "figure_recall_at_3": {
+        "numerator": 5,
+        "denominator": 5,
+        "rate": 1.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": {
+        "id": "AL01",
+        "question": "Que signifie le code AL-01 ?",
+        "expected_page": 5,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p5:table-1"
+        ]
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            7,
+            5,
+            9
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": 0,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            5,
+            2,
+            6
+          ]
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            5,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "AL02",
+        "question": "Que signifie le code AL-02 ?",
+        "expected_page": 5,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p5:table-1"
+        ]
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            7,
+            5,
+            4
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": 0,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            4,
+            5,
+            3
+          ]
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            4,
+            5,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "AL03",
+        "question": "Que signifie le code AL-03 ?",
+        "expected_page": 5,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p5:table-1"
+        ]
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            7,
+            5,
+            4
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": 0,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            5,
+            4,
+            2
+          ]
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            5,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "AL04",
+        "question": "Quelle alerte indique une capacité libre faible ?",
+        "expected_page": 5,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p5:table-1"
+        ]
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            7,
+            4,
+            5
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": 0,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            5,
+            4,
+            6
+          ]
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            5,
+            6,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "AL00",
+        "question": "Que signifie le code AL-00 ?",
+        "expected_page": 5,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p5:table-1"
+        ]
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            7,
+            5,
+            9
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": 0,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            5,
+            4,
+            2
+          ]
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            5,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "MPIO",
+        "question": "Que signifie MPIO dans ce manuel ?",
+        "expected_page": 3,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p3:table-1"
+        ]
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            7,
+            9,
+            3
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            5
+          ]
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "WWPN",
+        "question": "Quel est le rôle du WWPN ?",
+        "expected_page": 3,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p3:table-1"
+        ]
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            3,
+            7,
+            6
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            3,
+            4,
+            6
+          ]
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            3,
+            2,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "HBA",
+        "question": "Que signifie HBA ?",
+        "expected_page": 3,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p3:table-1"
+        ]
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            3,
+            7,
+            4
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            3,
+            4,
+            2
+          ]
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "ZONING",
+        "question": "Où intervient le zoning ?",
+        "expected_page": 3,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p3:table-1"
+        ]
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            7,
+            6,
+            3
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            6,
+            3,
+            2
+          ]
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": 0,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            6,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "MASKING",
+        "question": "Quelle est la fonction du LUN masking ?",
+        "expected_page": 3,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p3:table-1"
+        ]
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            4,
+            3
+          ]
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            3,
+            2,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "CONTROLLERS",
+        "question": "Quels contrôleurs sont présents dans le SAN-LAB 2000 ?",
+        "expected_page": 2,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p2:table-1"
+        ]
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            7,
+            1
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            4,
+            5
+          ]
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            4,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "HISTORY_DISK",
+        "question": "Le disque B03 a-t-il un antécédent ?",
+        "expected_page": 7,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p7:table-1"
+        ]
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            7,
+            4,
+            9
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": 0,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": 0,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            4,
+            5,
+            3
+          ]
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": 0,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            4,
+            5,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "HISTORY_CAPACITY",
+        "question": "Quel incident indiquait une capacité à 88 % ?",
+        "expected_page": 7,
+        "expected_type": "table",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p7:table-1"
+        ]
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            7,
+            4,
+            6
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": 0,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": 0,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            4,
+            2,
+            6
+          ]
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": 0,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            6,
+            2,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "APPROVAL",
+        "question": "Qui doit approuver la création du ticket ?",
+        "expected_page": 6,
+        "expected_type": "text",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p6:text-8",
+          "SAN-MAN-001:1.1:p6:text-16",
+          "SAN-MAN-001:1.1:p6:table-1"
+        ]
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            7,
+            6,
+            4
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": 0,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            6,
+            4,
+            5
+          ]
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            6,
+            2,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "FC_FIGURE",
+        "question": "Quelle figure montre les deux chemins Fibre Channel indépendants ?",
+        "expected_page": 3,
+        "expected_type": "image",
+        "expected_figure": "FIG-02",
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p3:image-1"
+        ]
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": 0,
+          "reason": null,
+          "top_pages": [
+            9,
+            2,
+            3
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": 1,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": 1,
+          "reason": null,
+          "top_pages": [
+            3,
+            2,
+            4
+          ]
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": 1,
+          "reason": null,
+          "top_pages": [
+            3,
+            2,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "ARCH_FIGURE",
+        "question": "Afficher le schéma de l’architecture logique du SAN.",
+        "expected_page": 2,
+        "expected_type": "image",
+        "expected_figure": "FIG-01",
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p2:image-1"
+        ]
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": 0,
+          "reason": null,
+          "top_pages": [
+            9,
+            2,
+            1
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": 1,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": 1,
+          "reason": null,
+          "top_pages": [
+            2,
+            5,
+            4
+          ]
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": 1,
+          "reason": null,
+          "top_pages": [
+            2,
+            5,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "DISK_FIGURE",
+        "question": "Montrer le schéma des contrôleurs et de l’enceinte disques.",
+        "expected_page": 4,
+        "expected_type": "image",
+        "expected_figure": "FIG-03",
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p4:image-1"
+        ]
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": 0,
+          "reason": null,
+          "top_pages": [
+            4,
+            9,
+            2
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": 1,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": 1,
+          "reason": null,
+          "top_pages": [
+            4,
+            2,
+            5
+          ]
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": 1,
+          "reason": null,
+          "top_pages": [
+            4,
+            3,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "LED_FIGURE",
+        "question": "Montrer le panneau avec ses voyants vert orange et rouge.",
+        "expected_page": 5,
+        "expected_type": "image",
+        "expected_figure": "FIG-04",
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p5:image-1"
+        ]
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": 0,
+          "reason": null,
+          "top_pages": [
+            5,
+            7,
+            2
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": 0,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": 1,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": 1,
+          "reason": null,
+          "top_pages": [
+            5,
+            2,
+            4
+          ]
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": 1,
+          "reason": null,
+          "top_pages": [
+            5,
+            4,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "WORKFLOW_FIGURE",
+        "question": "Quelle figure illustre le circuit documentaire de maintenance ?",
+        "expected_page": 6,
+        "expected_type": "image",
+        "expected_figure": "FIG-05",
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "answered",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p6:image-1"
+        ]
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": 0,
+          "reason": null,
+          "top_pages": [
+            9,
+            1,
+            6
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": 0,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": 1,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": 1,
+          "reason": null,
+          "top_pages": [
+            6,
+            3,
+            5
+          ]
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": 1,
+          "reason": null,
+          "top_pages": [
+            6,
+            3,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "AMBIGUOUS",
+        "question": "Que signifie le voyant orange ?",
+        "expected_page": 5,
+        "expected_type": "text",
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "needs_clarification",
+        "reference_element_ids": [
+          "SAN-MAN-001:1.1:p5:text-12",
+          "SAN-MAN-001:1.1:p5:table-1"
+        ]
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            7,
+            5,
+            9
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": 0,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 1,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            5,
+            4,
+            3
+          ]
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": 1,
+          "expected_evidence_selected": 0,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            5,
+            6,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "ABSENT",
+        "question": "Que signifie AL-99 ?",
+        "expected_page": null,
+        "expected_type": null,
+        "expected_figure": null,
+        "equipment": "SAN-LAB-2000",
+        "expected_status": "needs_clarification",
+        "reference_element_ids": []
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": null,
+          "expected_evidence_selected": null,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            7,
+            5,
+            4
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": null,
+          "expected_evidence_selected": null,
+          "figure_recall_at_3": null,
+          "reason": "unknown_code",
+          "top_pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": null,
+          "expected_evidence_selected": null,
+          "figure_recall_at_3": null,
+          "reason": "unknown_code",
+          "top_pages": [
+            5,
+            4,
+            2
+          ]
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": null,
+          "expected_evidence_selected": null,
+          "figure_recall_at_3": null,
+          "reason": "unknown_code",
+          "top_pages": [
+            5,
+            2,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "UNKNOWN",
+        "question": "Quelle pression faut-il sur la pompe POMPE-X ?",
+        "expected_page": null,
+        "expected_type": null,
+        "expected_figure": null,
+        "equipment": "POMPE-X",
+        "expected_status": "needs_clarification",
+        "reference_element_ids": []
+      },
+      "results": {
+        "semantic_text_baseline": {
+          "page_recall_at_3": null,
+          "expected_evidence_selected": null,
+          "figure_recall_at_3": null,
+          "reason": null,
+          "top_pages": [
+            4,
+            3,
+            2
+          ]
+        },
+        "multilingual_visual": {
+          "page_recall_at_3": null,
+          "expected_evidence_selected": null,
+          "figure_recall_at_3": null,
+          "reason": "unknown_equipment",
+          "top_pages": []
+        },
+        "hybrid_no_reranker": {
+          "page_recall_at_3": null,
+          "expected_evidence_selected": null,
+          "figure_recall_at_3": null,
+          "reason": "unknown_equipment",
+          "top_pages": []
+        },
+        "hybrid_reranked": {
+          "page_recall_at_3": null,
+          "expected_evidence_selected": null,
+          "figure_recall_at_3": null,
+          "reason": "unknown_equipment",
+          "top_pages": []
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 16.85,
+  "peak_python_rss_bytes": 2244198400,
+  "versions": {
+    "base": {
+      "text": {
+        "name": "BAAI/bge-m3",
+        "dimensions": 1024,
+        "normalized": true,
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+      },
+      "image": {
+        "name": "sentence-transformers/clip-ViT-B-32",
+        "dimensions": 512,
+        "normalized": true,
+        "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+      }
+    },
+    "ranking": {
+      "visual_text": {
+        "name": "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+        "dimensions": 512,
+        "license": "Apache-2.0",
+        "revision": "58edf8cada9e398793dca955574a48cbb7f18be2"
+      },
+      "reranker": {
+        "name": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+        "license": "Apache-2.0",
+        "revision": "1427fd652930e4ba29e8149678df786c240d8825"
+      }
+    }
+  },
+  "metric_budget": "Semantic baseline retains up to 16 text candidates; enhanced bundles up to 16 deduplicated text candidates within 9000 chars plus two images. Figure access is an intentional modality difference; selected-evidence metrics are descriptive, not a controlled quality effect.",
+  "scope": "Development regression set with agent-reviewed references. Independent human review and held-out validation pending. No model training. Batched cached query vectors; timings are not per-request latencies."
+}

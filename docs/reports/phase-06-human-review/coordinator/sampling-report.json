@@ -1,0 +1,42 @@
+{
+  "seed": 42,
+  "per_stratum": 4,
+  "count": 17,
+  "distribution": [
+    {
+      "equipment_type": "baie SAN",
+      "category": "clarification",
+      "reference_stratum": "annotated-reference",
+      "eligible": 1,
+      "sampled": 1
+    },
+    {
+      "equipment_type": "baie SAN",
+      "category": "clarification",
+      "reference_stratum": "not-graded",
+      "eligible": 17,
+      "sampled": 4
+    },
+    {
+      "equipment_type": "baie SAN",
+      "category": "clarification",
+      "reference_stratum": "other-passage",
+      "eligible": 17,
+      "sampled": 4
+    },
+    {
+      "equipment_type": "baie SAN",
+      "category": "text",
+      "reference_stratum": "annotated-reference",
+      "eligible": 15,
+      "sampled": 4
+    },
+    {
+      "equipment_type": "baie SAN",
+      "category": "text",
+      "reference_stratum": "other-passage",
+      "eligible": 202,
+      "sampled": 4
+    }
+  ]
+}

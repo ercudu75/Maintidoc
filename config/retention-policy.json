@@ -1,0 +1,7 @@
+{
+  "invitation_valid_hours": 24,
+  "invitation_cleanup_hours": 48,
+  "audit_event_days": 180,
+  "draft_days": 30,
+  "closed_ticket_days": 180
+}

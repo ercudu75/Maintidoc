@@ -1,0 +1,293 @@
+{
+  "date": "2026-11-05",
+  "cases": [
+    {
+      "case": "text-alarm",
+      "elapsed_seconds": 152.25,
+      "answer": {
+        "request_id": "d56eb326-f97f-4eb1-bcd0-4c809a666c91",
+        "status": "answered",
+        "answer": "Le code AL-01 signifie \"Chemin FC degrade\" et est associé à un état \"Orange\" dans le simulateur SAN-LAB 2000. La réponse documentaire indique de vérifier DIAG-FC-01 et FIG-02.",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p5:table-1",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "6bf0f3a3-ccb6-4e97-9d8a-a64bf86dd74e",
+            "page": 5
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p5:text-5",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "6bf0f3a3-ccb6-4e97-9d8a-a64bf86dd74e",
+            "page": 5
+          }
+        ],
+        "claims": [
+          {
+            "text": "Le code AL-01 signifie \"Chemin FC degrade\" et est associé à un état \"Orange\" dans le simulateur SAN-LAB 2000.",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:table-1",
+              "SAN-MAN-001:1.1:p5:text-5"
+            ]
+          },
+          {
+            "text": "La réponse documentaire indique de vérifier DIAG-FC-01 et FIG-02.",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:table-1",
+              "SAN-MAN-001:1.1:p5:text-5"
+            ]
+          }
+        ],
+        "observations": [],
+        "uncertainties": [],
+        "clarification_question": ""
+      },
+      "support_checks": [
+        {
+          "claim_index": 0,
+          "verdict": "supported",
+          "reason": "La source S2-L1 indique que le code AL-01 est associé à l'état \"Orange\" et la source S2-L2 confirme que la signification est \"Chemin FC degrade\". L'affirmation correspond exactement à ces informations. [Contexte cité complet : aucun sous-extrait sélectionné.]",
+          "quotes": [
+            "Code | Etat | Signification pour le simulateur | Reponse documentaire\nAL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02",
+            "AL-01\nOrange\nChemin FC degrade\nVerifier DIAG-FC-01 et FIG-02"
+          ],
+          "source_spans": []
+        },
+        {
+          "claim_index": 1,
+          "verdict": "supported",
+          "reason": "La source S2-L3 indique explicitement que la réponse documentaire est \"Verifier DIAG-FC-01 et FIG-02\", ce qui correspond exactement à l'affirmation. [Contexte cité complet : aucun sous-extrait sélectionné.]",
+          "quotes": [
+            "Code | Etat | Signification pour le simulateur | Reponse documentaire\nAL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02",
+            "AL-01\nOrange\nChemin FC degrade\nVerifier DIAG-FC-01 et FIG-02"
+          ],
+          "source_spans": []
+        }
+      ],
+      "versions": {
+        "retrieval": "hybrid-multilingual-v1",
+        "encoders": {
+          "text": {
+            "name": "BAAI/bge-m3",
+            "dimensions": 1024,
+            "normalized": true,
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+          },
+          "image": {
+            "name": "sentence-transformers/clip-ViT-B-32",
+            "dimensions": 512,
+            "normalized": true,
+            "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+          }
+        },
+        "ranking": {
+          "visual_text": {
+            "name": "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+            "dimensions": 512,
+            "license": "Apache-2.0",
+            "revision": "58edf8cada9e398793dca955574a48cbb7f18be2"
+          },
+          "reranker": {
+            "name": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+            "license": "Apache-2.0",
+            "revision": "1427fd652930e4ba29e8149678df786c240d8825"
+          }
+        },
+        "indexes": {
+          "SAN-MAN-001": "6bf0f3a3-ccb6-4e97-9d8a-a64bf86dd74e"
+        },
+        "model": "qwen3:8b",
+        "model_details": "parent_model='' format='gguf' family='qwen3' families=['qwen3'] parameter_size='8.2B' quantization_level='Q4_K_M'",
+        "prompt_sha256": "29701cf2c7e63b7c7609f34882e05ad4d4d85502260633b574a11f82efb19f8b",
+        "prompt": "answer_v2",
+        "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "support_prompt_sha256": "a43baf17ddc102631bb237c8e4ea0289ea5f7066156c81c82b9c2c8db7a7a912"
+      },
+      "error": null,
+      "ranked": [
+        {
+          "id": "SAN-MAN-001:1.1:p5:table-1",
+          "page": 5,
+          "score": 4.0989508628845215
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p7:text-10",
+          "page": 7,
+          "score": 2.8061811923980713
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p5:text-5",
+          "page": 5,
+          "score": 2.7137975692749023
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p7:table-3",
+          "page": 7,
+          "score": 1.3443042039871216
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p9:text-8",
+          "page": 9,
+          "score": -0.7854425311088562
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p5:text-14",
+          "page": 5,
+          "score": -1.4108972549438477
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p5:text-7",
+          "page": 5,
+          "score": -1.944175124168396
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p7:text-12",
+          "page": 7,
+          "score": -2.4821579456329346
+        }
+      ]
+    },
+    {
+      "case": "synthetic-photo-from-manual",
+      "elapsed_seconds": 139.14,
+      "answer": {
+        "request_id": "cd1f34fd-a2d1-4ce2-b010-390d871b3550",
+        "status": "answered",
+        "answer": "AL-01 est un code d'alerte associé à une couleur orange. AL-01 indique un \"Chemin FC dégradé\" dans le simulateur SAN-LAB 2000.",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p5:table-1",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "6bf0f3a3-ccb6-4e97-9d8a-a64bf86dd74e",
+            "page": 5
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p5:text-5",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "6bf0f3a3-ccb6-4e97-9d8a-a64bf86dd74e",
+            "page": 5
+          }
+        ],
+        "claims": [
+          {
+            "text": "AL-01 est un code d'alerte associé à une couleur orange.",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:table-1",
+              "SAN-MAN-001:1.1:p5:text-5"
+            ]
+          },
+          {
+            "text": "AL-01 indique un \"Chemin FC dégradé\" dans le simulateur SAN-LAB 2000.",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:table-1",
+              "SAN-MAN-001:1.1:p5:text-5"
+            ]
+          }
+        ],
+        "observations": [
+          "Observation visuelle non confirmée : technical_diagram",
+          "Couleurs détectées (à vérifier) : vert, orange, rouge"
+        ],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "used_images": true,
+      "support_checks": [
+        {
+          "claim_index": 0,
+          "verdict": "supported",
+          "reason": "La source S1-L1 indique que AL-01 est associé à la couleur orange, ce qui soutient l'affirmation. [Contexte cité complet : aucun sous-extrait sélectionné.]",
+          "quotes": [
+            "Code | Etat | Signification pour le simulateur | Reponse documentaire\nAL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02",
+            "AL-01\nOrange\nChemin FC degrade\nVerifier DIAG-FC-01 et FIG-02"
+          ],
+          "source_spans": []
+        },
+        {
+          "claim_index": 1,
+          "verdict": "supported",
+          "reason": "La source S0-L1 affirme que AL-01 signifie \"Chemin FC dégradé\" dans le simulateur, ce qui correspond à l'affirmation. [Contexte cité complet : aucun sous-extrait sélectionné.]",
+          "quotes": [
+            "Code | Etat | Signification pour le simulateur | Reponse documentaire\nAL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02",
+            "AL-01\nOrange\nChemin FC degrade\nVerifier DIAG-FC-01 et FIG-02"
+          ],
+          "source_spans": []
+        }
+      ],
+      "versions": {
+        "retrieval": "hybrid-multilingual-v1",
+        "encoders": {
+          "text": {
+            "name": "BAAI/bge-m3",
+            "dimensions": 1024,
+            "normalized": true,
+            "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+          },
+          "image": {
+            "name": "sentence-transformers/clip-ViT-B-32",
+            "dimensions": 512,
+            "normalized": true,
+            "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+          }
+        },
+        "ranking": {
+          "visual_text": {
+            "name": "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+            "dimensions": 512,
+            "license": "Apache-2.0",
+            "revision": "58edf8cada9e398793dca955574a48cbb7f18be2"
+          },
+          "reranker": {
+            "name": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+            "license": "Apache-2.0",
+            "revision": "1427fd652930e4ba29e8149678df786c240d8825"
+          }
+        },
+        "indexes": {
+          "SAN-MAN-001": "6bf0f3a3-ccb6-4e97-9d8a-a64bf86dd74e"
+        },
+        "model": "qwen3:8b",
+        "model_details": "parent_model='' format='gguf' family='qwen3' families=['qwen3'] parameter_size='8.2B' quantization_level='Q4_K_M'",
+        "prompt_sha256": "29701cf2c7e63b7c7609f34882e05ad4d4d85502260633b574a11f82efb19f8b",
+        "prompt": "answer_v2",
+        "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "vision_helper": "maintidoc-qwen3-vl:2b",
+        "support_prompt_sha256": "a43baf17ddc102631bb237c8e4ea0289ea5f7066156c81c82b9c2c8db7a7a912"
+      },
+      "error": null
+    },
+    {
+      "case": "synthetic-irrelevant-photo",
+      "elapsed_seconds": 21.91,
+      "answer": {
+        "request_id": "bfc5c67f-f662-402a-b625-471e7e45216b",
+        "status": "needs_clarification",
+        "answer": "La photo n'est pas reconnue comme une vue ou un schéma SAN exploitable.",
+        "citations": [],
+        "claims": [],
+        "observations": [],
+        "uncertainties": [
+          "photo_not_relevant"
+        ],
+        "clarification_question": "Pouvez-vous fournir une photo lisible du panneau et son code d'alarme ?"
+      },
+      "error": null
+    }
+  ],
+  "measurements": {
+    "python_rss_bytes": 2280980480,
+    "ollama_processes_rss_bytes": 33636352,
+    "ollama_allocated_model_bytes": 6194766806
+  },
+  "hardware": "Apple Silicon, 16 GB unified memory",
+  "scope": "Three functional examples, not a general accuracy/safety or latency benchmark. Ollama RSS is shared process usage. Negative case rerun after the conservative consistency gate was added.",
+  "resolved_failure": "The helper initially returned relevant_to_san=true together with content_kind=unrelated. Either negative signal now forces clarification; a live rerun and both Boolean variants are tested.",
+  "retrieval_settings": {
+    "experimental_reranking_enabled": true,
+    "note": "Live smoke runs used the reranked path; the released default leaves reranking off after the broader comparison."
+  }
+}

@@ -1,0 +1,12 @@
+[server]
+address = "127.0.0.1"
+enableXsrfProtection = true
+enableCORS = true
+enableStaticServing = false
+maxUploadSize = 12
+
+[client]
+showErrorDetails = "none"
+
+[browser]
+gatherUsageStats = false

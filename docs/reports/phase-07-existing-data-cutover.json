@@ -1,0 +1,43 @@
+{
+  "status": "passed",
+  "sqlite_verified_unchanged": true,
+  "password_hashes_preserved": true,
+  "old_accounts_active": 3,
+  "active_roles": {
+    "admin": 1,
+    "supervisor": 1,
+    "technician": 1,
+    "user": 1
+  },
+  "user_group_memberships": 4,
+  "privacy_requests": 7,
+  "row_counts": {
+    "catalog.sqlite3": 468,
+    "identity.sqlite3": 4,
+    "maintenance-demo.sqlite3": 6,
+    "workflow/workflow.sqlite3": 6
+  },
+  "maintenance_records": [
+    [
+      "incident",
+      "historical",
+      3
+    ],
+    [
+      "ticket",
+      "closed",
+      3
+    ]
+  ],
+  "companion_files_verified": 53,
+  "original_qdrant_collections": 12,
+  "query_pages": {
+    "text": 5,
+    "image": 5
+  },
+  "ollama": "0.40.21",
+  "browser_login_screen": true,
+  "protected_ui_hidden_before_login": true,
+  "native_streamlit_stopped": true,
+  "streamlit_port": 18501
+}

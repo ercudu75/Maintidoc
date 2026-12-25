@@ -1,0 +1,51 @@
+{
+  "vision_profile_modelfile_sha256": "96f2064b1d073bb37678b3d57f090150598ec3f80a9a42ff90a871236bf56922",
+  "models": {
+    "maintidoc-qwen3-vl:2b": {
+      "digest": "e8c1f8a756378d8438cc540900517064d70892f003f1b9102de25aa9878e4a4d",
+      "size_bytes": 1889519330,
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools"
+      ],
+      "license": "Apache-2.0",
+      "quantization": "Q4_K_M"
+    },
+    "qwen3-vl:2b": {
+      "digest": "0635d9d857d497aeadba3d7d27485746c50554446f9f6ec01ef39788221adbe8",
+      "size_bytes": 1889519687,
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "license": "Apache-2.0",
+      "quantization": "Q4_K_M"
+    },
+    "qwen3:4b": {
+      "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "size_bytes": 2497293931,
+      "capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "license": "Apache-2.0",
+      "quantization": "Q4_K_M"
+    },
+    "qwen3:8b": {
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "size_bytes": 5225388164,
+      "capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "license": "Apache-2.0",
+      "quantization": "Q4_K_M"
+    }
+  },
+  "note": "Project vision alias reuses installed weights; instruct renderer/parser prevents the original thinking-loop issue."
+}

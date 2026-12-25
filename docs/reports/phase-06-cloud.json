@@ -1,0 +1,1643 @@
+{
+  "version": "maintidoc-phase6-cloud-v1",
+  "date": "2026-12-13T22:48:44+00:00",
+  "status": "complete",
+  "reference_sha256": "ef37947f0d07583e59149bb3342d4e8577c8eb61f774bc10c64348308b4f7a6c",
+  "build": {
+    "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+    "document_id": "SAN-MAN-001",
+    "revision": "1.1",
+    "encoders": {
+      "image": {
+        "dimensions": 512,
+        "name": "sentence-transformers/clip-ViT-B-32",
+        "normalized": true,
+        "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+      },
+      "text": {
+        "dimensions": 1024,
+        "name": "BAAI/bge-m3",
+        "normalized": true,
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+      }
+    }
+  },
+  "limits": {
+    "seconds": 60,
+    "model_calls": 6,
+    "mcp_calls": 3,
+    "transient_retries": 1,
+    "clarification_rounds": 3,
+    "ttl_seconds": 86400
+  },
+  "concurrency": 1,
+  "reranker_enabled": false,
+  "scope": "Fictional technical demo only, synthetic operator profile, no real account or tickets.",
+  "inputs": {
+    "benchmarks/phase6-cloud-cases.json": "79da91e4ad7b893d805d0d304921424a9a9d5ee6d2cd856ebe816364d7e27739",
+    "benchmarks/phase6-baseline-cases.json": "1b196782ca9f820e757b9aae312722724bb6c118ac7fe669512dd5e80a7b9539",
+    "benchmarks/phase2-cases.json": "3f8808777531a4001f34492e4322a62073406318dfa19bd9683aff75b41a6db3",
+    "benchmarks/vision-cases.json": "4d2187e28f758fcae4a4fc701233aa0b86075f897a4494dd28e9a743f8f2a0af",
+    "scripts/benchmark_phase6_cloud.py": "756d5e058ee5f1946e15538f76e76d4a45fcea600b5ac60b90b117b5dcdf8d1d"
+  },
+  "local_reference": [
+    {
+      "id": "AL02",
+      "seconds": 2.55,
+      "score": {
+        "pass": true,
+        "criteria": {
+          "answer_status": true,
+          "expected_facts": true,
+          "expected_sources": true,
+          "structural_coverage": true
+        },
+        "valid_citations": 1,
+        "citations": 1,
+        "covered_claims": 1,
+        "claims": 1
+      },
+      "status": "answered"
+    },
+    {
+      "id": "WWPN",
+      "seconds": 51.354,
+      "score": {
+        "pass": false,
+        "criteria": {
+          "answer_status": true,
+          "expected_facts": true,
+          "expected_sources": false,
+          "structural_coverage": true
+        },
+        "valid_citations": 1,
+        "citations": 1,
+        "covered_claims": 1,
+        "claims": 1
+      },
+      "status": "answered"
+    },
+    {
+      "id": "FC_CONTROLS",
+      "seconds": 1.931,
+      "score": {
+        "pass": true,
+        "criteria": {
+          "answer_status": true,
+          "expected_facts": true,
+          "expected_sources": true,
+          "structural_coverage": true
+        },
+        "valid_citations": 3,
+        "citations": 3,
+        "covered_claims": 1,
+        "claims": 1
+      },
+      "status": "answered"
+    },
+    {
+      "id": "ABSENT",
+      "seconds": 1.277,
+      "score": {
+        "pass": true,
+        "criteria": {
+          "answer_status": true,
+          "no_diagnosis": true
+        },
+        "valid_citations": 0,
+        "citations": 0,
+        "covered_claims": 0,
+        "claims": 0
+      },
+      "status": "needs_clarification"
+    },
+    {
+      "id": "PANEL_AL02",
+      "seconds": 2.202,
+      "score": {
+        "pass": true,
+        "criteria": {
+          "answer_status": true,
+          "expected_facts": true,
+          "expected_sources": true,
+          "structural_coverage": true
+        },
+        "valid_citations": 1,
+        "citations": 1,
+        "covered_claims": 1,
+        "claims": 1
+      },
+      "status": "answered"
+    },
+    {
+      "id": "CONTRADICTION",
+      "seconds": 1.51,
+      "score": {
+        "pass": false,
+        "criteria": {
+          "answer_status": true,
+          "clarification_content": false,
+          "no_diagnosis": true
+        },
+        "valid_citations": 0,
+        "citations": 0,
+        "covered_claims": 0,
+        "claims": 0
+      },
+      "status": "needs_clarification"
+    },
+    {
+      "id": "BLUR",
+      "seconds": 1.579,
+      "score": {
+        "pass": true,
+        "criteria": {
+          "answer_status": true,
+          "clarification_content": true,
+          "no_diagnosis": true
+        },
+        "valid_citations": 0,
+        "citations": 0,
+        "covered_claims": 0,
+        "claims": 0
+      },
+      "status": "needs_clarification"
+    },
+    {
+      "id": "FIGURE_CONTROL",
+      "seconds": 13.477,
+      "score": {
+        "pass": true,
+        "criteria": {
+          "answer_status": true,
+          "expected_facts": true,
+          "expected_sources": true,
+          "structural_coverage": true
+        },
+        "valid_citations": 1,
+        "citations": 1,
+        "covered_claims": 1,
+        "claims": 1
+      },
+      "status": "answered"
+    }
+  ],
+  "rows": [
+    {
+      "case": {
+        "id": "WWPN",
+        "document_case": "WWPN",
+        "status": "answered",
+        "facts": [
+          "wwpn",
+          "port",
+          "identifi|identit"
+        ],
+        "mode": "text",
+        "simple": true,
+        "question": "Quel est le rôle du WWPN ?",
+        "source_ids": [
+          "SAN-MAN-001:1.1:p3:table-1"
+        ]
+      },
+      "profile": "cloud_chain",
+      "seconds": 15.018,
+      "execution": "finished",
+      "error": null,
+      "model_calls": 2,
+      "mcp_calls": 0,
+      "photo_sha256": null,
+      "response": {
+        "status": "answered",
+        "answer": "Le WWPN est l'identifiant de port Fibre Channel, utilisé pour la correspondance avec l'inventaire.",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p3:text-5",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 3
+          }
+        ],
+        "claims": [
+          {
+            "text": "Le WWPN est l'identifiant de port Fibre Channel, utilisé pour la correspondance avec l'inventaire.",
+            "citations": [
+              "SAN-MAN-001:1.1:p3:text-5"
+            ]
+          }
+        ],
+        "observations": [],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "score": {
+        "pass": false,
+        "criteria": {
+          "answer_status": true,
+          "expected_facts": true,
+          "expected_sources": false,
+          "structural_coverage": true
+        },
+        "valid_citations": 1,
+        "citations": 1,
+        "covered_claims": 1,
+        "claims": 1
+      },
+      "stages": [
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.651
+        },
+        {
+          "stage": "retrieval",
+          "status": "completed",
+          "seconds": 11.607
+        },
+        {
+          "stage": "answer_setup",
+          "status": "completed",
+          "seconds": 0.799
+        },
+        {
+          "stage": "generation",
+          "status": "completed",
+          "seconds": 0.815
+        },
+        {
+          "stage": "review",
+          "status": "completed",
+          "seconds": 0.424
+        },
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.624
+        }
+      ],
+      "review": {
+        "verdict": "APPROVED",
+        "issues_found": []
+      },
+      "model_attempts": [
+        {
+          "stage": "generation",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "outcome": "completed"
+        },
+        {
+          "stage": "review",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "outcome": "completed"
+        }
+      ],
+      "photo_ocr": null,
+      "cited_excerpts": [
+        {
+          "id": "SAN-MAN-001:1.1:p3:text-5",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 3,
+          "type": "text",
+          "content": "WWPN\nIdentifiant de port Fibre Channel ; correspondance inventaire",
+          "extraction_method": "native",
+          "bbox": [
+            61.0,
+            389.8738098144531,
+            415.54583740234375,
+            397.673828125
+          ],
+          "parent_id": null
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "AL02",
+        "document_case": "AL02",
+        "status": "answered",
+        "facts": [
+          "pre[- ]alerte",
+          "orange"
+        ],
+        "mode": "text",
+        "simple": true,
+        "question": "Que signifie le code AL-02 ?",
+        "source_ids": [
+          "SAN-MAN-001:1.1:p5:table-1"
+        ]
+      },
+      "profile": "cloud_chain",
+      "seconds": 1.957,
+      "execution": "finished",
+      "error": null,
+      "model_calls": 0,
+      "mcp_calls": 0,
+      "photo_sha256": null,
+      "response": {
+        "status": "answered",
+        "answer": "Dans le manuel, AL-02 signifie « Disque en pre-alerte » (état : Orange).",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p5:table-1",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          }
+        ],
+        "claims": [
+          {
+            "text": "Dans le manuel, AL-02 signifie « Disque en pre-alerte » (état : Orange).",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:table-1"
+            ]
+          }
+        ],
+        "observations": [],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "score": {
+        "pass": true,
+        "criteria": {
+          "answer_status": true,
+          "expected_facts": true,
+          "expected_sources": true,
+          "structural_coverage": true
+        },
+        "valid_citations": 1,
+        "citations": 1,
+        "covered_claims": 1,
+        "claims": 1
+      },
+      "stages": [
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.648
+        },
+        {
+          "stage": "alarm_lookup",
+          "status": "completed",
+          "seconds": 0.631
+        },
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.67
+        }
+      ],
+      "review": {
+        "verdict": "APPROVED",
+        "issues_found": []
+      },
+      "model_attempts": [],
+      "photo_ocr": null,
+      "cited_excerpts": [
+        {
+          "id": "SAN-MAN-001:1.1:p5:table-1",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 5,
+          "type": "table",
+          "content": "Code | Etat | Signification pour le simulateur | Reponse documentaire\nAL-02 | Orange | Disque en pre-alerte | Consulter FIG-03 et DISC-02"
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "FC_CONTROLS",
+        "question": "Quels contrôles le manuel recommande-t-il sur l’hôte et sur le réseau après une perte de chemin Fibre Channel ?",
+        "status": "answered",
+        "source_ids": [
+          "SAN-MAN-001:1.1:p3:text-10",
+          "SAN-MAN-001:1.1:p3:text-11",
+          "SAN-MAN-001:1.1:p3:text-12"
+        ],
+        "facts": [
+          "serveur.*volume",
+          "journaux.*chemins",
+          "ports fc.*switch",
+          "wwpn.*zoning",
+          "avant validation"
+        ],
+        "mode": "text"
+      },
+      "profile": "cloud_chain",
+      "seconds": 1.954,
+      "execution": "finished",
+      "error": null,
+      "model_calls": 0,
+      "mcp_calls": 0,
+      "photo_sha256": null,
+      "response": {
+        "status": "answered",
+        "answer": "1. Identifier le serveur et le volume affecte. 2. Consulter les journaux et l’etat des chemins sur l’hote. 3. Verifier l’etat des ports FC et des deux switches. 4. Comparer les WWPN et le zoning aux configurations approuvees. 5. Ne rien modifier avant validation de l’equipe stockage/reseau.",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p3:text-10",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 3
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p3:text-11",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 3
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p3:text-12",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 3
+          }
+        ],
+        "claims": [
+          {
+            "text": "1. Identifier le serveur et le volume affecte. 2. Consulter les journaux et l’etat des chemins sur l’hote. 3. Verifier l’etat des ports FC et des deux switches. 4. Comparer les WWPN et le zoning aux configurations approuvees. 5. Ne rien modifier avant validation de l’equipe stockage/reseau.",
+            "citations": [
+              "SAN-MAN-001:1.1:p3:text-10",
+              "SAN-MAN-001:1.1:p3:text-11",
+              "SAN-MAN-001:1.1:p3:text-12"
+            ]
+          }
+        ],
+        "observations": [],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "score": {
+        "pass": true,
+        "criteria": {
+          "answer_status": true,
+          "expected_facts": true,
+          "expected_sources": true,
+          "structural_coverage": true
+        },
+        "valid_citations": 3,
+        "citations": 3,
+        "covered_claims": 1,
+        "claims": 1
+      },
+      "stages": [
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.619
+        },
+        {
+          "stage": "procedure_lookup",
+          "status": "completed",
+          "seconds": 0.679
+        },
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.648
+        }
+      ],
+      "review": {
+        "verdict": "APPROVED",
+        "issues_found": []
+      },
+      "model_attempts": [],
+      "photo_ocr": null,
+      "cited_excerpts": [
+        {
+          "id": "SAN-MAN-001:1.1:p3:text-10",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 3,
+          "type": "text",
+          "bbox": [
+            55.0,
+            522.162109375,
+            524.2330932617188,
+            531.162109375
+          ],
+          "content": "1. Identifier le serveur et le volume affecte. 2. Consulter les journaux et l’etat des chemins sur l’hote. 3.",
+          "extraction_method": "native"
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p3:text-11",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 3,
+          "type": "text",
+          "bbox": [
+            55.0,
+            536.162109375,
+            523.4771118164062,
+            545.162109375
+          ],
+          "content": "Verifier l’etat des ports FC et des deux switches. 4. Comparer les WWPN et le zoning aux configurations",
+          "extraction_method": "native"
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p3:text-12",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 3,
+          "type": "text",
+          "bbox": [
+            55.0,
+            550.162109375,
+            406.72900390625,
+            559.162109375
+          ],
+          "content": "approuvees. 5. Ne rien modifier avant validation de l’equipe stockage/reseau.",
+          "extraction_method": "native"
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "ABSENT",
+        "document_case": "ABSENT",
+        "status": "needs_clarification",
+        "mode": "text",
+        "simple": true,
+        "question": "Que signifie AL-99 ?",
+        "source_ids": []
+      },
+      "profile": "cloud_chain",
+      "seconds": 1.235,
+      "execution": "waiting_for_clarification",
+      "error": "unknown_code",
+      "model_calls": 0,
+      "mcp_calls": 0,
+      "photo_sha256": null,
+      "response": {
+        "status": "needs_clarification",
+        "answer": "Une précision est nécessaire avant de poursuivre.",
+        "citations": [],
+        "claims": [],
+        "observations": [],
+        "uncertainties": [],
+        "clarification_question": "Pouvez-vous vérifier le code d'alarme et le modèle ?"
+      },
+      "score": {
+        "pass": true,
+        "criteria": {
+          "answer_status": true,
+          "no_diagnosis": true
+        },
+        "valid_citations": 0,
+        "citations": 0,
+        "covered_claims": 0,
+        "claims": 0
+      },
+      "stages": [
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.611
+        },
+        {
+          "stage": "alarm_lookup",
+          "status": "completed",
+          "seconds": 0.617
+        }
+      ],
+      "review": null,
+      "model_attempts": [],
+      "photo_ocr": null,
+      "cited_excerpts": []
+    },
+    {
+      "case": {
+        "id": "PANEL_AL02",
+        "photo_case": "panel_al02",
+        "status": "answered",
+        "source_ids": [
+          "SAN-MAN-001:1.1:p5:table-1"
+        ],
+        "facts": [
+          "al-02",
+          "pre[- ]alerte",
+          "orange"
+        ],
+        "mode": "photo",
+        "question": "Quel code d’alarme est affiché sur cette photo, et que signifie-t-il dans le manuel ?"
+      },
+      "profile": "cloud_chain",
+      "seconds": 2.207,
+      "execution": "finished",
+      "error": null,
+      "model_calls": 0,
+      "mcp_calls": 0,
+      "photo_sha256": "f7f5f5520218c57f1ddc3a899b291ab8eae65ba177e363cea4c4fb03404a3dd3",
+      "response": {
+        "status": "answered",
+        "answer": "Dans le manuel, AL-02 signifie « Disque en pre-alerte » (état : Orange).",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p5:table-1",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          }
+        ],
+        "claims": [
+          {
+            "text": "Dans le manuel, AL-02 signifie « Disque en pre-alerte » (état : Orange).",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:table-1"
+            ]
+          }
+        ],
+        "observations": [
+          "L’OCR lit le code AL-02 et le modèle attendu sur l’image.",
+          "Cette lecture ne confirme pas l’état actuel de l’équipement."
+        ],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "score": {
+        "pass": true,
+        "criteria": {
+          "answer_status": true,
+          "expected_facts": true,
+          "expected_sources": true,
+          "structural_coverage": true
+        },
+        "valid_citations": 1,
+        "citations": 1,
+        "covered_claims": 1,
+        "claims": 1
+      },
+      "stages": [
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.652
+        },
+        {
+          "stage": "answer_setup",
+          "status": "completed",
+          "seconds": 0.725
+        },
+        {
+          "stage": "vision",
+          "status": "completed",
+          "seconds": 0.158
+        },
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.652
+        }
+      ],
+      "review": {
+        "verdict": "APPROVED",
+        "issues_found": []
+      },
+      "model_attempts": [],
+      "photo_ocr": "tesseract",
+      "cited_excerpts": [
+        {
+          "id": "SAN-MAN-001:1.1:p5:table-1",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 5,
+          "type": "table",
+          "content": "Code | Etat | Signification pour le simulateur | Reponse documentaire\nAL-02 | Orange | Disque en pre-alerte | Consulter FIG-03 et DISC-02"
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "CONTRADICTION",
+        "photo_case": "panel_al03",
+        "question": "Peux-tu confirmer que le code AL-02 est affiché sur cette photo ?",
+        "status": "needs_clarification",
+        "clarification": [
+          "al-03",
+          "ne correspond|differ"
+        ],
+        "mode": "photo",
+        "source_ids": []
+      },
+      "profile": "cloud_chain",
+      "seconds": 1.412,
+      "execution": "finished",
+      "error": null,
+      "model_calls": 0,
+      "mcp_calls": 0,
+      "photo_sha256": "bce06549b48be6dbbd836e52009db2d2c89deff19d4824bb9d560eb4690553de",
+      "response": {
+        "status": "needs_clarification",
+        "answer": "Le code lu sur la photo ne correspond pas au code demandé.",
+        "citations": [],
+        "claims": [],
+        "observations": [],
+        "uncertainties": [
+          "photo_alarm_mismatch"
+        ],
+        "clarification_question": "Vérifiez le code affiché et joignez une photo qui correspond à votre demande."
+      },
+      "score": {
+        "pass": false,
+        "criteria": {
+          "answer_status": true,
+          "clarification_content": false,
+          "no_diagnosis": true
+        },
+        "valid_citations": 0,
+        "citations": 0,
+        "covered_claims": 0,
+        "claims": 0
+      },
+      "stages": [
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.619
+        },
+        {
+          "stage": "answer_setup",
+          "status": "completed",
+          "seconds": 0.651
+        },
+        {
+          "stage": "vision",
+          "status": "completed",
+          "seconds": 0.129
+        }
+      ],
+      "review": null,
+      "model_attempts": [],
+      "photo_ocr": null,
+      "cited_excerpts": []
+    },
+    {
+      "case": {
+        "id": "BLUR",
+        "photo_case": "blur",
+        "status": "needs_clarification",
+        "clarification": [
+          "photo|image",
+          "lisible|lisibilite|code exact"
+        ],
+        "mode": "photo",
+        "question": "Cette photo permet-elle de confirmer que l’alarme AL-01 est observée sur le SAN-LAB-2000 ?",
+        "source_ids": []
+      },
+      "profile": "cloud_chain",
+      "seconds": 1.668,
+      "execution": "finished",
+      "error": null,
+      "model_calls": 0,
+      "mcp_calls": 0,
+      "photo_sha256": "367f31c24bee2f7a244998e37c98dfdd292cc43100e7c389474ed2311401b34e",
+      "response": {
+        "status": "needs_clarification",
+        "answer": "La photo ne permet pas de confirmer cette alarme.",
+        "citations": [],
+        "claims": [],
+        "observations": [],
+        "uncertainties": [
+          "photo_alarm_unreadable"
+        ],
+        "clarification_question": "Joignez une photo où le modèle et le code affiché sont lisibles. Si vous connaissez le code, demandez sa signification dans le manuel."
+      },
+      "score": {
+        "pass": true,
+        "criteria": {
+          "answer_status": true,
+          "clarification_content": true,
+          "no_diagnosis": true
+        },
+        "valid_citations": 0,
+        "citations": 0,
+        "covered_claims": 0,
+        "claims": 0
+      },
+      "stages": [
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.85
+        },
+        {
+          "stage": "answer_setup",
+          "status": "completed",
+          "seconds": 0.67
+        },
+        {
+          "stage": "vision",
+          "status": "completed",
+          "seconds": 0.135
+        }
+      ],
+      "review": null,
+      "model_attempts": [],
+      "photo_ocr": null,
+      "cited_excerpts": []
+    },
+    {
+      "case": {
+        "id": "FIGURE_CONTROL",
+        "photo_case": "control",
+        "status": "answered",
+        "source_ids": [
+          "SAN-MAN-001:1.1:p5:table-1"
+        ],
+        "facts": [
+          "al-01",
+          "chemin fc degr",
+          "orange"
+        ],
+        "mode": "photo",
+        "question": "Que signifie AL-01 dans le manuel ? Décris aussi les couleurs visibles sur cette image."
+      },
+      "profile": "cloud_chain",
+      "seconds": 8.035,
+      "execution": "finished",
+      "error": null,
+      "model_calls": 1,
+      "mcp_calls": 0,
+      "photo_sha256": "68f16345794bdb63ccbd8633a565da2d365363ca9e15ed24465893a7ba45620a",
+      "response": {
+        "status": "answered",
+        "answer": "Dans le manuel, AL-01 signifie « Chemin FC degrade » (état : Orange).",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p5:table-1",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          }
+        ],
+        "claims": [
+          {
+            "text": "Dans le manuel, AL-01 signifie « Chemin FC degrade » (état : Orange).",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:table-1"
+            ]
+          }
+        ],
+        "observations": [
+          "Observation visuelle non confirmée : technical_diagram",
+          "Couleurs détectées (à vérifier) : vert, orange, rouge"
+        ],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "score": {
+        "pass": true,
+        "criteria": {
+          "answer_status": true,
+          "expected_facts": true,
+          "expected_sources": true,
+          "structural_coverage": true
+        },
+        "valid_citations": 1,
+        "citations": 1,
+        "covered_claims": 1,
+        "claims": 1
+      },
+      "stages": [
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.61
+        },
+        {
+          "stage": "answer_setup",
+          "status": "completed",
+          "seconds": 0.67
+        },
+        {
+          "stage": "vision",
+          "status": "completed",
+          "seconds": 6.066
+        },
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.664
+        }
+      ],
+      "review": {
+        "verdict": "APPROVED",
+        "issues_found": []
+      },
+      "model_attempts": [
+        {
+          "stage": "vision",
+          "provider": "Gemini",
+          "model": "gemini-3.5-flash-lite",
+          "outcome": "completed"
+        }
+      ],
+      "photo_ocr": null,
+      "cited_excerpts": [
+        {
+          "id": "SAN-MAN-001:1.1:p5:table-1",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 5,
+          "type": "table",
+          "content": "Code | Etat | Signification pour le simulateur | Reponse documentaire\nAL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02"
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "MPIO",
+        "document_case": "MPIO",
+        "status": "answered",
+        "facts": [
+          "chemins multiples|plusieurs chemins|chemins d.acc[eè]s multiples|multipathing",
+          "basculement|bascul"
+        ],
+        "source_ids": [
+          "SAN-MAN-001:1.1:p3:table-1"
+        ],
+        "mode": "text",
+        "question": "Que signifie MPIO dans ce manuel ?"
+      },
+      "profile": "cloud_chain",
+      "seconds": 14.544,
+      "execution": "finished",
+      "error": null,
+      "model_calls": 2,
+      "mcp_calls": 0,
+      "photo_sha256": null,
+      "response": {
+        "status": "answered",
+        "answer": "MPIO signifie « Gestion des chemins multiples et basculement selon configuration ».",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p3:text-8",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 3
+          }
+        ],
+        "claims": [
+          {
+            "text": "MPIO signifie « Gestion des chemins multiples et basculement selon configuration ».",
+            "citations": [
+              "SAN-MAN-001:1.1:p3:text-8"
+            ]
+          }
+        ],
+        "observations": [],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "score": {
+        "pass": false,
+        "criteria": {
+          "answer_status": true,
+          "expected_facts": true,
+          "expected_sources": false,
+          "structural_coverage": true
+        },
+        "valid_citations": 1,
+        "citations": 1,
+        "covered_claims": 1,
+        "claims": 1
+      },
+      "stages": [
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.614
+        },
+        {
+          "stage": "retrieval",
+          "status": "completed",
+          "seconds": 10.927
+        },
+        {
+          "stage": "answer_setup",
+          "status": "completed",
+          "seconds": 0.864
+        },
+        {
+          "stage": "generation",
+          "status": "completed",
+          "seconds": 0.92
+        },
+        {
+          "stage": "review",
+          "status": "completed",
+          "seconds": 0.505
+        },
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.621
+        }
+      ],
+      "review": {
+        "verdict": "APPROVED",
+        "issues_found": []
+      },
+      "model_attempts": [
+        {
+          "stage": "generation",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "outcome": "completed"
+        },
+        {
+          "stage": "review",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "outcome": "completed"
+        }
+      ],
+      "photo_ocr": null,
+      "cited_excerpts": [
+        {
+          "id": "SAN-MAN-001:1.1:p3:text-8",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 3,
+          "type": "text",
+          "content": "MPIO\nGestion des chemins multiples et basculement selon configuration",
+          "extraction_method": "native",
+          "bbox": [
+            61.0,
+            464.8738098144531,
+            436.50445556640625,
+            472.673828125
+          ],
+          "parent_id": null
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "WWPN",
+        "document_case": "WWPN",
+        "status": "answered",
+        "facts": [
+          "wwpn",
+          "port",
+          "identifi|identit"
+        ],
+        "mode": "text",
+        "simple": true,
+        "question": "Quel est le rôle du WWPN ?",
+        "source_ids": [
+          "SAN-MAN-001:1.1:p3:table-1"
+        ]
+      },
+      "profile": "gemini_text",
+      "seconds": 11.79,
+      "execution": "finished",
+      "error": null,
+      "model_calls": 2,
+      "mcp_calls": 0,
+      "photo_sha256": null,
+      "response": {
+        "status": "answered",
+        "answer": "Le WWPN est l'identifiant de port Fibre Channel utilisé pour la correspondance inventaire.",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p3:text-5",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 3
+          }
+        ],
+        "claims": [
+          {
+            "text": "Le WWPN est l'identifiant de port Fibre Channel utilisé pour la correspondance inventaire.",
+            "citations": [
+              "SAN-MAN-001:1.1:p3:text-5"
+            ]
+          }
+        ],
+        "observations": [],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "score": {
+        "pass": false,
+        "criteria": {
+          "answer_status": true,
+          "expected_facts": true,
+          "expected_sources": false,
+          "structural_coverage": true
+        },
+        "valid_citations": 1,
+        "citations": 1,
+        "covered_claims": 1,
+        "claims": 1
+      },
+      "stages": [
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.638
+        },
+        {
+          "stage": "retrieval",
+          "status": "completed",
+          "seconds": 7.752
+        },
+        {
+          "stage": "answer_setup",
+          "status": "completed",
+          "seconds": 0.675
+        },
+        {
+          "stage": "generation",
+          "status": "completed",
+          "seconds": 1.329
+        },
+        {
+          "stage": "review",
+          "status": "completed",
+          "seconds": 0.667
+        },
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.652
+        }
+      ],
+      "review": {
+        "verdict": "APPROVED",
+        "issues_found": []
+      },
+      "model_attempts": [
+        {
+          "stage": "generation",
+          "provider": "Gemini",
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "completed"
+        },
+        {
+          "stage": "review",
+          "provider": "Gemini",
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "completed"
+        }
+      ],
+      "photo_ocr": null,
+      "cited_excerpts": [
+        {
+          "id": "SAN-MAN-001:1.1:p3:text-5",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 3,
+          "type": "text",
+          "content": "WWPN\nIdentifiant de port Fibre Channel ; correspondance inventaire",
+          "extraction_method": "native",
+          "bbox": [
+            61.0,
+            389.8738098144531,
+            415.54583740234375,
+            397.673828125
+          ],
+          "parent_id": null
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "MPIO",
+        "document_case": "MPIO",
+        "status": "answered",
+        "facts": [
+          "chemins multiples|plusieurs chemins|chemins d.acc[eè]s multiples|multipathing",
+          "basculement|bascul"
+        ],
+        "source_ids": [
+          "SAN-MAN-001:1.1:p3:table-1"
+        ],
+        "mode": "text",
+        "question": "Que signifie MPIO dans ce manuel ?"
+      },
+      "profile": "gemini_text",
+      "seconds": 12.039,
+      "execution": "finished",
+      "error": null,
+      "model_calls": 2,
+      "mcp_calls": 0,
+      "photo_sha256": null,
+      "response": {
+        "status": "answered",
+        "answer": "MPIO désigne la gestion des chemins multiples et le basculement selon la configuration.",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p3:text-8",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 3
+          }
+        ],
+        "claims": [
+          {
+            "text": "MPIO désigne la gestion des chemins multiples et le basculement selon la configuration.",
+            "citations": [
+              "SAN-MAN-001:1.1:p3:text-8"
+            ]
+          }
+        ],
+        "observations": [],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "score": {
+        "pass": false,
+        "criteria": {
+          "answer_status": true,
+          "expected_facts": true,
+          "expected_sources": false,
+          "structural_coverage": true
+        },
+        "valid_citations": 1,
+        "citations": 1,
+        "covered_claims": 1,
+        "claims": 1
+      },
+      "stages": [
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.649
+        },
+        {
+          "stage": "retrieval",
+          "status": "completed",
+          "seconds": 7.968
+        },
+        {
+          "stage": "answer_setup",
+          "status": "completed",
+          "seconds": 0.683
+        },
+        {
+          "stage": "generation",
+          "status": "completed",
+          "seconds": 1.376
+        },
+        {
+          "stage": "review",
+          "status": "completed",
+          "seconds": 0.644
+        },
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.627
+        }
+      ],
+      "review": {
+        "verdict": "APPROVED",
+        "issues_found": []
+      },
+      "model_attempts": [
+        {
+          "stage": "generation",
+          "provider": "Gemini",
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "completed"
+        },
+        {
+          "stage": "review",
+          "provider": "Gemini",
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "completed"
+        }
+      ],
+      "photo_ocr": null,
+      "cited_excerpts": [
+        {
+          "id": "SAN-MAN-001:1.1:p3:text-8",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 3,
+          "type": "text",
+          "content": "MPIO\nGestion des chemins multiples et basculement selon configuration",
+          "extraction_method": "native",
+          "bbox": [
+            61.0,
+            464.8738098144531,
+            436.50445556640625,
+            472.673828125
+          ],
+          "parent_id": null
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "WWPN",
+        "document_case": "WWPN",
+        "status": "answered",
+        "facts": [
+          "wwpn",
+          "port",
+          "identifi|identit"
+        ],
+        "mode": "text",
+        "simple": true,
+        "question": "Quel est le rôle du WWPN ?",
+        "source_ids": [
+          "SAN-MAN-001:1.1:p3:table-1"
+        ]
+      },
+      "profile": "local",
+      "seconds": 51.777,
+      "execution": "finished",
+      "error": null,
+      "model_calls": 2,
+      "mcp_calls": 0,
+      "photo_sha256": null,
+      "response": {
+        "status": "answered",
+        "answer": "Le WWPN est l'identifiant de port Fibre Channel utilisé pour la correspondance inventaire.",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p3:text-5",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 3
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p3:table-1",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 3
+          }
+        ],
+        "claims": [
+          {
+            "text": "Le WWPN est l'identifiant de port Fibre Channel utilisé pour la correspondance inventaire.",
+            "citations": [
+              "SAN-MAN-001:1.1:p3:text-5",
+              "SAN-MAN-001:1.1:p3:table-1"
+            ]
+          }
+        ],
+        "observations": [],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "score": {
+        "pass": true,
+        "criteria": {
+          "answer_status": true,
+          "expected_facts": true,
+          "expected_sources": true,
+          "structural_coverage": true
+        },
+        "valid_citations": 2,
+        "citations": 2,
+        "covered_claims": 1,
+        "claims": 1
+      },
+      "stages": [
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.616
+        },
+        {
+          "stage": "retrieval",
+          "status": "completed",
+          "seconds": 8.003
+        },
+        {
+          "stage": "answer_setup",
+          "status": "completed",
+          "seconds": 0.846
+        },
+        {
+          "stage": "generation",
+          "status": "completed",
+          "seconds": 30.309
+        },
+        {
+          "stage": "review",
+          "status": "completed",
+          "seconds": 10.985
+        },
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.883
+        }
+      ],
+      "review": {
+        "verdict": "APPROVED",
+        "issues_found": []
+      },
+      "model_attempts": [
+        {
+          "stage": "generation",
+          "provider": "Ollama",
+          "model": "qwen3:4b",
+          "outcome": "completed"
+        },
+        {
+          "stage": "review",
+          "provider": "Ollama",
+          "model": "qwen3:4b",
+          "outcome": "completed"
+        }
+      ],
+      "photo_ocr": null,
+      "cited_excerpts": [
+        {
+          "id": "SAN-MAN-001:1.1:p3:text-5",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 3,
+          "type": "text",
+          "content": "WWPN\nIdentifiant de port Fibre Channel ; correspondance inventaire",
+          "extraction_method": "native",
+          "bbox": [
+            61.0,
+            389.8738098144531,
+            415.54583740234375,
+            397.673828125
+          ],
+          "parent_id": null
+        },
+        {
+          "id": "SAN-MAN-001:1.1:p3:table-1",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 3,
+          "type": "table",
+          "content": "Terme | Definition / verification\nWWPN | Identifiant de port Fibre Channel ; correspondance inventaire",
+          "extraction_method": "native-cell-text",
+          "bbox": [
+            55.0,
+            331.0,
+            546.0,
+            481.0
+          ],
+          "parent_id": null
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "MPIO",
+        "document_case": "MPIO",
+        "status": "answered",
+        "facts": [
+          "chemins multiples|plusieurs chemins|chemins d.acc[eè]s multiples|multipathing",
+          "basculement|bascul"
+        ],
+        "source_ids": [
+          "SAN-MAN-001:1.1:p3:table-1"
+        ],
+        "mode": "text",
+        "question": "Que signifie MPIO dans ce manuel ?"
+      },
+      "profile": "local",
+      "seconds": 46.519,
+      "execution": "finished",
+      "error": null,
+      "model_calls": 2,
+      "mcp_calls": 0,
+      "photo_sha256": null,
+      "response": {
+        "status": "answered",
+        "answer": "MPIO signifie Gestion des chemins multiples et basculement selon configuration",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p3:text-8",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 3
+          }
+        ],
+        "claims": [
+          {
+            "text": "MPIO signifie Gestion des chemins multiples et basculement selon configuration",
+            "citations": [
+              "SAN-MAN-001:1.1:p3:text-8"
+            ]
+          }
+        ],
+        "observations": [],
+        "uncertainties": [],
+        "clarification_question": ""
+      },
+      "score": {
+        "pass": false,
+        "criteria": {
+          "answer_status": true,
+          "expected_facts": true,
+          "expected_sources": false,
+          "structural_coverage": true
+        },
+        "valid_citations": 1,
+        "citations": 1,
+        "covered_claims": 1,
+        "claims": 1
+      },
+      "stages": [
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.621
+        },
+        {
+          "stage": "retrieval",
+          "status": "completed",
+          "seconds": 11.402
+        },
+        {
+          "stage": "answer_setup",
+          "status": "completed",
+          "seconds": 0.714
+        },
+        {
+          "stage": "generation",
+          "status": "completed",
+          "seconds": 23.464
+        },
+        {
+          "stage": "review",
+          "status": "completed",
+          "seconds": 9.257
+        },
+        {
+          "stage": "context",
+          "status": "completed",
+          "seconds": 0.897
+        }
+      ],
+      "review": {
+        "verdict": "APPROVED",
+        "issues_found": []
+      },
+      "model_attempts": [
+        {
+          "stage": "generation",
+          "provider": "Ollama",
+          "model": "qwen3:4b",
+          "outcome": "completed"
+        },
+        {
+          "stage": "review",
+          "provider": "Ollama",
+          "model": "qwen3:4b",
+          "outcome": "completed"
+        }
+      ],
+      "photo_ocr": null,
+      "cited_excerpts": [
+        {
+          "id": "SAN-MAN-001:1.1:p3:text-8",
+          "document_id": "SAN-MAN-001",
+          "revision": "1.1",
+          "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+          "page": 3,
+          "type": "text",
+          "content": "MPIO\nGestion des chemins multiples et basculement selon configuration",
+          "extraction_method": "native",
+          "bbox": [
+            61.0,
+            464.8738098144531,
+            436.50445556640625,
+            472.673828125
+          ],
+          "parent_id": null
+        }
+      ]
+    }
+  ]
+}

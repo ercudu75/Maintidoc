@@ -1,0 +1,74 @@
+[
+  {
+    "library": "/path/to/MaintiDoc_SAN/data",
+    "namespace": "maintidoc_270e9813b36c4bcba23669ad688eaedd",
+    "url": "http://127.0.0.1:6333",
+    "collections": [
+      {
+        "source": "text_753bb18baf48eda31b284e3f",
+        "destination": "maintidoc_270e9813b36c4bcba23669ad688eaedd_text_753bb18baf48eda31b284e3f",
+        "copied": 150
+      },
+      {
+        "source": "image_aee3bb93d58b87ce7d7fc2dd",
+        "destination": "maintidoc_270e9813b36c4bcba23669ad688eaedd_image_aee3bb93d58b87ce7d7fc2dd",
+        "copied": 6
+      }
+    ],
+    "copied": 156
+  },
+  {
+    "library": "/path/to/MaintiDoc_SAN/data/notebook-phase1-2",
+    "namespace": "maintidoc_29d8fbab07b64c99ad4c917d9412ea36",
+    "url": "http://127.0.0.1:6333",
+    "collections": [
+      {
+        "source": "text_753bb18baf48eda31b284e3f",
+        "destination": "maintidoc_29d8fbab07b64c99ad4c917d9412ea36_text_753bb18baf48eda31b284e3f",
+        "copied": 150
+      },
+      {
+        "source": "image_aee3bb93d58b87ce7d7fc2dd",
+        "destination": "maintidoc_29d8fbab07b64c99ad4c917d9412ea36_image_aee3bb93d58b87ce7d7fc2dd",
+        "copied": 6
+      }
+    ],
+    "copied": 156
+  },
+  {
+    "library": "/path/to/MaintiDoc_SAN/data/phase2-validation",
+    "namespace": "maintidoc_d62ae4be6b804beca47161afd48842d0",
+    "url": "http://127.0.0.1:6333",
+    "collections": [
+      {
+        "source": "text_753bb18baf48eda31b284e3f",
+        "destination": "maintidoc_d62ae4be6b804beca47161afd48842d0_text_753bb18baf48eda31b284e3f",
+        "copied": 150
+      },
+      {
+        "source": "image_aee3bb93d58b87ce7d7fc2dd",
+        "destination": "maintidoc_d62ae4be6b804beca47161afd48842d0_image_aee3bb93d58b87ce7d7fc2dd",
+        "copied": 6
+      }
+    ],
+    "copied": 156
+  },
+  {
+    "library": "/path/to/MaintiDoc_SAN/data/ui-preview",
+    "namespace": "maintidoc_e1290e67f7a649c3a65814776d62ec21",
+    "url": "http://127.0.0.1:6333",
+    "collections": [
+      {
+        "source": "text_9c20dd391309f8f65b940c6e",
+        "destination": "maintidoc_e1290e67f7a649c3a65814776d62ec21_text_9c20dd391309f8f65b940c6e",
+        "copied": 150
+      },
+      {
+        "source": "image_9c20dd391309f8f65b940c6e",
+        "destination": "maintidoc_e1290e67f7a649c3a65814776d62ec21_image_9c20dd391309f8f65b940c6e",
+        "copied": 6
+      }
+    ],
+    "copied": 156
+  }
+]

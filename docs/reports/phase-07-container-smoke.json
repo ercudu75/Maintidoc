@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "endpoints": {
+    "urls": {
+      "qdrant": "http://qdrant:6333",
+      "ollama": "http://host.docker.internal:11434"
+    },
+    "qdrant": "1.20.0",
+    "ollama": "0.40.21",
+    "models": {
+      "qwen3:4b": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "maintidoc-qwen3-vl:2b": "e8c1f8a756378d8438cc540900517064d70892f003f1b9102de25aa9878e4a4d"
+    }
+  },
+  "document": {
+    "seconds": 85.059,
+    "status": "answered",
+    "reason": null,
+    "pages": [
+      3
+    ],
+    "trace": [
+      "validate",
+      "intent",
+      "retrieve",
+      "assess",
+      "generate",
+      "verify",
+      "finish"
+    ],
+    "local_attempts": [
+      {
+        "stage": "generation",
+        "provider": "Ollama",
+        "model": "qwen3:4b",
+        "outcome": "completed"
+      },
+      {
+        "stage": "review",
+        "provider": "Ollama",
+        "model": "qwen3:4b",
+        "outcome": "completed"
+      }
+    ],
+    "model_calls": 2,
+    "ok": true
+  },
+  "image_id": "sha256:73328403e068c49fa14971b8e685715fb559226a4cd3798052472c28f2e7076e",
+  "previous_run_seconds": 70.125
+}

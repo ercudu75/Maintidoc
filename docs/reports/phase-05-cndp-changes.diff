@@ -1,0 +1,1723 @@
+--- a/.gitignore
++++ b/.gitignore
+@@ -14,3 +14,4 @@
+ config/invitation-settings.json
+ config/provider-approvals.json
+ config/privacy-notice.md
++config/privacy-deployment.json
+--- a/config/phase5.env.example
++++ b/config/phase5.env.example
+@@ -6,3 +6,5 @@
+ MAINTIDOC_PUBLIC_BASE_URL=http://127.0.0.1:8501
+ # Set only after notice, template history, Gmail account and provider review.
+ MAINTIDOC_INVITATIONS_APPROVED=no
++# Absolute path on protected storage outside MAINTIDOC_DATA and its snapshots.
++MAINTIDOC_PRIVACY_RECOVERY_JOURNAL=
+--- /dev/null
++++ b/config/privacy-deployment.example.json
+@@ -0,0 +1,16 @@
++{
++  "frameworks": [],
++  "controller": "",
++  "contact": "",
++  "reviewed_by": "",
++  "assessment_reference": "",
++  "notice_version": "",
++  "notice_sha256": "",
++  "notice_review_reference": "",
++  "formalities": {
++    "kind": "",
++    "state": "pending",
++    "reference": "",
++    "scope": ""
++  }
++}
+--- a/config/privacy-notice.example.md
++++ b/config/privacy-notice.example.md
+@@ -16,7 +16,8 @@
+   journaux, demandes de droits et sauvegardes ; exceptions et déclencheurs].
+ - Droits : accès, rectification, effacement, limitation, opposition et
+   portabilité selon leurs conditions ; demande dans « Mon compte » ou au contact ci-dessus.
+-- Délai : un mois selon les règles applicables ; objectif interne de 21 jours.
++- Délais et recours : [distinguer les demandes et les cadres applicables].
++- Formalité CNDP : [référence et périmètre du justificatif réel si applicable].
+ - Réclamation : [autorité compétente et coordonnées à renseigner].
+ - Décisions : l’ouverture et la clôture des tickets nécessitent une validation humaine.
+ 
+--- a/config/privacy-notice.md
++++ b/config/privacy-notice.md
+@@ -66,8 +66,8 @@
+ ou portabilité. Vous pouvez aussi contacter le responsable à l’adresse ci-dessus.
+ Le nom affiché se corrige dans **Mon compte**. Les demandes sont examinées selon
+ leur objet : leur statut ne change pas votre rôle et ne prouve pas qu’un effacement
+-global a déjà été réalisé. L’objectif interne de suivi est de 21 jours avec une
+-échéance d’un mois enregistrée par le prototype.
++global a déjà été réalisé. Les délais affichés dépendent du cadre documenté et
++du type de demande. Lorsque ce cadre reste à qualifier, le portail l’indique.
+ 
+ L’activation vérifie votre boîte mail et applique le rôle déjà attribué.
+ La prise de connaissance de cette notice n’est pas un consentement universel.
+--- a/config/provider-approvals.example.json
++++ b/config/provider-approvals.example.json
+@@ -2,5 +2,6 @@
+   "Groq": {"approved": false},
+   "Gemini": {"approved": false},
+   "OCR.space": {"approved": false},
+-  "EmailJS": {"approved": false}
++  "EmailJS": {"approved": false},
++  "Gmail": {"approved": false}
+ }
+--- a/docs/phase-05-security.md
++++ b/docs/phase-05-security.md
+@@ -1,4 +1,38 @@
+ # Phase 5 — Comptes, permissions et gouvernance
++
++## Complément CNDP / RGPD du 2 décembre 2026
++
++La page **Confidentialité** conserve la réception initiale et affiche le cadre applicable lorsque le responsable l’a documenté. Une demande peut être examinée, avoir des actions en cours ou être clôturée avec une réponse motivée. Pour une demande d’effacement, les résultats sont suivis séparément pour le compte, les parcours, la maintenance, le corpus et l’index, les sauvegardes et les prestataires. Une copie en attente bloque la clôture comme traitée. Après un effacement de compte, le responsable communique la suite par le canal proportionné validé pour le dossier, puisque l’ancien compte ne peut plus se connecter.
++
++### Décider et configurer
++
++1. Consigner le responsable, la qualification territoriale, les finalités, la légitimité et les durées dans un registre protégé. Pour la loi 09-08, conserver l’issue réelle de la formalité. Garder les justificatifs hors dépôt et renseigner uniquement leurs références dans l’application.
++2. À partir de [l’exemple de configuration](../config/privacy-deployment.example.json), préparer le fichier effectif `config/privacy-deployment.json`. Utiliser `ma` pour la loi 09-08 et `eu` pour le RGPD lorsque leur application a été documentée. Sans décision complète, l’écran affiche « Cadre à qualifier ». Pour les anciens dossiers, utiliser **Cadre applicable et échéances** après revue de la décision.
++3. Relire la notice organisationnelle en suivant [le modèle](../config/privacy-notice.example.md). Renseigner la référence de revue, le contact, la version et l’empreinte SHA-256 du texte UTF-8 après suppression des espaces de début et de fin. La moindre modification du texte exige une nouvelle empreinte validée.
++4. Pour les transferts, renseigner `service_account`, `data_categories`, localisation, rétention, accord et décision dans `config/provider-approvals.json` d’après [l’exemple](../config/provider-approvals.example.json). Les catégories implémentées sont `technical_text` pour les appels de rédaction/vérification et `invitations` pour les deux services de messagerie. `transfer_evidence` comporte une référence distincte pour chaque cadre configuré. La décision doit couvrir le compte réellement connecté et rester valide. L’agent ne détermine pas lui-même si ces références satisfont le droit.
++
++Pour les utilisateurs connectés, les images suivent le parcours local, même lorsque le texte peut utiliser un modèle cloud. Le filtre des textes bloque certains marqueurs courants comme les adresses e-mail et clés API. Il ne reconnaît pas tous les noms, identifiants ou contenus indirectement personnels. Conserver un parcours local pour le contenu non revu. Les outils opérateur préexistants sans base d’identité restent réservés aux données fictives et ne doivent pas être exposés comme un second portail.
++
++| Traitement | Supports à examiner | Décision restant au responsable |
++|---|---|---|
++| Comptes et invitations | SQLite identité, traces de sécurité, EmailJS et Gmail | Finalité, durées des comptes et copies de messagerie, cadre des invitations réelles |
++| Maintenance | SQLite tickets, brouillons, auteurs, réponses et historiques MCP | Conservation du suivi, données des tiers, motifs d’exception et accès |
++| Assistant | SQLite des parcours et photos temporaires, routes Ollama, Groq, Gemini et OCR.space | Destinataires réels, nécessité de chaque champ et des photos, réglages du compte fournisseur |
++| Bibliothèque | SQLite catalogue, fichiers extraits et collections Qdrant | Revoir le corpus en cas d’ajout de documents contenant des données personnelles et encadrer leur réindexation |
++| Demandes et sauvegardes | SQLite identité, exports téléchargés, copies locales et journal de reprise | Durées, preuve de remise, procédure de restauration et sort des copies hors de l’application |
++
++### Traiter et conserver
++
++- Les demandes d’accès relevant de la loi 09-08 sont signalées à traiter sans délai. Pour les rectifications concernées, l’agent affiche dix jours francs et le responsable saisit la date vérifiée avec une référence. Une demande d’effacement ou de limitation pouvant relever de l’article 8 demande une qualification explicite. Enregistrer les reports motivés et leurs suites dans l’historique. Appliquer aussi l’échéance RGPD lorsqu’elle est applicable. Consigner une éventuelle prolongation européenne après notification à la personne sans modifier la contrainte marocaine.
++- **Effacer le compte et les parcours locaux** nécessite le journal protégé `MAINTIDOC_PRIVACY_RECOVERY_JOURNAL`, situé hors du dossier de données et de ses instantanés, puis une confirmation explicite. L’opération retire les identifiants, coupe les accès et nettoie les parcours inactifs. Elle garde un identifiant relationnel pseudonymisé. Un parcours encore actif attend une reprise. Les comptes administrateurs nécessitent d’abord une décision de continuité.
++- L’export courant sert à fournir les données structurées accessibles. Le responsable examine le texte libre et les participations à d’autres dossiers, puis réalise et consigne les compléments nécessaires. Les suppressions de contenus partagés, copies prestataires et sauvegardes suivent les décisions par stockage. Examiner aussi les copies SQLite, les exports déjà téléchargés et les index reconstruits.
++- La purge existante reste simulée par défaut. `closed_privacy_case_days` peut être activé après décision de conservation, à partir de la clôture enregistrée. Les dossiers en cours restent exclus. Le planificateur existant peut appeler la commande en mode application après configuration. **Paramètres → Dernière purge planifiée** affiche la tentative, le dernier succès et le report éventuel sur les tickets.
++
++### Restauration isolée
++
++Arrêter les services avant la restauration. Rétablir la base, les données et les fichiers isolés, puis utiliser le journal indépendant actuel pour rejouer les effacements du compte et des parcours ainsi que les restrictions journalisées. La commande est `uv run --locked python -m maintidoc.privacy_recovery --data-root CHEMIN_RESTAURÉ --journal CHEMIN_JOURNAL_COURANT`. Relancer si des traitements sont encore signalés actifs. Avant le retour en service, vérifier manuellement les restrictions et révocations hors journal, les approbations de maintenance, les indices, les copies externes et les suppressions des autres stockages. Le journal lui-même contient des identifiants techniques et demande une durée, une protection et une stratégie de sauvegarde distinctes.
++
++Le [complément CNDP](../phases/05-conformite-cndp-maroc.md) contient les sources officielles et les décisions restant à valider. Les justificatifs et les copies externes doivent être revus avant un usage organisationnel.
+ 
+ État au 1 décembre 2026 : socle fonctionnel implémenté et testé en démonstration locale. La phase demeure **en cours** : les exigences d’effacement coordonné, de sauvegarde/restauration et plusieurs décisions organisationnelles restent à terminer. Aucun envoi réel d’invitation n’a été effectué pendant cette implémentation.
+ 
+--- a/notebooks/06-comptes-permissions-et-gouvernance.ipynb
++++ b/notebooks/06-comptes-permissions-et-gouvernance.ipynb
+@@ -52,10 +52,10 @@
+    "id": "d51b71cc",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-01T18:16:07.867811Z",
+-     "iopub.status.busy": "2026-12-01T18:16:07.867739Z",
+-     "iopub.status.idle": "2026-12-01T18:16:08.045648Z",
+-     "shell.execute_reply": "2026-12-01T18:16:08.045247Z"
++     "iopub.execute_input": "2026-12-02T20:33:25.141379Z",
++     "iopub.status.busy": "2026-12-02T20:33:25.141310Z",
++     "iopub.status.idle": "2026-12-02T20:33:25.331685Z",
++     "shell.execute_reply": "2026-12-02T20:33:25.330636Z"
+     }
+    },
+    "outputs": [
+@@ -112,10 +112,10 @@
+    "id": "804967a6",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-01T18:16:08.046795Z",
+-     "iopub.status.busy": "2026-12-01T18:16:08.046716Z",
+-     "iopub.status.idle": "2026-12-01T18:16:08.538302Z",
+-     "shell.execute_reply": "2026-12-01T18:16:08.537773Z"
++     "iopub.execute_input": "2026-12-02T20:33:25.336210Z",
++     "iopub.status.busy": "2026-12-02T20:33:25.335928Z",
++     "iopub.status.idle": "2026-12-02T20:33:25.912706Z",
++     "shell.execute_reply": "2026-12-02T20:33:25.912185Z"
+     }
+    },
+    "outputs": [
+@@ -166,10 +166,10 @@
+    "id": "13699854",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-01T18:16:08.539300Z",
+-     "iopub.status.busy": "2026-12-01T18:16:08.539228Z",
+-     "iopub.status.idle": "2026-12-01T18:16:08.595262Z",
+-     "shell.execute_reply": "2026-12-01T18:16:08.594864Z"
++     "iopub.execute_input": "2026-12-02T20:33:25.913959Z",
++     "iopub.status.busy": "2026-12-02T20:33:25.913877Z",
++     "iopub.status.idle": "2026-12-02T20:33:25.975720Z",
++     "shell.execute_reply": "2026-12-02T20:33:25.975258Z"
+     }
+    },
+    "outputs": [
+@@ -197,6 +197,7 @@
+     "            'MAINTIDOC_INVITATIONS_APPROVED':'yes'}\n",
+     "with patch.dict(os.environ, settings), patch.object(mail, 'PROJECT_ROOT', LAB), \\\n",
+     "     patch('maintidoc.provider_policy.provider_allowed', return_value=True), \\\n",
++    "     patch.object(mail, 'notice_ready', return_value=True), \\\n",
+     "     httpx.Client(transport=httpx.MockTransport(fake_mail)) as transport:\n",
+     "    mail.send_invitation('alice@example.com', 'Alice fictive', 'fictitious-token', client=transport)\n",
+     "assert sent == ['accepted']\n",
+@@ -223,10 +224,10 @@
+    "id": "2e344d63",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-01T18:16:08.596260Z",
+-     "iopub.status.busy": "2026-12-01T18:16:08.596191Z",
+-     "iopub.status.idle": "2026-12-01T18:16:08.608933Z",
+-     "shell.execute_reply": "2026-12-01T18:16:08.608574Z"
++     "iopub.execute_input": "2026-12-02T20:33:25.976867Z",
++     "iopub.status.busy": "2026-12-02T20:33:25.976802Z",
++     "iopub.status.idle": "2026-12-02T20:33:25.989897Z",
++     "shell.execute_reply": "2026-12-02T20:33:25.989441Z"
+     }
+    },
+    "outputs": [
+@@ -278,10 +279,10 @@
+    "id": "06301ffa",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-01T18:16:08.609903Z",
+-     "iopub.status.busy": "2026-12-01T18:16:08.609837Z",
+-     "iopub.status.idle": "2026-12-01T18:16:08.622283Z",
+-     "shell.execute_reply": "2026-12-01T18:16:08.621819Z"
++     "iopub.execute_input": "2026-12-02T20:33:25.990970Z",
++     "iopub.status.busy": "2026-12-02T20:33:25.990903Z",
++     "iopub.status.idle": "2026-12-02T20:33:26.002803Z",
++     "shell.execute_reply": "2026-12-02T20:33:26.002369Z"
+     }
+    },
+    "outputs": [
+@@ -329,10 +330,10 @@
+    "id": "cf0e11a6",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-01T18:16:08.623256Z",
+-     "iopub.status.busy": "2026-12-01T18:16:08.623189Z",
+-     "iopub.status.idle": "2026-12-01T18:16:08.631622Z",
+-     "shell.execute_reply": "2026-12-01T18:16:08.631240Z"
++     "iopub.execute_input": "2026-12-02T20:33:26.003911Z",
++     "iopub.status.busy": "2026-12-02T20:33:26.003847Z",
++     "iopub.status.idle": "2026-12-02T20:33:26.015010Z",
++     "shell.execute_reply": "2026-12-02T20:33:26.014548Z"
+     }
+    },
+    "outputs": [
+@@ -384,10 +385,10 @@
+    "id": "8eb9573e",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-01T18:16:08.632553Z",
+-     "iopub.status.busy": "2026-12-01T18:16:08.632491Z",
+-     "iopub.status.idle": "2026-12-01T18:16:09.116258Z",
+-     "shell.execute_reply": "2026-12-01T18:16:09.115823Z"
++     "iopub.execute_input": "2026-12-02T20:33:26.016056Z",
++     "iopub.status.busy": "2026-12-02T20:33:26.015993Z",
++     "iopub.status.idle": "2026-12-02T20:33:26.379759Z",
++     "shell.execute_reply": "2026-12-02T20:33:26.378440Z"
+     }
+    },
+    "outputs": [
+@@ -491,27 +492,129 @@
+    "id": "9717ea22",
+    "metadata": {},
+    "source": [
+-    "## 8. Ce que ce notebook ne valide pas\n",
+-    "\n",
+-    "Les tests automatisés complets sont conservés dans `docs/reports/phase-05-tests.xml`.\n",
+-    "Ils incluent le protocole MCP et le parcours Streamlit, sans modèles réels ni envois réseau payants.\n",
+-    "\n",
+-    "**Restent ouverts :** identité du responsable, notice approuvée, bases légales et transferts,\n",
+-    "réglage de l’historique EmailJS, revue des textes libres, effacement coordonné de toutes les copies,\n",
+-    "purge planifiée, restauration des sauvegardes et validation d’un déploiement partagé HTTPS.\n",
+-    "La Phase 5 ne peut pas être déclarée entièrement clôturée sur ces seuls essais.\n"
++    "## 8. Rejouer les limites de la gouvernance\n",
++    "\n",
++    "Cette partie utilise la même base fictive pour démontrer le cumul des règles, le blocage d’une transmission et la reprise après restauration. Les paramètres marocain et européen sont injectés pour le test. La procédure réelle demande une décision documentée du responsable."
+    ]
+   },
+   {
+    "cell_type": "code",
+    "execution_count": 8,
++   "id": "005ea999",
++   "metadata": {
++    "execution": {
++     "iopub.execute_input": "2026-12-02T20:33:26.383374Z",
++     "iopub.status.busy": "2026-12-02T20:33:26.383049Z",
++     "iopub.status.idle": "2026-12-02T20:33:26.394811Z",
++     "shell.execute_reply": "2026-12-02T20:33:26.393612Z"
++    }
++   },
++   "outputs": [
++    {
++     "name": "stdout",
++     "output_type": "stream",
++     "text": [
++      "Accès prioritaire CNDP et échéance RGPD conservés. Aucun transport distant utilisé.\n"
++     ]
++    }
++   ],
++   "source": [
++    "from maintidoc.provider_policy import provider_allowed\n",
++    "\n",
++    "with IdentityStore(identity_path) as identities:\n",
++    "    governance = Governance(identities, frameworks=('ma', 'eu'))\n",
++    "    access_id = governance.request(sessions['bob'], 'access')\n",
++    "    access_case = next(case for case in governance.cases(sessions['bob']) if case['id'] == access_id)\n",
++    "    assert access_case['constraints']['ma']['rule'] == 'without_delay'\n",
++    "    assert access_case['constraints']['eu']['due']\n",
++    "    governance.respond(admin_session, access_id, 'Export local accessible, compléments à examiner.')\n",
++    "    assert next(case for case in governance.cases(sessions['bob']) if case['id'] == access_id)['status'] == 'assessed'\n",
++    "\n",
++    "with patch('maintidoc.provider_policy.PROJECT_ROOT', LAB):\n",
++    "    assert not provider_allowed('Gemini', category='photo')\n",
++    "    assert not provider_allowed('Groq', category='technical_text', text='Question fictive')\n",
++    "print('Accès prioritaire CNDP et échéance RGPD conservés. Aucun transport distant utilisé.')"
++   ]
++  },
++  {
++   "cell_type": "markdown",
++   "id": "0245b65f",
++   "metadata": {},
++   "source": [
++    "## 9. Effacement local et reprise\n",
++    "\n",
++    "Le compte fictif de Bob est désactivé et ses identifiants sont retirés. Les autres copies du dossier restent à suivre. L’exercice restaure une ancienne base d’identité protégée puis rejoue le journal d’effacement. Les tickets partagés et les copies externes sont représentés par des actions en attente."
++   ]
++  },
++  {
++   "cell_type": "code",
++   "execution_count": 9,
++   "id": "5fd4469f",
++   "metadata": {
++    "execution": {
++     "iopub.execute_input": "2026-12-02T20:33:26.397384Z",
++     "iopub.status.busy": "2026-12-02T20:33:26.397158Z",
++     "iopub.status.idle": "2026-12-02T20:33:26.413721Z",
++     "shell.execute_reply": "2026-12-02T20:33:26.412556Z"
++    }
++   },
++   "outputs": [
++    {
++     "name": "stdout",
++     "output_type": "stream",
++     "text": [
++      "Compte fictif retiré, clôture globale bloquée, effacement réappliqué après restauration.\n"
++     ]
++    }
++   ],
++   "source": [
++    "from maintidoc.privacy_recovery import replay_recovery\n",
++    "\n",
++    "restored_path = LAB / 'restored-identity.sqlite3'\n",
++    "recovery_journal = LAB / 'independent' / 'recovery.sqlite3'\n",
++    "with IdentityStore(identity_path) as identities, IdentityStore(restored_path) as restored:\n",
++    "    identities.db.backup(restored.db)\n",
++    "    governance = Governance(identities, frameworks=('ma', 'eu'))\n",
++    "    erase_id = governance.request(sessions['bob'], 'erasure')\n",
++    "    governance.erase_local(admin_session, erase_id, recovery_journal, LAB)\n",
++    "    erase_case = next(case for case in governance.cases(admin_session) if case['id'] == erase_id)\n",
++    "    assert erase_case['status'] == 'partial'\n",
++    "    try:\n",
++    "        governance.close_case(admin_session, erase_id, 'completed', 'Exercice')\n",
++    "        raise AssertionError('Des actions restent en attente')\n",
++    "    except IdentityError:\n",
++    "        pass\n",
++    "counts = replay_recovery(restored_path, recovery_journal, LAB)\n",
++    "assert counts['identity'] == 1 and counts['active'] == 0\n",
++    "with IdentityStore(restored_path) as restored:\n",
++    "    try:\n",
++    "        restored.user(sessions['bob'])\n",
++    "        raise AssertionError('Accès restauré à tort')\n",
++    "    except IdentityError:\n",
++    "        assert restored.user(admin_session)['role'] == 'admin'\n",
++    "print('Compte fictif retiré, clôture globale bloquée, effacement réappliqué après restauration.')"
++   ]
++  },
++  {
++   "cell_type": "markdown",
++   "id": "cb125ae7",
++   "metadata": {},
++   "source": [
++    "## 10. Nettoyer le laboratoire\n",
++    "\n",
++    "La purge et la restauration ont été éprouvées sur des données de démonstration. Les vérifications des justificatifs et des copies externes restent des décisions du responsable."
++   ]
++  },
++  {
++   "cell_type": "code",
++   "execution_count": 10,
+    "id": "94d0adcd",
+    "metadata": {
+     "execution": {
+-     "iopub.execute_input": "2026-12-01T18:16:09.117224Z",
+-     "iopub.status.busy": "2026-12-01T18:16:09.117124Z",
+-     "iopub.status.idle": "2026-12-01T18:16:09.120003Z",
+-     "shell.execute_reply": "2026-12-01T18:16:09.119502Z"
++     "iopub.execute_input": "2026-12-02T20:33:26.416911Z",
++     "iopub.status.busy": "2026-12-02T20:33:26.416682Z",
++     "iopub.status.idle": "2026-12-02T20:33:26.423121Z",
++     "shell.execute_reply": "2026-12-02T20:33:26.421851Z"
+     }
+    },
+    "outputs": [
+--- a/phases/05-security-and-governance.md
++++ b/phases/05-security-and-governance.md
+@@ -1,6 +1,8 @@
+ # Phase 5 — Authentication, permissions, and governance
+ 
+ Moroccan-law companion: [CNDP and law 09-08 action plan](05-conformite-cndp-maroc.md). It distinguishes existing controls from planned requirements, including Moroccan rights deadlines, formalities, international transfers, and evidence still to obtain.
++
++The [implementation instructions](05-instructions-agent-conformite-cndp.md) and the [operating guide for the update](../docs/phase-05-security.md) track the technical delivery and remaining organizational decisions.
+ 
+ Status: in progress. Local identity, session, ticket-role and governance foundations implemented on 1 December 2026; coordinated erasure, restoration, scheduling and organizational approvals remain open. Updated on 1 December 2026 with the agreed account, invitation, EmailJS, ticket ownership, and audit requirements. Depends on [Phase 4](04-mcp-and-human-approved-tickets.md), including ticket triage, recurrence confirmation, rejection reasons, and closure.
+ 
+--- a/src/maintidoc/access_ui.py
++++ b/src/maintidoc/access_ui.py
+@@ -6,19 +6,20 @@
+ from .config import DATA_ROOT, PROJECT_ROOT
+ from .identity import IdentityStore, IdentityError, NOTICE_VERSION
+ from .invitations import send_invitation, invite_and_send, invitation_blockers, invitation_settings
+-from .governance import Governance, RIGHTS
+-from .personal_export import ROLE_LABELS, RIGHT_LABELS, build_readable_export, render_personal_export
++from .governance import Governance, RIGHTS, TERMINAL
++from .compliance import formalities_recorded, deployment_policy, notice_ready, recovery_journal
++from .personal_export import REQUEST_LABELS, ROLE_LABELS, RIGHT_LABELS, build_readable_export, render_personal_export
+ from .browser_session_ui import begin_login, begin_logout, finish_browser_action, restored_session
+ 
+ 
+ 
+ 
+-def _notice(path):
++def _notice(path, *, for_activation=False):
+     try:
+         content = path.read_text(encoding='utf-8').strip()
+     except (OSError,UnicodeError):
+         content = ''
+-    if not content:
++    if not notice_ready(content, organizational=for_activation and invitation_settings().get('mode') != 'personal-demo'):
+         st.error('Notice de confidentialité indisponible. Activation et invitations suspendues.')
+         return False
+     st.markdown(content)
+@@ -32,12 +33,29 @@
+     return date.astimezone(ZoneInfo('Africa/Casablanca')).strftime('%d/%m/%Y à %H:%M')
+ 
+ 
++def _case_deadline(case):
++    constraints = case['constraints']
++    ma = constraints.get('ma', {})
++    due = _display_date(case['deadline']) if case['deadline'] else ''
++    if ma.get('rule') == 'without_delay' and not ma['due']:
++        label = 'CNDP · À traiter sans délai'
++    elif ma.get('rule') == 'clear_days' and not ma['due']:
++        label = 'CNDP · 10 jours francs, date à vérifier'
++    elif ma.get('rule') in {'case_review', 'qualify_scope'}:
++        label = 'CNDP · Portée à examiner'
++    else:
++        label = ''
++    if due:
++        return f'{label} · {due} (RGPD)' if label else due
++    return label or 'Cadre à qualifier'
++
++
+ def _case_table(identities, cases):
+     names = {row['id']:row['name'] for row in identities.db.execute('SELECT id,name FROM users')}
+     return [{'Référence':c['id'][:8], 'Personne':names.get(c['user_id'],'Compte indisponible'),
+              'Demande':RIGHT_LABELS.get(c['right_name'],c['right_name']),
+-             'Reçue le':_display_date(c['received']), 'Échéance':_display_date(c['deadline']),
+-             'État de la demande':{'pending':'En attente d’examen','assessed':'Examinée'}.get(c['status'],c['status']),
++             'Reçue le':_display_date(c['received']), 'Échéance':_case_deadline(c),
++             'État de la demande':REQUEST_LABELS.get(c['status'],c['status']),
+              'Réponse':c['response'] or '—'} for c in cases]
+ 
+ 
+@@ -86,21 +104,104 @@
+     st.caption('« En attente d’examen » décrit une demande de confidentialité. Le compte reste actif. Une évaluation ne signifie pas qu’un effacement a été réalisé.')
+     if user['role']!='admin':
+         return
+-    pending = [case for case in cases if case['status']=='pending']
++    pending = [case for case in cases if case['status'] not in TERMINAL]
+     if pending:
++        names = {r['id']:r['name'] for r in identities.db.execute('SELECT id,name FROM users')}
++        case = st.selectbox('Demande à examiner',pending,
++                            format_func=lambda c:names.get(c['user_id'],'Compte indisponible')+' · '+RIGHT_LABELS[c['right_name']]+' · '+c['id'][:8])
+         with st.form('privacy_assessment'):
+-            names = {r['id']:r['name'] for r in identities.db.execute('SELECT id,name FROM users')}
+-            case = st.selectbox('Demande à examiner',pending,
+-                                format_func=lambda c:names.get(c['user_id'],'Compte indisponible')+' · '+RIGHT_LABELS[c['right_name']]+' · '+c['id'][:8])
+             response = st.text_area('Réponse à la demande',placeholder='Indiquez la réponse et les actions effectivement réalisées.',max_chars=2000)
+             target = identities.db.execute('SELECT role FROM users WHERE id=?',(case['user_id'],)).fetchone()
+             restrict = False
+             if target and target['role']!='admin':
+                 restrict = st.checkbox('Appliquer une limitation du traitement à ce compte')
+             if st.form_submit_button('Enregistrer la réponse'):
+-                governance.respond(session,case['id'],response,restrict=restrict)
++                governance.respond(session,case['id'],response,restrict=restrict,
++                                   journal=recovery_journal(DATA_ROOT, PROJECT_ROOT) if restrict else None)
+                 st.success('Réponse enregistrée.')
+                 st.rerun()
++        _privacy_actions(governance, session, case)
++
++
++ACTION_LABELS = {
++    'identity':'Compte et accès', 'workflow':'Parcours et photos', 'maintenance':'Tickets et messages',
++    'catalog':'Corpus et index', 'backups':'Sauvegardes', 'providers':'Prestataires et messagerie',
++    'delivery':'Remise des données', 'correction':'Correction réalisée', 'recipients':'Suivi des destinataires',
++    'restriction':'Limitation appliquée', 'decision':'Décision et mesures',
++}
++ACTION_OUTCOMES = {'pending':'À traiter','done':'Réalisée','not_applicable':'Sans objet','retained':'Conservation justifiée'}
++
++
++def _privacy_actions(governance, session, case):
++    from datetime import datetime, timezone
++    from .compliance import CASABLANCA
++
++    case_id = case['id']
++    with st.expander('Actions réalisées et clôture'):
++        history = governance.history(session, case_id)
++        if history:
++            st.dataframe([{'Date':_display_date(item['at']),
++                           'Action':ACTION_LABELS.get(item['action'], item['action']),
++                           'Résultat':ACTION_OUTCOMES.get(item['outcome'], item['outcome']),
++                           'Référence ou motif':item['evidence']} for item in history],hide_index=True)
++        with st.form('privacy_action_'+case_id):
++            action = st.selectbox('Action à documenter', case['required_actions'], format_func=ACTION_LABELS.__getitem__)
++            outcome = st.selectbox('Résultat', ACTION_OUTCOMES, format_func=ACTION_OUTCOMES.__getitem__)
++            evidence = st.text_input('Justificatif ou motif', max_chars=2000)
++            if st.form_submit_button('Enregistrer cette action'):
++                governance.record_action(session, case_id, action, outcome, evidence)
++                st.rerun()
++        with st.form('privacy_closure_'+case_id):
++            decisions = {'completed':'Toutes les suites ont été traitées', 'refused':'Refus motivé'}
++            outcome = st.selectbox('Décision finale', decisions, format_func=decisions.__getitem__)
++            response = st.text_area('Réponse finale à la personne',max_chars=2000)
++            if st.form_submit_button('Clôturer la demande'):
++                governance.close_case(session, case_id, outcome, response)
++                st.rerun()
++    with st.expander('Cadre applicable et échéances'):
++        with st.form('privacy_qualify_'+case_id):
++            evidence = st.text_input('Référence de la revue du cadre', max_chars=2000)
++            article8 = False
++            if case['right_name'] in ('erasure', 'restriction'):
++                article8 = st.checkbox('Le responsable a qualifié cette demande au titre de l’article 8 de la loi 09-08')
++            if st.form_submit_button('Appliquer le cadre configuré à cette demande'):
++                governance.qualify(session, case_id, evidence, ma_article8=article8)
++                st.rerun()
++        if (eu := case['constraints'].get('eu')) and not eu.get('original_due'):
++            with st.form('privacy_eu_extension_'+case_id):
++                evidence = st.text_input('Motif et référence de la notification de prolongation RGPD', max_chars=2000)
++                if st.form_submit_button('Consigner la prolongation déjà notifiée'):
++                    governance.extend_eu(session, case_id, evidence)
++                    st.rerun()
++        ma = case['constraints'].get('ma', {})
++        if ma.get('rule') in {'without_delay', 'clear_days'}:
++            with st.form('privacy_report_'+case_id):
++                report = st.text_input('Référence de l’accusé motivé ou de la saisine', max_chars=2000)
++                if st.form_submit_button('Consigner le report'):
++                    governance.record_report(session, case_id, report)
++                    st.rerun()
++            if not ma.get('due'):
++                with st.form('privacy_due_'+case_id):
++                    date = st.date_input('Date d’échéance vérifiée', value=datetime.fromtimestamp(case['received'], CASABLANCA).date())
++                    hour = st.time_input('Heure du Maroc', value=datetime.fromtimestamp(case['received'], CASABLANCA).time())
++                    evidence = st.text_input('Référence du calcul validé ou de la décision CNDP', max_chars=2000)
++                    if st.form_submit_button('Enregistrer l’échéance vérifiée'):
++                        governance.record_due(session, case_id, 'ma',
++                                              datetime.combine(date, hour, CASABLANCA).astimezone(timezone.utc), evidence)
++                        st.rerun()
++    if case['right_name'] == 'erasure':
++        target = governance.db.execute('SELECT role FROM users WHERE id=?', (case['user_id'],)).fetchone()
++        if target and target['role'] != 'admin':
++            with st.expander('Effacer le compte et les parcours locaux'):
++                st.caption('Cette action retire les accès et les parcours de ce compte. Les tickets partagés, les sauvegardes et les copies externes suivent leur propre traitement.')
++                journal = recovery_journal(DATA_ROOT, PROJECT_ROOT)
++                if not journal:
++                    st.info('Configurez un journal de reprise distinct du dossier de données avant cet effacement.')
++                else:
++                    confirm = st.checkbox('Je confirme l’effacement local pour cette demande', key='erase_confirm_'+case_id)
++                    if st.button('Exécuter l’effacement local', disabled=not confirm, key='erase_'+case_id):
++                        governance.erase_local(session, case_id, journal, DATA_ROOT)
++                        st.rerun()
+ 
+ 
+ def _tickets(identities, session, role):
+@@ -237,6 +338,25 @@
+         st.success('L’envoi des invitations est configuré. La réception effective dépend du service de messagerie.')
+     with st.expander('Notice présentée aux personnes invitées'):
+         _notice(notice)
++    with st.expander('Cadre de protection des données'):
++        policy = deployment_policy()
++        if governance_scope := policy.get('assessment_reference'):
++            st.write('Référence de l’analyse du contexte', governance_scope)
++        else:
++            st.info('Le cadre de cette installation reste à qualifier.')
++        if formalities_recorded(policy.get('formalities')):
++            st.write('Justificatif de la formalité renseigné pour revue.')
++    with st.expander('Dernière purge planifiée'):
++        try:
++            status = json.loads((DATA_ROOT/'retention-status.json').read_text(encoding='utf-8'))
++            st.write('Dernière tentative', _display_date(status['last_attempt']))
++            st.write('Dernier passage réussi', _display_date(status['last_success']) if status['last_success'] else 'Aucun')
++            if status.get('outcome') == 'failed':
++                st.error('Le dernier passage a échoué. Consultez le journal du planificateur.')
++            elif (status.get('counts') or {}).get('closed_ticket_cleanup_deferred'):
++                st.info('Le nettoyage des tickets est reporté pendant les parcours actifs.')
++        except (OSError, ValueError, KeyError, TypeError):
++            st.info('Aucun passage planifié enregistré.')
+     governance = Governance(identities)
+     with st.expander('Registre des incidents de sécurité'):
+         with st.form('incident'):
+@@ -266,7 +386,7 @@
+         if 'invite' in st.query_params or 'reset' in st.query_params:
+             reset = 'reset' in st.query_params
+             st.title('Réinitialiser mon mot de passe' if reset else 'Activer mon compte MaintiDoc')
+-            if not reset and not _notice(notice):
++            if not reset and not _notice(notice, for_activation=True):
+                 return
+             with st.form('activate'):
+                 password = st.text_input('Choisissez un mot de passe (12 caractères minimum)',type='password')
+--- a/src/maintidoc/auth_boundary.py
++++ b/src/maintidoc/auth_boundary.py
+@@ -38,18 +38,20 @@
+     return principal.session_id
+ 
+ 
+-def authenticated_user(principal):
++def authenticated_user(principal, *, identities=None):
+     path = os.environ.get('MAINTIDOC_IDENTITY_DB')
+     if not path:
+         if principal.subject.startswith('user:'):
+             raise IdentityError('Service d’identité indisponible.')
+         return None
+-    with IdentityStore(path) as identities:
+-        user = identities.user(principal.session_id)
+-        trusted = identities.principal(principal.session_id)
+-        blocked_table = identities.db.execute("SELECT 1 FROM sqlite_master WHERE name='privacy_blocks'").fetchone()
+-        if blocked_table and identities.db.execute('SELECT 1 FROM privacy_blocks WHERE user_id=?',(user['id'],)).fetchone():
+-            raise IdentityError('Traitement suspendu : consultez votre demande de confidentialité.')
++    if identities is None:
++        with IdentityStore(path) as store:
++            return authenticated_user(principal, identities=store)
++    user = identities.user(principal.session_id)
++    trusted = identities.principal(principal.session_id)
++    blocked_table = identities.db.execute("SELECT 1 FROM sqlite_master WHERE name='privacy_blocks'").fetchone()
++    if blocked_table and identities.db.execute('SELECT 1 FROM privacy_blocks WHERE user_id=?',(user['id'],)).fetchone():
++        raise IdentityError('Traitement suspendu : consultez votre demande de confidentialité.')
+     if principal != trusted:
+         raise IdentityError('Identité ou droits invalides.')
+     return user
+--- a/src/maintidoc/cloud_ocr.py
++++ b/src/maintidoc/cloud_ocr.py
+@@ -17,7 +17,7 @@
+ 
+     def __call__(self, photo):
+         from .provider_policy import provider_allowed
+-        if not provider_allowed('OCR.space'):
++        if not provider_allowed('OCR.space', category='photo'):
+             self.outcome = 'policy_blocked'
+             return ''
+         if self.outcome is not None:
+--- a/src/maintidoc/cloud_text.py
++++ b/src/maintidoc/cloud_text.py
+@@ -127,7 +127,8 @@
+         while self.position < len(self.models):
+             provider, model = self.models[self.position]
+             from .provider_policy import provider_allowed
+-            if not provider_allowed(provider):
++            if not provider_allowed(provider, category='technical_text',
++                                    text=kwargs['messages'][-1]['content']):
+                 self._log(stage, provider, model, 'policy_blocked')
+                 self._advance(provider)
+                 continue
+--- a/src/maintidoc/cloud_vision.py
++++ b/src/maintidoc/cloud_vision.py
+@@ -41,10 +41,14 @@
+         (message,) = kwargs['messages']
+         (image,) = message['images']
+         from .provider_policy import provider_allowed
+-        if self.key and provider_allowed('Gemini'):
+-            content = self._inspect(image, kwargs['format'])
+-            if content is not None:
+-                return SimpleNamespace(message=SimpleNamespace(content=content))
++        if self.key:
++            if provider_allowed('Gemini', category='photo'):
++                content = self._inspect(image, kwargs['format'])
++                if content is not None:
++                    return SimpleNamespace(message=SimpleNamespace(content=content))
++            else:
++                self.attempts.append({'stage': 'vision', 'provider': 'Gemini',
++                                      'model': GEMINI_VISION_MODEL, 'outcome': 'policy_blocked'})
+ 
+         self.check_current()
+         model = kwargs['model']
+--- /dev/null
++++ b/src/maintidoc/compliance.py
+@@ -0,0 +1,96 @@
++"""Validated policy inputs and separate deadlines for Moroccan and EU rights."""
++from calendar import monthrange
++from datetime import datetime, timezone
++import json
++from zoneinfo import ZoneInfo
++
++from .config import PROJECT_ROOT
++
++CASABLANCA = ZoneInfo('Africa/Casablanca')
++
++
++def deployment_policy():
++    try:
++        value = json.loads((PROJECT_ROOT / 'config/privacy-deployment.json').read_text(encoding='utf-8'))
++        return value if isinstance(value, dict) else {}
++    except (OSError, ValueError):
++        return {}
++
++
++def frameworks_for(policy):
++    values = policy.get('frameworks')
++    if (not isinstance(values, list) or not all(v in ('ma', 'eu') for v in values)
++            or not _populated(policy, ('controller', 'assessment_reference', 'reviewed_by'))):
++        return ()
++    return tuple(sorted(set(values)))
++
++
++def _populated(value, fields):
++    return all(isinstance(value.get(f), str) and value[f].strip() for f in fields)
++
++
++def formalities_recorded(item):
++    """Check dossier completeness. The referenced evidence is reviewed separately."""
++    if not isinstance(item, dict) or not _populated(item, ('reference', 'scope')):
++        return False
++    expected = {'declaration': 'receipt', 'authorization': 'authorized',
++                'exclusion': 'documented', 'dispensation': 'documented'}
++    kind = item.get('kind')
++    return isinstance(kind, str) and kind in expected and item.get('state') == expected[kind]
++
++
++def notice_ready(content, *, organizational=False, policy=None):
++    if not content.strip():
++        return False
++    if not organizational:
++        return True
++    policy = deployment_policy() if policy is None else policy
++    if not frameworks_for(policy):
++        return False
++    if 'ma' in frameworks_for(policy) and not formalities_recorded(policy.get('formalities')):
++        return False
++    from hashlib import sha256
++    from .identity import NOTICE_VERSION
++    return (policy.get('notice_sha256') == sha256(content.strip().encode()).hexdigest()
++            and policy.get('notice_version') == NOTICE_VERSION
++            and _populated(policy, ('notice_review_reference', 'contact')))
++
++
++def rights_schedule(received, right, frameworks):
++    constraints = {}
++    if 'ma' in frameworks:
++        constraints['ma'] = {
++            'access': {'rule': 'without_delay', 'due': None},
++            'rectification': {'rule': 'clear_days', 'days': 10, 'due': None},
++            'objection': {'rule': 'case_review', 'due': None},
++        }.get(right, {'rule': 'qualify_scope', 'due': None})
++    if 'eu' in frameworks:
++        date = datetime.fromtimestamp(received, CASABLANCA)
++        year, month = (date.year + 1, 1) if date.month == 12 else (date.year, date.month + 1)
++        due = date.replace(year=year, month=month, day=min(date.day, monthrange(year, month)[1]))
++        constraints['eu'] = {'rule': 'calendar_month', 'due': due.astimezone(timezone.utc).isoformat()}
++    # Keep the previous internal target while applicability is unresolved.
++    target = received if 'ma' in frameworks else received + 21 * 86400
++    return constraints, target
++
++
++def earliest_due(constraints):
++    dates = [datetime.fromisoformat(rule['due']) for rule in constraints.values() if rule['due']]
++    return min(dates).isoformat() if dates else ''
++
++
++def recovery_journal(data_root, project_root=PROJECT_ROOT):
++    """Resolve the independent operator-managed journal, if configured."""
++    import os
++    from pathlib import Path
++    from dotenv import dotenv_values
++
++    value = os.environ.get('MAINTIDOC_PRIVACY_RECOVERY_JOURNAL') or dotenv_values(
++        project_root / '.env', interpolate=False).get('MAINTIDOC_PRIVACY_RECOVERY_JOURNAL')
++    if not value:
++        return None
++    path = Path(value).expanduser()
++    if not path.is_absolute():
++        return None
++    path = path.resolve()
++    return None if path.is_relative_to(data_root.resolve()) else path
+--- a/src/maintidoc/governance.py
++++ b/src/maintidoc/governance.py
+@@ -3,23 +3,42 @@
+ External erasure, backup restoration and legal notification decisions require
+ an accountable operator; submitting a request never marks those tasks complete.
+ """
++from calendar import monthrange
+ from datetime import datetime, timezone
++import json
+ from uuid import uuid4
+ 
++from .compliance import CASABLANCA, deployment_policy, earliest_due, frameworks_for, rights_schedule
+ from .identity import IdentityError
+ 
+ RIGHTS = ('access', 'rectification', 'erasure', 'restriction', 'objection', 'portability')
++TERMINAL = ('completed', 'refused')
++ERASURE_ACTIONS = ('identity', 'workflow', 'maintenance', 'catalog', 'backups', 'providers')
++REQUIRED_ACTIONS = {
++    'access': ('delivery',), 'portability': ('delivery',),
++    'rectification': ('correction', 'recipients'),
++    'restriction': ('restriction', 'recipients'), 'objection': ('decision',),
++    'erasure': ERASURE_ACTIONS,
++}
+ 
+ 
+ class Governance:
+-    def __init__(self, identities):
++    def __init__(self, identities, *, frameworks=None):
+         self.identities = identities
+         self.db = identities.db
++        self.frameworks = frameworks_for(deployment_policy()) if frameworks is None else frameworks
+         self.db.executescript('''
+             CREATE TABLE IF NOT EXISTS privacy_cases(
+                 id TEXT PRIMARY KEY, user_id TEXT NOT NULL, right_name TEXT NOT NULL,
+                 received REAL NOT NULL, target REAL NOT NULL, deadline TEXT NOT NULL,
+                 status TEXT NOT NULL, response TEXT NOT NULL DEFAULT '');
++            CREATE TABLE IF NOT EXISTS privacy_schedules(
++                case_id TEXT PRIMARY KEY REFERENCES privacy_cases ON DELETE CASCADE,
++                constraints_json TEXT NOT NULL, target REAL NOT NULL);
++            CREATE TABLE IF NOT EXISTS privacy_case_events(
++                id INTEGER PRIMARY KEY, case_id TEXT NOT NULL REFERENCES privacy_cases ON DELETE CASCADE,
++                actor TEXT NOT NULL, at REAL NOT NULL, action TEXT NOT NULL,
++                outcome TEXT NOT NULL, evidence TEXT NOT NULL);
+             CREATE TABLE IF NOT EXISTS privacy_blocks(user_id TEXT PRIMARY KEY, reason TEXT NOT NULL);
+             CREATE TABLE IF NOT EXISTS provider_blocks(provider TEXT PRIMARY KEY,incident_id TEXT NOT NULL);
+             CREATE TABLE IF NOT EXISTS security_incidents(
+@@ -31,47 +50,195 @@
+     def request(self, session, right):
+         if right not in RIGHTS:
+             raise IdentityError('Droit inconnu.')
+-        user = self.identities.user(session)
+         now = self.identities.clock()
+-        received = datetime.fromtimestamp(now,timezone.utc)
+-        import calendar
+-        year, month = (received.year+1,1) if received.month==12 else (received.year,received.month+1)
+-        deadline = received.replace(year=year,month=month,day=min(received.day,calendar.monthrange(year,month)[1]))
+-        with self.identities.transaction():
+-            existing = self.db.execute("SELECT id FROM privacy_cases WHERE user_id=? AND right_name=? AND status='pending'",
++        with self.identities.transaction():
++            user = self.identities.user(session)
++            existing = self.db.execute("SELECT id FROM privacy_cases WHERE user_id=? AND right_name=? AND status NOT IN ('completed','refused')",
+                                        (user['id'],right)).fetchone()
+             if existing:
+                 return existing['id']
+-            if self.db.execute("SELECT count(*) FROM privacy_cases WHERE user_id=? AND status='pending'",(user['id'],)).fetchone()[0] >= 6:
++            if self.db.execute("SELECT count(*) FROM privacy_cases WHERE user_id=? AND status NOT IN ('completed','refused')",(user['id'],)).fetchone()[0] >= len(RIGHTS):
+                 raise IdentityError('Consultez les demandes déjà en attente.')
+             case = str(uuid4())
++            constraints, target = rights_schedule(now, right, self.frameworks)
+             self.db.execute('INSERT INTO privacy_cases VALUES(?,?,?,?,?,?,?,?)',
+-                            (case,user['id'],right,now,now+21*86400,deadline.isoformat(),'pending',''))
++                            (case,user['id'],right,now,target,earliest_due(constraints),'pending',''))
++            self._save_schedule(case, constraints, target)
+             self.identities.event(user['id'],'privacy_requested')
+         return case
+ 
+     def cases(self, session):
+         user = self.identities.user(session)
+         where, params = ('',()) if user['role']=='admin' else (' WHERE user_id=?',(user['id'],))
+-        return [dict(r) | {'internal_target_overdue':r['target']<self.identities.clock()}
+-                for r in self.db.execute('SELECT * FROM privacy_cases'+where+' ORDER BY received',params)]
+-
+-    def respond(self, session, case_id, response, *, restrict=False):
++        output = []
++        for row in self.db.execute('SELECT * FROM privacy_cases'+where+' ORDER BY received',params):
++            constraints, target = self._schedule(row)
++            output.append(dict(row) | {
++                'constraints': constraints, 'target': target,
++                'deadline': earliest_due(constraints),
++                'internal_target_overdue': row['status'] not in TERMINAL and target < self.identities.clock(),
++                'required_actions': REQUIRED_ACTIONS[row['right_name']],
++            })
++        return output
++
++    def _schedule(self, row):
++        schedule = self.db.execute('SELECT * FROM privacy_schedules WHERE case_id=?',(row['id'],)).fetchone()
++        if schedule:
++            return json.loads(schedule['constraints_json']), schedule['target']
++        # Historical columns are retained. Apply the current policy to the original receipt.
++        return rights_schedule(row['received'], row['right_name'], self.frameworks)
++
++    def _save_schedule(self, case_id, constraints, target):
++        self.db.execute('INSERT OR REPLACE INTO privacy_schedules VALUES(?,?,?)',
++                        (case_id, json.dumps(constraints), target))
++
++    def _open_case(self, case_id):
++        row = self.db.execute('SELECT * FROM privacy_cases WHERE id=?',(case_id,)).fetchone()
++        if not row or row['status'] in TERMINAL:
++            raise IdentityError('Demande introuvable ou déjà clôturée.')
++        return row
++
++    def _case_event(self, actor, case_id, action, outcome, evidence):
++        if not 1 <= len(evidence.strip()) <= 2000:
++            raise IdentityError('Indiquez une justification ou une référence entre 1 et 2 000 caractères.')
++        self.db.execute(
++            'INSERT INTO privacy_case_events(case_id,actor,at,action,outcome,evidence) VALUES(?,?,?,?,?,?)',
++            (case_id, actor['id'], self.identities.clock(), action, outcome, evidence.strip()),
++        )
++
++    def _action_results(self, case_id):
++        return {row['action']: row['outcome'] for row in self.db.execute(
++            'SELECT action,outcome FROM privacy_case_events WHERE case_id=? ORDER BY id', (case_id,))}
++
++    def history(self, session, case_id):
++        self.identities.administrator(session)
++        return [dict(row) for row in self.db.execute(
++            'SELECT at,action,outcome,evidence FROM privacy_case_events WHERE case_id=? ORDER BY id', (case_id,))]
++
++    def qualify(self, session, case_id, evidence, *, ma_article8=False):
++        """Review applicability against the configured decision without changing receipt."""
++        with self.identities.transaction():
++            actor = self.identities.administrator(session)
++            row = self._open_case(case_id)
++            previous, previous_target = self._schedule(row)
++            reviewed, target = rights_schedule(row['received'], row['right_name'], self.frameworks)
++            # Retain previously recorded obligations and calculated dates.
++            constraints = {**reviewed, **previous}
++            if ma_article8:
++                if ('ma' not in constraints or row['right_name'] not in ('erasure', 'restriction')):
++                    raise IdentityError('Cette qualification ne correspond pas à la demande.')
++                if constraints['ma']['rule'] != 'clear_days':
++                    constraints['ma'] = {'rule':'clear_days', 'days':10, 'due':None}
++            self._case_event(actor, case_id, 'applicability', 'reviewed', evidence)
++            self._save_schedule(case_id, constraints, min(target, previous_target))
++
++    def record_due(self, session, case_id, framework, due, evidence):
++        with self.identities.transaction():
++            actor = self.identities.administrator(session)
++            row = self._open_case(case_id)
++            constraints, target = self._schedule(row)
++            rule = constraints.get(framework, {})
++            if (framework != 'ma' or rule.get('rule') not in {'clear_days', 'without_delay'}
++                    or rule.get('due') or due.utcoffset() is None or due.timestamp() < row['received']):
++                raise IdentityError('Échéance initiale invalide ou déjà renseignée.')
++            self._case_event(actor, case_id, 'due', 'reviewed', evidence)
++            rule['due'] = due.astimezone(timezone.utc).isoformat()
++            self._save_schedule(case_id, constraints, target)
++
++    def record_report(self, session, case_id, evidence):
++        with self.identities.transaction():
++            actor = self.identities.administrator(session)
++            self._open_case(case_id)
++            self._case_event(actor, case_id, 'postponement', 'recorded', evidence)
++
++    def extend_eu(self, session, case_id, evidence):
++        """Record an EU extension after the handler has notified the person."""
++        with self.identities.transaction():
++            actor = self.identities.administrator(session)
++            row = self._open_case(case_id)
++            constraints, target = self._schedule(row)
++            eu = constraints.get('eu')
++            now = self.identities.clock()
++            if (not eu or eu.get('original_due') or
++                    datetime.fromisoformat(eu['due']).timestamp() < now):
++                raise IdentityError('La prolongation RGPD ne peut pas être enregistrée pour cette demande.')
++            received = datetime.fromtimestamp(row['received'], CASABLANCA)
++            year, month = divmod(received.year * 12 + received.month - 1 + 3, 12)
++            month += 1
++            latest = received.replace(year=year, month=month, day=min(received.day, monthrange(year,month)[1]))
++            self._case_event(actor, case_id, 'eu_extension', 'notified', evidence)
++            eu['original_due'] = eu['due']
++            eu['due'] = latest.astimezone(timezone.utc).isoformat()
++            self._save_schedule(case_id, constraints, target)
++
++    def record_action(self, session, case_id, action, outcome, evidence):
++        with self.identities.transaction():
++            actor = self.identities.administrator(session)
++            row = self._open_case(case_id)
++            if action not in REQUIRED_ACTIONS[row['right_name']] or outcome not in {
++                    'pending','done','not_applicable','retained'}:
++                raise IdentityError('Action ou résultat invalide.')
++            self._case_event(actor, case_id, action, outcome, evidence)
++            self.db.execute("UPDATE privacy_cases SET status='partial' WHERE id=?", (case_id,))
++
++    def close_case(self, session, case_id, outcome, response):
++        if outcome not in TERMINAL:
++            raise IdentityError('État de clôture invalide.')
++        with self.identities.transaction():
++            actor = self.identities.administrator(session)
++            row = self._open_case(case_id)
++            results = self._action_results(case_id)
++            if outcome == 'completed' and any(
++                    results.get(action) not in {'done','not_applicable','retained'}
++                    for action in REQUIRED_ACTIONS[row['right_name']]):
++                raise IdentityError('Certaines actions requises attendent encore un résultat.')
++            self._case_event(actor, case_id, 'closure', outcome, response)
++            self.db.execute('UPDATE privacy_cases SET status=?,response=? WHERE id=?',
++                            (outcome,response.strip(),case_id))
++
++    def erase_local(self, session, case_id, journal, data_root):
++        """Erase scoped credentials/checkpoints after a separate admin confirmation."""
++        from .privacy_recovery import erase_workflows, record_erasure, redact_identity
++        from pathlib import Path
++        identity_file = self.db.execute('PRAGMA database_list').fetchone()['file']
++        if Path(journal).resolve() == Path(identity_file).resolve():
++            raise IdentityError('Le journal de reprise doit être indépendant de la base des comptes.')
++        with self.identities.transaction():
++            actor = self.identities.administrator(session)
++            row = self._open_case(case_id)
++            if row['right_name'] != 'erasure':
++                raise IdentityError('Sélectionnez une demande d’effacement.')
++            subject = row['user_id']
++            self.identities._manageable_account(actor, subject, allow_erased=True)
++            record_erasure(journal, subject, self.identities.clock())
++            redact_identity(self.identities, subject)
++            self._case_event(actor, case_id, 'identity', 'done',
++                             'Identifiants et accès locaux supprimés. Référence relationnelle conservée.')
++            self._case_event(actor, case_id, 'workflow', 'pending', 'Nettoyage des parcours à vérifier.')
++            self.db.execute("UPDATE privacy_cases SET status='partial' WHERE id=?", (case_id,))
++        removed, busy = erase_workflows(data_root, subject)
++        self.record_action(session, case_id, 'workflow', 'pending' if busy else 'done',
++                           f'Parcours retirés : {removed}. Parcours encore actifs : {busy}.')
++        return removed, busy
++
++    def respond(self, session, case_id, response, *, restrict=False, journal=None):
+         """Record an accountable assessment; broad erasure never auto-completes."""
+         with self.identities.transaction():
+             actor = self.identities.administrator(session)
+-            row = self.db.execute('SELECT * FROM privacy_cases WHERE id=?',(case_id,)).fetchone()
+-            if row is None:
+-                raise IdentityError('Demande introuvable.')
++            row = self._open_case(case_id)
+             if not 1 <= len(response.strip()) <= 2000:
+                 raise IdentityError('Ajoutez une réponse entre 1 et 2 000 caractères avant d’enregistrer l’évaluation.')
+             if restrict:
+                 target = self.db.execute('SELECT role FROM users WHERE id=?',(row['user_id'],)).fetchone()
+                 if target is None or target['role']=='admin':
+                     raise IdentityError('La suspension d’un compte administrateur est protégée dans ce parcours.')
+-                self.db.execute('INSERT OR REPLACE INTO privacy_blocks VALUES(?,?)',(row['user_id'],row['right_name']))
+-                self.db.execute('DELETE FROM sessions WHERE user_id=?',(row['user_id'],))
+-            self.db.execute("UPDATE privacy_cases SET status='assessed',response=? WHERE id=?",(response.strip(),case_id))
++                from .privacy_recovery import restrict_identity, record_restriction
++                if journal:
++                    record_restriction(journal, row['user_id'], row['right_name'])
++                restrict_identity(self.identities, row['user_id'], row['right_name'])
++            self._case_event(actor, case_id, 'assessment', 'recorded', response)
++            self.db.execute("UPDATE privacy_cases SET status=CASE WHEN status='partial' THEN status ELSE 'assessed' END,response=? WHERE id=?",
++                            (response.strip(),case_id))
+             self.identities.event(actor['id'],'privacy_assessed')
+ 
+     def rectify_name(self, session, name):
+--- a/src/maintidoc/identity.py
++++ b/src/maintidoc/identity.py
+@@ -229,19 +229,21 @@
+             self.db.execute('DELETE FROM sessions WHERE user_id=?', (user_id,))
+             self.event(administrator['id'], 'account_disabled')
+ 
+-    def _manageable_account(self, administrator, user_id):
++    def _manageable_account(self, administrator, user_id, *, allow_erased=False):
+         """The user-management workflow cannot disable or demote an administrator."""
+-        target = self.db.execute('SELECT id,role,active FROM users WHERE id=?',(user_id,)).fetchone()
++        target = self.db.execute('SELECT id,role,active,password_hash FROM users WHERE id=?',(user_id,)).fetchone()
+         if target is None:
+             raise IdentityError('Compte inconnu.')
+         if administrator['id']==user_id or target['role']=='admin':
+             raise IdentityError('Les comptes administrateurs sont protégés dans la gestion des utilisateurs.')
++        if not allow_erased and not target['password_hash']:
++            raise IdentityError('Ce compte a fait l’objet d’un effacement local.')
+         return target
+ 
+     def managed_users(self, session):
+         self.administrator(session)
+         return [dict(row) for row in self.db.execute(
+-            "SELECT id,name,email,role,active FROM users WHERE role!='admin' ORDER BY name,email")]
++            "SELECT id,name,email,role,active FROM users WHERE role!='admin' AND password_hash<>'' ORDER BY name,email")]
+ 
+     def enable(self, session, user_id):
+         with self.transaction():
+@@ -331,6 +333,12 @@
+             self.db.execute('DELETE FROM resets WHERE COALESCE(invalidated,expires)<?', (self.clock()-172800,))
+             self.db.execute('DELETE FROM login_attempts WHERE at<?', (self.clock() - 900,))
+             self.db.execute('DELETE FROM identity_events WHERE at<?', (self.clock() - self.policy.audit_event_days*86400,))
++            days = self.policy.closed_privacy_case_days
++            if days and self.db.execute("SELECT 1 FROM sqlite_master WHERE name='privacy_case_events'").fetchone():
++                return self.db.execute("""DELETE FROM privacy_cases WHERE status IN ('completed','refused')
++                    AND id IN (SELECT case_id FROM privacy_case_events WHERE action='closure' AND at<?)""",
++                    (self.clock() - days * 86400,)).rowcount
++        return 0
+ 
+     def export_account(self, session):
+         user = self.user(session)
+--- a/src/maintidoc/invitations.py
++++ b/src/maintidoc/invitations.py
+@@ -8,6 +8,7 @@
+ from dotenv import dotenv_values
+ 
+ from .config import PROJECT_ROOT
++from .compliance import notice_ready
+ from .identity import IdentityError, IdentityStore, NOTICE_VERSION, email_address
+ 
+ 
+@@ -70,8 +71,8 @@
+             notice = (PROJECT_ROOT/'config/privacy-notice.md').read_text(encoding='utf-8').strip()
+         except (OSError,UnicodeError):
+             notice = ''
+-        if not notice:
+-            blockers.append('La notice de confidentialité doit être publiée dans les paramètres.')
++        if not notice_ready(notice, organizational=settings.get('mode') != 'personal-demo'):
++            blockers.append('Publiez la notice de confidentialité et sa validation pour le contexte d’envoi.')
+     keys = ('EMAILJS_SERVICE_ID','EMAILJS_TEMPLATE_ID','EMAILJS_PUBLIC_KEY','EMAILJS_PRIVATE_KEY')
+     if any(not values.get(key) for key in keys):
+         blockers.append('La connexion EmailJS doit être complétée dans la configuration du serveur.')
+@@ -81,12 +82,14 @@
+     elif not _valid_url(base):
+         blockers.append('L’adresse de MaintiDoc doit être en HTTPS, ou utiliser localhost pour la démonstration.')
+     from .provider_policy import provider_allowed, provider_suspended
+-    if provider_suspended('EmailJS'):
++    if provider_suspended('EmailJS') or provider_suspended('Gmail'):
+         blockers.append('EmailJS est suspendu à la suite d’un incident de sécurité.')
+     elif settings.get('mode')=='personal-demo' and settings.get('enabled') is True:
+         if not _personal_demo(settings,base):
+             blockers.append('La démonstration personnelle doit être liée à un administrateur actif et à une adresse locale.')
+-    elif values.get('MAINTIDOC_INVITATIONS_APPROVED')!='yes' or not provider_allowed('EmailJS'):
++    elif values.get('MAINTIDOC_INVITATIONS_APPROVED')!='yes' or not all(
++            provider_allowed(provider, category='invitations', organizational=True)
++            for provider in ('EmailJS', 'Gmail')):
+         blockers.append('Le contexte d’envoi doit être validé : démonstration personnelle locale ou revue des prestataires pour une organisation.')
+     return blockers
+ 
+@@ -110,7 +113,7 @@
+ 
+ def send_invitation(email, name, token, *, client=None, reset=False):
+     # This transport is also used by the isolated benchmark and password reset.
+-    blockers = invitation_blockers(require_notice=False)
++    blockers = invitation_blockers(require_notice=not reset)
+     if blockers:
+         raise IdentityError(' '.join(blockers))
+     _,values = _configuration()
+--- a/src/maintidoc/personal_export.py
++++ b/src/maintidoc/personal_export.py
+@@ -12,7 +12,8 @@
+ RIGHT_LABELS = {'access':'Accès à mes données','rectification':'Rectification de mes données',
+                 'erasure':'Effacement de mes données','restriction':'Limitation du traitement',
+                 'objection':'Opposition au traitement','portability':'Portabilité de mes données'}
+-REQUEST_LABELS = {'pending':'En attente d’examen','assessed':'Examinée'}
++REQUEST_LABELS = {'pending':'En attente d’examen','assessed':'Examinée',
++                  'partial':'Actions documentées','completed':'Terminée','refused':'Refusée'}
+ TICKET_LABELS = {'open':'Ouvert','closed':'Clôturé','draft':'Brouillon','rejected':'Refusé','historical':'Historique'}
+ EVENT_LABELS = {
+     'account_created':'Compte créé','login':'Connexion au compte','work_started':'Traitement d’une demande démarré',
+--- /dev/null
++++ b/src/maintidoc/privacy_recovery.py
+@@ -0,0 +1,110 @@
++"""Replay local erasure decisions independently of the restored snapshot."""
++import argparse
++from contextlib import closing, contextmanager
++from hashlib import sha256
++from pathlib import Path
++import sqlite3
++
++from .identity import IdentityError, IdentityStore, token_hash
++
++
++@contextmanager
++def _journal(path):
++    path = Path(path).resolve()
++    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
++    path.touch(mode=0o600, exist_ok=True)
++    path.chmod(0o600)
++    with closing(sqlite3.connect(path)) as db, db:
++        db.execute('CREATE TABLE IF NOT EXISTS erased_accounts(subject TEXT PRIMARY KEY, requested REAL NOT NULL)')
++        db.execute('CREATE TABLE IF NOT EXISTS restricted_accounts(subject TEXT PRIMARY KEY, reason TEXT NOT NULL)')
++        yield db
++
++
++def record_erasure(path, subject, now):
++    """Commit the recovery marker before changing the primary database."""
++    with _journal(path) as db:
++        db.execute('INSERT OR IGNORE INTO erased_accounts VALUES(?,?)', (subject, now))
++
++
++def record_restriction(path, subject, reason):
++    with _journal(path) as db:
++        db.execute('INSERT OR REPLACE INTO restricted_accounts VALUES(?,?)', (subject, reason))
++
++
++def restrict_identity(identities, subject, reason):
++    identities.db.execute('INSERT OR IGNORE INTO privacy_blocks VALUES(?,?)', (subject, reason))
++    identities.db.execute('DELETE FROM sessions WHERE user_id=?', (subject,))
++
++
++def redact_identity(identities, subject):
++    """Keep the disabled relational identifier while removing account credentials."""
++    db = identities.db
++    row = db.execute('SELECT email,role FROM users WHERE id=?', (subject,)).fetchone()
++    if row is None:
++        return
++    if row['role'] == 'admin':
++        raise IdentityError('Préparez d’abord la continuité de l’administration.')
++    db.execute('PRAGMA secure_delete=ON')
++    db.execute('DELETE FROM sessions WHERE user_id=?', (subject,))
++    db.execute('DELETE FROM resets WHERE user_id=?', (subject,))
++    db.execute('DELETE FROM invitations WHERE email=?', (row['email'],))
++    db.execute('DELETE FROM login_attempts WHERE email_hash=?', (token_hash(row['email']),))
++    db.execute('DELETE FROM identity_events WHERE actor=?', (subject,))
++    db.execute('INSERT OR IGNORE INTO privacy_blocks VALUES(?,?)', (subject, 'local_erasure'))
++    db.execute('UPDATE privacy_blocks SET reason=? WHERE user_id=?', ('local_erasure', subject))
++    placeholder = sha256(subject.encode()).hexdigest()[:32] + '@erased.invalid'
++    db.execute("""UPDATE users SET email=?, name='Compte effacé', password_hash='',
++                  active=0, verified_at=0, notice_version='' WHERE id=?""", (placeholder, subject))
++
++
++def erase_workflows(data_root, subject):
++    directory = Path(data_root) / 'workflow'
++    if not (directory / 'workflow.sqlite3').is_file():
++        return 0, 0
++    from .workflow import ControlledWorkflow
++    with ControlledWorkflow(data_root, directory) as workflow:
++        return workflow.erase_subject(subject)
++
++
++def replay_recovery(identity_path, journal, data_root):
++    """Run offline, before serving restored data. Repeat safely after failure."""
++    journal, identity_path = Path(journal).resolve(), Path(identity_path).resolve()
++    if journal == identity_path or not journal.is_file() or not identity_path.is_file():
++        raise ValueError('La base restaurée et le journal indépendant sont requis.')
++    with closing(sqlite3.connect(journal.as_uri() + '?mode=ro', uri=True)) as db:
++        subjects = [row[0] for row in db.execute('SELECT subject FROM erased_accounts ORDER BY subject')]
++        restrictions = db.execute('SELECT subject,reason FROM restricted_accounts ORDER BY subject').fetchall()
++    counts = {'identity': 0, 'restrictions': 0, 'workflows': 0, 'active': 0}
++    with IdentityStore(identity_path) as identities:
++        from .governance import Governance
++        Governance(identities)
++        with identities.transaction():
++            for subject, reason in restrictions:
++                if identities.db.execute("SELECT 1 FROM users WHERE id=? AND role<>'admin'", (subject,)).fetchone():
++                    restrict_identity(identities, subject, reason)
++                    counts['restrictions'] += 1
++        for subject in subjects:
++            with identities.transaction():
++                redact_identity(identities, subject)
++            removed, busy = erase_workflows(data_root, subject)
++            counts['identity'] += 1
++            counts['workflows'] += removed
++            counts['active'] += busy
++    return counts
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--data-root', type=Path, required=True)
++    parser.add_argument('--journal', type=Path, required=True)
++    args = parser.parse_args()
++    if args.journal.resolve().is_relative_to(args.data_root.resolve()):
++        parser.error('Le journal de reprise doit être séparé de l’instantané restauré.')
++    counts = replay_recovery(args.data_root / 'identity.sqlite3', args.journal, args.data_root)
++    print('Rejeu local :', counts)
++    if counts['active']:
++        raise SystemExit('Des parcours restent actifs. Gardez la restauration hors service et réessayez.')
++
++
++if __name__ == '__main__':
++    main()
+--- a/src/maintidoc/provider_policy.py
++++ b/src/maintidoc/provider_policy.py
+@@ -5,7 +5,18 @@
+ """
+ import json
+ import os
++import re
+ from .config import PROJECT_ROOT
++
++PROVIDERS = {'Groq', 'Gemini', 'OCR.space', 'EmailJS', 'Gmail'}
++# This is a conservative screen for common disclosures, not proof of anonymity.
++PRIVATE_MARKERS = re.compile(
++    r'[\w.+-]+@[\w.-]+\.[a-z]{2,}|https?://|\buser:[\w-]+|'
++    r'\b(?:gsk_|sk-|AIza|bearer\s+)[\w-]{8,}|'
++    r'\b(?:password|mot de passe|api[_ -]?key|secret|token)\s*[:=]|'
++    r'(?<!\w)\+?\d(?:[ .()-]*\d){8,}(?!\w)',
++    re.IGNORECASE,
++)
+ 
+ 
+ def provider_suspended(provider):
+@@ -23,10 +34,11 @@
+     return False
+ 
+ 
+-def provider_allowed(provider):
+-    if provider_suspended(provider):
++def provider_allowed(provider, *, category=None, text=None, organizational=False):
++    if provider not in PROVIDERS or provider_suspended(provider):
+         return False
+-    if not os.environ.get('MAINTIDOC_IDENTITY_DB'):
++    if not organizational and not os.environ.get('MAINTIDOC_IDENTITY_DB'):
++        # Standalone synthetic operator runs have no authenticated identity DB.
+         return True
+     try:
+         decision = json.loads((PROJECT_ROOT / 'config/provider-approvals.json').read_text())[provider]
+@@ -38,7 +50,30 @@
+                 'dpa_evidence', 'transfer_evidence', 'retention', 'approved_by', 'review_until')
+     from datetime import date
+     try:
+-        return (decision.get('approved') is True and all(decision.get(k) for k in required)
+-                and date.fromisoformat(decision['review_until']) >= date.today())
++        from .compliance import CASABLANCA, deployment_policy, formalities_recorded, frameworks_for
++        from datetime import datetime
++        categories = decision.get('data_categories')
++        if (decision.get('approved') is not True or not all(decision.get(k) for k in required)
++                or not isinstance(categories, list) or not all(isinstance(item, str) for item in categories)
++                or date.fromisoformat(decision['review_until']) < datetime.now(CASABLANCA).date()
++                or (category and category not in categories)):
++            return False
++        # Authenticated uploads are unreviewed pixels. Keep them local unless a
++        # separate reviewed-image path is implemented.
++        if category == 'photo':
++            return False
++        policy = deployment_policy()
++        frameworks = frameworks_for(policy)
++        evidence = decision.get('transfer_evidence')
++        if (not frameworks or decision['controller'] != policy['controller']
++                or not isinstance(decision.get('service_account'), str) or not decision['service_account'].strip()
++                or not isinstance(evidence, dict)
++                or any(not isinstance(evidence.get(rule), str) or not evidence[rule].strip()
++                       for rule in frameworks)
++                or ('ma' in frameworks and not formalities_recorded(policy.get('formalities')))):
++            return False
++        if text is not None and PRIVATE_MARKERS.search(text):
++            return False
++        return True
+     except (TypeError, ValueError):
+         return False
+--- a/src/maintidoc/retention.py
++++ b/src/maintidoc/retention.py
+@@ -4,6 +4,7 @@
+ copies or arbitrary personal information embedded in an administrative corpus.
+ """
+ from datetime import datetime, timezone
++import fcntl
+ import json
+ from pathlib import Path
+ import sqlite3
+@@ -21,6 +22,7 @@
+     audit_event_days: int = Field(default=180,ge=1,le=365)
+     draft_days: int = Field(default=30,ge=1,le=180)
+     closed_ticket_days: int = Field(default=180,ge=1,le=3650)
++    closed_privacy_case_days: int | None = Field(default=None, ge=1, le=3650)
+ 
+ 
+ def load_policy():
+@@ -71,16 +73,50 @@
+     parser = argparse.ArgumentParser()
+     parser.add_argument('--apply',action='store_true')
+     args = parser.parse_args()
++    DATA_ROOT.mkdir(mode=0o700, parents=True, exist_ok=True)
++    with (DATA_ROOT/'.retention.lock').open('a') as lock:
++        try:
++            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
++        except BlockingIOError:
++            raise SystemExit('Un nettoyage est déjà en cours.') from None
++        try:
++            report = run_retention(args.apply)
++        except Exception:
++            if args.apply:
++                record_retention_status('failed')
++            raise
++        if args.apply:
++            record_retention_status('completed', report)
++        print(json.dumps(report,ensure_ascii=False))
++
++
++def record_retention_status(outcome, report=None):
++    path = DATA_ROOT/'retention-status.json'
++    try:
++        previous = json.loads(path.read_text(encoding='utf-8'))
++        last_success = previous.get('last_success') if isinstance(previous, dict) else None
++    except (OSError, ValueError):
++        last_success = None
++    now = datetime.now(timezone.utc).isoformat()
++    status = {'last_attempt':now, 'outcome':outcome,
++              'last_success':now if outcome == 'completed' else last_success, 'counts':report}
++    temporary = path.with_suffix('.tmp')
++    temporary.touch(mode=0o600, exist_ok=True)
++    temporary.write_text(json.dumps(status, ensure_ascii=False), encoding='utf-8')
++    temporary.replace(path)
++
++
++def run_retention(apply):
+     from .identity import IdentityStore
+     workflow_db = DATA_ROOT/'workflow/workflow.sqlite3'
+     active = False
+     if workflow_db.exists():
+         with sqlite3.connect(workflow_db) as db:
+             active = bool(db.execute('SELECT 1 FROM workflow_runs WHERE expires>? LIMIT 1',(time.time(),)).fetchone())
+-    report = purge_maintenance(DATA_ROOT/'maintenance-demo.sqlite3',apply=args.apply,active_workflows=active)
+-    if args.apply:
++    report = purge_maintenance(DATA_ROOT/'maintenance-demo.sqlite3',apply=apply,active_workflows=active)
++    if apply:
+         with IdentityStore(DATA_ROOT/'identity.sqlite3') as identities:
+-            identities.purge()
++            report['expired_privacy_cases'] = identities.purge()
+         from .workflow import ControlledWorkflow
+         before = 0
+         if workflow_db.exists():
+@@ -88,7 +124,7 @@
+                 before = db.execute('SELECT count(*) FROM workflow_runs').fetchone()[0]
+         with ControlledWorkflow(DATA_ROOT,DATA_ROOT/'workflow') as workflow:
+             report['expired_workflows'] = before-workflow.db.execute('SELECT count(*) FROM workflow_runs').fetchone()[0]
+-    print(json.dumps(report,ensure_ascii=False))
++    return report
+ 
+ 
+ if __name__=='__main__':
+--- a/src/maintidoc/ui.py
++++ b/src/maintidoc/ui.py
+@@ -50,7 +50,8 @@
+     st.title('MaintiDoc · Assistant documentaire SAN')
+     st.caption('Recherche documentaire et brouillons de maintenance · corpus fictif')
+     groups=['san-demo']
+-    if st.session_state.get('auth_session'):
++    authenticated = bool(st.session_state.get('auth_session'))
++    if authenticated:
+         from .identity import IdentityStore
+         with IdentityStore(DATA_ROOT / 'identity.sqlite3') as identities:
+             groups = identities.principal(st.session_state['auth_session']).groups
+@@ -110,7 +111,9 @@
+     cloud_text, cloud_vision, cloud_ocr, cloud_keys = False, False, False, {}
+     if workflow_mode == controlled_mode and (mode == 'Vision' or not upload) and is_cloud_demo(choice):
+         with st.sidebar:
+-            if mode == 'Vision':
++            if mode == 'Vision' and authenticated:
++                st.caption('Les photos du compte sont analysées localement par Qwen3-VL et Tesseract.')
++            elif mode == 'Vision':
+                 cloud_option = 'Gemini 3.5 Flash-Lite → Qwen3-VL local'
+                 inspector = st.radio('Analyse de l’image', ['Qwen3-VL local', cloud_option], key='vision_provider')
+                 cloud_vision = inspector == cloud_option
+--- a/src/maintidoc/workflow.py
++++ b/src/maintidoc/workflow.py
+@@ -755,14 +755,15 @@
+         row = self._owned(run_id, principal)
+         self.calls, self.retries, self.mcp_calls = row['calls'], row['retries'], row['mcp_calls']
+         with self.db:
+-            cursor = self.db.execute('UPDATE workflow_runs SET busy_until=? WHERE run_id=? AND busy_until<=?',
+-                (time.time() + max(0, self.effective_limits.seconds - elapsed) + 5, run_id, time.time()))
++            now = time.time()
++            cursor = self.db.execute('UPDATE workflow_runs SET busy_until=? WHERE run_id=? AND expires>? AND busy_until<=?',
++                (now + max(0, self.effective_limits.seconds - elapsed) + 5, run_id, now, now))
+             if cursor.rowcount != 1: raise WorkflowBusyError('Cette demande est déjà en cours.')
+         self.progress = StageProgress(json.loads(row['stage_progress']).get('steps', []), self._save_progress)
+         from .auth_boundary import authenticated_user
+-        user = authenticated_user(principal)
+         acquired = False
+         try:
++            user = authenticated_user(principal)
+             if user:
+                 import os
+                 from .identity import IdentityStore
+@@ -796,10 +797,28 @@
+         authenticated_user(principal)
+         run_id = str(UUID(run_id)) if run_id else str(uuid4())
+         request = request.model_copy(update={'groups': list(principal.groups)})
++        if principal.subject.startswith('user:'):
++            import os
++            from .identity import IdentityStore
++            # Serialize publishing a new run with revocation/erasure of its account.
++            with IdentityStore(os.environ['MAINTIDOC_IDENTITY_DB']) as identities, identities.transaction():
++                authenticated_user(principal, identities=identities)
++                photo_ref = self._save_request(run_id, request, principal, session_binding(principal))
++        else:
++            photo_ref = self._save_request(run_id, request, principal, session_binding(principal))
++        state = {'run_id': run_id, 'request': request.model_dump(), 'principal': {**principal.model_dump(), 'session_id': session_binding(principal)},
++                 'photo_ref': photo_ref, 'original_question': request.question,
++                 'limits': self.limits.model_dump(), 'execution': 'running', 'route': 'intent',
++                 'scope': '', 'bundle': {}, 'result': {}, 'response': {}, 'error': None,
++                 'rounds': 0, 'calls': 0, 'mcp_calls': 0, 'retries': 0, 'elapsed': 0., 'trace': [],
++                 'versions': self.versions, 'tool_request': None}
++        return self._invoke(run_id, principal, state, 0.)
++
++    def _save_request(self, run_id, request, principal, session_id):
+         with self.db:
+             try:
+                 self.db.execute('INSERT INTO workflow_runs(run_id,subject,session_id,expires) VALUES (?,?,?,?)',
+-                    (run_id, principal.subject, session_binding(principal), time.time() + self.limits.ttl_seconds))
++                    (run_id, principal.subject, session_id, time.time() + self.limits.ttl_seconds))
+             except sqlite3.IntegrityError:
+                 raise WorkflowBusyError('Identifiant déjà utilisé : soumettre une nouvelle demande explicitement.') from None
+         photo_ref = None
+@@ -808,13 +827,7 @@
+             with path.open('xb') as stream: stream.write(request.photo)
+             path.chmod(0o600)
+             photo_ref = str(path)
+-        state = {'run_id': run_id, 'request': request.model_dump(), 'principal': {**principal.model_dump(), 'session_id': session_binding(principal)},
+-                 'photo_ref': photo_ref, 'original_question': request.question,
+-                 'limits': self.limits.model_dump(), 'execution': 'running', 'route': 'intent',
+-                 'scope': '', 'bundle': {}, 'result': {}, 'response': {}, 'error': None,
+-                 'rounds': 0, 'calls': 0, 'mcp_calls': 0, 'retries': 0, 'elapsed': 0., 'trace': [],
+-                 'versions': self.versions, 'tool_request': None}
+-        return self._invoke(run_id, principal, state, 0.)
++        return photo_ref
+ 
+     def resume(self, run_id, principal: Principal, reply: ClarificationReply):
+         row = self._owned(run_id, principal)
+@@ -943,3 +956,22 @@
+             self._delete_photo(row[0])
+             with self.db: self.db.execute('DELETE FROM workflow_runs WHERE run_id=?', (row[0],))
+         return len(rows)
++
++    def erase_subject(self, subject):
++        """Cancel a revoked user's runs and remove inactive checkpoints and photos."""
++        with self.db:
++            self.db.execute('UPDATE workflow_runs SET cancelled=1,expires=0 WHERE subject=?', (subject,))
++        rows = self.db.execute('SELECT run_id,busy_until FROM workflow_runs WHERE subject=?',
++                               (subject,)).fetchall()
++        removed = busy = 0
++        for row in rows:
++            if row['busy_until'] > time.time():
++                busy += 1
++                continue
++            self.saver.delete_thread(row['run_id'])
++            self._delete_photo(row['run_id'])
++            with self.db:
++                self.db.execute('DELETE FROM workflow_runs WHERE run_id=? AND subject=?',
++                                (row['run_id'], subject))
++            removed += 1
++        return removed, busy
+--- a/src/maintidoc/workflow_worker.py
++++ b/src/maintidoc/workflow_worker.py
+@@ -111,7 +111,7 @@
+ def perform(job, emit):
+     """Run only the enumerated documentary and image stages."""
+     import os
+-    if os.environ.get('MAINTIDOC_IDENTITY_DB'):
++    if job.get('authenticated_principal') or os.environ.get('MAINTIDOC_IDENTITY_DB'):
+         from .auth_boundary import authenticated_user
+         from .workflow_contracts import Principal
+         principal = Principal.model_validate(job.get('authenticated_principal'))
+--- /dev/null
++++ b/tests/test_cndp_governance.py
+@@ -0,0 +1,204 @@
++"""Acceptance checks use synthetic accounts and isolated databases."""
++from datetime import datetime, timezone
++import json
++from hashlib import sha256
++
++import pytest
++
++from maintidoc import provider_policy
++from maintidoc.governance import Governance
++from maintidoc.identity import IdentityError, IdentityStore
++from test_phase5_access import accounts
++
++
++def test_ma06_ma07_keeps_both_frameworks_and_original_receipt(accounts):
++    path, sessions, _ = accounts
++    received = datetime(2028, 1, 31, 22, 30, tzinfo=timezone.utc)
++    with IdentityStore(path, clock=lambda: received.timestamp()) as identities:
++        identities.db.execute('UPDATE sessions SET expires=?', (received.timestamp() + 3600,))
++        governance = Governance(identities, frameworks=('ma', 'eu'))
++        governance.request(sessions['alice'], 'access')
++        governance.request(sessions['alice'], 'rectification')
++        cases = {row['right_name']: row for row in governance.cases(sessions['alice'])}
++        assert cases['access']['constraints']['ma']['rule'] == 'without_delay'
++        assert cases['access']['target'] == received.timestamp()
++        assert cases['access']['constraints']['eu']['due'].startswith('2028-02-29')
++        assert cases['rectification']['constraints']['ma'] == {
++            'rule': 'clear_days', 'days': 10, 'due': None,
++        }
++        assert not governance.cases(sessions['bob'])
++
++
++def test_ma07_ma08_clear_days_requires_review_and_report_keeps_receipt(accounts):
++    path, sessions, _ = accounts
++    with IdentityStore(path) as identities:
++        governance = Governance(identities, frameworks=('ma',))
++        cid = governance.request(sessions['alice'], 'rectification')
++        original = governance.cases(sessions['alice'])[0]
++        due = datetime.fromtimestamp(original['received'] + 11 * 86400, timezone.utc)
++        with pytest.raises(IdentityError):
++            governance.record_due(sessions['bob'], cid, 'ma', due, 'Calcul vérifié')
++        governance.record_due(sessions['admin'], cid, 'ma', due, 'Calendrier confirmé en revue fictive')
++        governance.record_report(sessions['admin'], cid, 'Accusé motivé enregistré en exercice')
++        reviewed = governance.cases(sessions['alice'])[0]
++        assert reviewed['received'] == original['received']
++        assert reviewed['constraints']['ma']['due'] == due.isoformat()
++        assert reviewed['deadline'] == due.isoformat()
++
++
++def test_ma09_ma12_legacy_assessment_is_not_completion(accounts):
++    path, sessions, _ = accounts
++    with IdentityStore(path) as identities:
++        governance = Governance(identities, frameworks=('ma',))
++        cid = governance.request(sessions['alice'], 'erasure')
++        governance.respond(sessions['admin'], cid, 'Vérification des copies en cours.')
++        assert governance.cases(sessions['alice'])[0]['status'] == 'assessed'
++        for action in ('identity', 'workflow', 'maintenance', 'catalog', 'backups', 'providers'):
++            result = 'pending' if action == 'providers' else 'not_applicable'
++            governance.record_action(sessions['admin'], cid, action, result, 'Justificatif synthétique')
++        with pytest.raises(IdentityError):
++            governance.close_case(sessions['admin'], cid, 'completed', 'Compte rendu')
++        governance.record_action(sessions['admin'], cid, 'providers', 'done', 'Confirmation fictive')
++        governance.close_case(sessions['admin'], cid, 'completed', 'Toutes les actions sont documentées.')
++        assert Governance(identities).cases(sessions['alice'])[0]['status'] == 'completed'
++
++
++def test_ma02_never_treats_a_filing_as_authorization():
++    from maintidoc.compliance import formalities_recorded
++    item = {'state': 'filed', 'reference': 'SYNTHETIC-1', 'scope': 'test'}
++    assert not formalities_recorded({'kind': 'authorization', **item})
++    assert formalities_recorded({'kind': 'authorization', **item, 'state': 'authorized'})
++    assert formalities_recorded({'kind': 'declaration', **item, 'state': 'receipt'})
++
++
++def test_ma01_ma03_organizational_notice_requires_documented_qualification():
++    from maintidoc.compliance import notice_ready
++    from maintidoc.identity import NOTICE_VERSION
++    text = 'Notice fictive complète'
++    policy = dict(frameworks=['ma', 'eu'], controller='Fictif', reviewed_by='Opérateur fictif',
++                  assessment_reference='Exercice territorial', contact='contact@example.com',
++                  notice_review_reference='Exercice de revue', notice_version=NOTICE_VERSION,
++                  notice_sha256=sha256(text.encode()).hexdigest(),
++                  formalities=dict(kind='declaration', state='filed', reference='TEST', scope='Exercice'))
++    assert notice_ready(text)
++    assert not notice_ready(text, organizational=True, policy=policy)
++    policy['formalities']['state'] = 'receipt'
++    assert notice_ready(text, organizational=True, policy=policy)
++    assert not notice_ready(text + ' modifiée', organizational=True, policy=policy)
++    assert not notice_ready('', organizational=True, policy=policy)
++
++
++def test_eu_extension_preserves_moroccan_article8(accounts):
++    path, sessions, _ = accounts
++    with IdentityStore(path) as identities:
++        governance = Governance(identities, frameworks=('ma', 'eu'))
++        case = governance.request(sessions['alice'], 'erasure')
++        governance.qualify(sessions['admin'], case, 'Revue fictive de la portée', ma_article8=True)
++        original = governance.cases(sessions['alice'])[0]['constraints']
++        governance.extend_eu(sessions['admin'], case, 'Complexité et référence de notification fictive')
++        current = governance.cases(sessions['alice'])[0]['constraints']
++        assert current['ma']['rule'] == 'clear_days'
++        assert current['ma'] == original['ma']
++        assert current['eu']['original_due'] == original['eu']['due']
++        assert current['eu']['due'] > original['eu']['due']
++        with pytest.raises(IdentityError):
++            governance.extend_eu(sessions['admin'], case, 'Seconde prolongation')
++
++
++def test_ma04_ma05_provider_checks_stage_and_payload(accounts, tmp_path, monkeypatch):
++    monkeypatch.setattr(provider_policy, 'PROJECT_ROOT', tmp_path)
++    folder = tmp_path / 'config'
++    folder.mkdir()
++    decision = dict(approved=True, controller='fictif', purpose='assistance',
++                    data_categories=['technical_text'], processing_location='test',
++                    dpa_evidence='test', transfer_evidence={'ma': 'test', 'eu': 'test'}, retention='test',
++                    approved_by='test', review_until='2099-01-01', service_account='Compte fictif')
++    monkeypatch.setattr('maintidoc.compliance.PROJECT_ROOT', tmp_path)
++    config = dict(frameworks=['ma', 'eu'], controller='fictif', assessment_reference='test',
++                  reviewed_by='test', formalities={'kind': 'declaration', 'state': 'receipt',
++                                                  'scope': 'test', 'reference': 'test'})
++    (folder / 'privacy-deployment.json').write_text(json.dumps(config))
++    (folder / 'provider-approvals.json').write_text(json.dumps({'Gemini': decision}))
++    assert provider_policy.provider_allowed('Gemini', category='technical_text',
++                                            text='Que signifie AL-02 ?')
++    assert not provider_policy.provider_allowed('Gemini', category='photo')
++    assert not provider_policy.provider_allowed('Gemini', category='technical_text',
++                                                text='alice@example.com voit AL-02.')
++    assert not provider_policy.provider_allowed('Unknown', category='technical_text')
++    decision['transfer_evidence'].pop('ma')
++    (folder / 'provider-approvals.json').write_text(json.dumps({'Gemini': decision}))
++    assert not provider_policy.provider_allowed('Gemini', category='technical_text')
++
++
++def test_ma04_blocked_text_chain_reaches_local_without_http(accounts, monkeypatch):
++    import httpx
++    from maintidoc.answering import answer_request
++    from maintidoc.cloud_text import CloudTextClient
++    from maintidoc.workflow_worker import MeteredOllama
++    from test_cloud_text import FixtureOllama, answer_fixture
++
++    monkeypatch.setenv('GROQ_API_KEY', 'fictitious')
++    monkeypatch.setenv('GEMINI_API_KEY', 'fictitious')
++    request, engine, bundle, draft, review = answer_fixture()
++    local = MeteredOllama(lambda _: None, 6, 1)
++    local.client = FixtureOllama(request, draft, review)
++    with CloudTextClient(local, lambda: None) as client:
++        client.http.close()
++        client.http = httpx.Client(transport=httpx.MockTransport(
++            lambda req: pytest.fail(f'Transmission imprévue vers {req.url.host}')))
++        result = answer_request(engine, request, bundle, client=client)
++        assert result.answer.status == 'answered'
++        assert [item['outcome'] for item in client.trace[:2]] == ['policy_blocked', 'policy_blocked']
++        assert 'Ollama' == client.trace[-1]['provider']
++
++
++def test_ma10_ma11_local_erasure_and_restore(accounts, tmp_path):
++    from maintidoc.privacy_recovery import replay_recovery
++    from maintidoc.workflow import ControlledWorkflow
++    path, sessions, principals = accounts
++    journal = tmp_path / 'separate' / 'recovery.sqlite3'
++    restored = tmp_path / 'restored.sqlite3'
++    run_id = 'a113dac7-cb30-479e-8a2e-15b4b2ae650e'
++    with ControlledWorkflow(tmp_path, tmp_path/'workflow') as workflow:
++        with workflow.db:
++            workflow.db.execute('INSERT INTO workflow_runs(run_id,subject,session_id,expires) VALUES(?,?,?,?)',
++                                (run_id, principals['alice'].subject, 'session-binding', 4070908800))
++        (workflow.assets / f'{run_id}.png').write_bytes(b'synthetic image')
++    with IdentityStore(path) as identities, IdentityStore(restored) as backup:
++        identities.db.backup(backup.db)
++        governance = Governance(identities)
++        cid = governance.request(sessions['alice'], 'erasure')
++        with pytest.raises(IdentityError):
++            governance.erase_local(sessions['bob'], cid, journal, tmp_path)
++        governance.erase_local(sessions['admin'], cid, journal, tmp_path)
++        assert not (tmp_path/'workflow/photos' / f'{run_id}.png').exists()
++        governance.erase_local(sessions['admin'], cid, journal, tmp_path)
++        with pytest.raises(IdentityError):
++            identities.user(sessions['alice'])
++        assert identities.user(sessions['bob'])['email'] == 'bob@example.com'
++        with pytest.raises(IdentityError):
++            identities.enable(sessions['admin'], principals['alice'].subject)
++        assert governance.cases(sessions['admin'])[0]['status'] == 'partial'
++    for _ in range(2):
++        assert replay_recovery(restored, journal, tmp_path)['identity'] == 1
++    with IdentityStore(restored) as backup:
++        with pytest.raises(IdentityError):
++            backup.user(sessions['alice'])
++        assert backup.user(sessions['bob'])['email'] == 'bob@example.com'
++        assert not backup.db.execute("SELECT 1 FROM users WHERE email='alice@example.com'").fetchone()
++
++
++def test_legacy_case_is_read_without_rewriting_original_fields(accounts):
++    path, sessions, principals = accounts
++    with IdentityStore(path) as identities:
++        Governance(identities)
++        received = identities.clock() - 600
++        identities.db.execute('INSERT INTO privacy_cases VALUES(?,?,?,?,?,?,?,?)',
++                              ('legacy', principals['alice'].subject, 'access', received, received + 10_000,
++                               '2030-01-01T12:00:00+00:00', 'assessed', 'Évaluation historique'))
++        for _ in range(2):
++            current = Governance(identities, frameworks=('ma',)).cases(sessions['alice'])[0]
++            assert current['constraints']['ma']['rule'] == 'without_delay'
++            assert current['received'] == received and current['status'] == 'assessed'
++            assert current['deadline'] == ''
++        assert identities.db.execute("SELECT deadline FROM privacy_cases WHERE id='legacy'").fetchone()[0].startswith('2030')
+--- a/tests/test_identity.py
++++ b/tests/test_identity.py
+@@ -113,6 +113,11 @@
+     from maintidoc.invitations import send_invitation
+     from maintidoc import invitations
+     monkeypatch.setattr(invitations, 'PROJECT_ROOT', tmp_path)
++    (tmp_path/'config').mkdir()
++    (tmp_path/'config/privacy-notice.md').write_text('Notice de test')
++    # This test exercises the transport. Policy and notice are covered separately.
++    monkeypatch.setattr(invitations, 'notice_ready', lambda *_args, **_kwargs: True)
++    monkeypatch.setattr('maintidoc.provider_policy.provider_allowed', lambda *_args, **_kwargs: True)
+     for key, value in {'EMAILJS_SERVICE_ID':'service', 'EMAILJS_TEMPLATE_ID':'template',
+                        'EMAILJS_PUBLIC_KEY':'public', 'EMAILJS_PRIVATE_KEY':'secret',
+                        'MAINTIDOC_PUBLIC_BASE_URL':'https://maintidoc.example',

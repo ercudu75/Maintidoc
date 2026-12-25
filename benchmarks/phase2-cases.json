@@ -1,0 +1,272 @@
+{
+  "dataset_version": "san-phase2-regression-v2",
+  "source": "docs/Manuel_Maintenance_SAN_Projet_Integrateur.pdf",
+  "document_id": "SAN-MAN-001",
+  "revision": "1.1",
+  "annotation_provenance": "Technical review against the PDF and the active index on 2026-11-21. The APPROVAL case accepts only targets that explicitly mention human approval. Target IDs are examples of relevant evidence. Independent human review pending.",
+  "scope": "Small development regression set, not a held-out generalization benchmark; no training or fine-tuning.",
+  "cases": [
+    {
+      "id": "AL01",
+      "question": "Que signifie le code AL-01 ?",
+      "expected_page": 5,
+      "expected_type": "table",
+      "expected_figure": null,
+      "equipment": "SAN-LAB-2000",
+      "expected_status": "answered",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p5:table-1"
+      ]
+    },
+    {
+      "id": "AL02",
+      "question": "Que signifie le code AL-02 ?",
+      "expected_page": 5,
+      "expected_type": "table",
+      "expected_figure": null,
+      "equipment": "SAN-LAB-2000",
+      "expected_status": "answered",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p5:table-1"
+      ]
+    },
+    {
+      "id": "AL03",
+      "question": "Que signifie le code AL-03 ?",
+      "expected_page": 5,
+      "expected_type": "table",
+      "expected_figure": null,
+      "equipment": "SAN-LAB-2000",
+      "expected_status": "answered",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p5:table-1"
+      ]
+    },
+    {
+      "id": "AL04",
+      "question": "Quelle alerte indique une capacité libre faible ?",
+      "expected_page": 5,
+      "expected_type": "table",
+      "expected_figure": null,
+      "equipment": "SAN-LAB-2000",
+      "expected_status": "answered",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p5:table-1"
+      ]
+    },
+    {
+      "id": "AL00",
+      "question": "Que signifie le code AL-00 ?",
+      "expected_page": 5,
+      "expected_type": "table",
+      "expected_figure": null,
+      "equipment": "SAN-LAB-2000",
+      "expected_status": "answered",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p5:table-1"
+      ]
+    },
+    {
+      "id": "MPIO",
+      "question": "Que signifie MPIO dans ce manuel ?",
+      "expected_page": 3,
+      "expected_type": "table",
+      "expected_figure": null,
+      "equipment": "SAN-LAB-2000",
+      "expected_status": "answered",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p3:table-1"
+      ]
+    },
+    {
+      "id": "WWPN",
+      "question": "Quel est le rôle du WWPN ?",
+      "expected_page": 3,
+      "expected_type": "table",
+      "expected_figure": null,
+      "equipment": "SAN-LAB-2000",
+      "expected_status": "answered",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p3:table-1"
+      ]
+    },
+    {
+      "id": "HBA",
+      "question": "Que signifie HBA ?",
+      "expected_page": 3,
+      "expected_type": "table",
+      "expected_figure": null,
+      "equipment": "SAN-LAB-2000",
+      "expected_status": "answered",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p3:table-1"
+      ]
+    },
+    {
+      "id": "ZONING",
+      "question": "Où intervient le zoning ?",
+      "expected_page": 3,
+      "expected_type": "table",
+      "expected_figure": null,
+      "equipment": "SAN-LAB-2000",
+      "expected_status": "answered",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p3:table-1"
+      ]
+    },
+    {
+      "id": "MASKING",
+      "question": "Quelle est la fonction du LUN masking ?",
+      "expected_page": 3,
+      "expected_type": "table",
+      "expected_figure": null,
+      "equipment": "SAN-LAB-2000",
+      "expected_status": "answered",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p3:table-1"
+      ]
+    },
+    {
+      "id": "CONTROLLERS",
+      "question": "Quels contrôleurs sont présents dans le SAN-LAB 2000 ?",
+      "expected_page": 2,
+      "expected_type": "table",
+      "expected_figure": null,
+      "equipment": "SAN-LAB-2000",
+      "expected_status": "answered",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p2:table-1"
+      ]
+    },
+    {
+      "id": "HISTORY_DISK",
+      "question": "Le disque B03 a-t-il un antécédent ?",
+      "expected_page": 7,
+      "expected_type": "table",
+      "expected_figure": null,
+      "equipment": "SAN-LAB-2000",
+      "expected_status": "answered",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p7:table-1"
+      ]
+    },
+    {
+      "id": "HISTORY_CAPACITY",
+      "question": "Quel incident indiquait une capacité à 88 % ?",
+      "expected_page": 7,
+      "expected_type": "table",
+      "expected_figure": null,
+      "equipment": "SAN-LAB-2000",
+      "expected_status": "answered",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p7:table-1"
+      ]
+    },
+    {
+      "id": "APPROVAL",
+      "question": "Qui doit approuver la création du ticket ?",
+      "expected_page": 6,
+      "expected_type": "text",
+      "expected_figure": null,
+      "equipment": "SAN-LAB-2000",
+      "expected_status": "answered",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p6:text-16",
+        "SAN-MAN-001:1.1:p6:table-1"
+      ]
+    },
+    {
+      "id": "FC_FIGURE",
+      "question": "Quelle figure montre les deux chemins Fibre Channel indépendants ?",
+      "expected_page": 3,
+      "expected_type": "image",
+      "expected_figure": "FIG-02",
+      "equipment": "SAN-LAB-2000",
+      "expected_status": "answered",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p3:image-1"
+      ]
+    },
+    {
+      "id": "ARCH_FIGURE",
+      "question": "Afficher le schéma de l’architecture logique du SAN.",
+      "expected_page": 2,
+      "expected_type": "image",
+      "expected_figure": "FIG-01",
+      "equipment": "SAN-LAB-2000",
+      "expected_status": "answered",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p2:image-1"
+      ]
+    },
+    {
+      "id": "DISK_FIGURE",
+      "question": "Montrer le schéma des contrôleurs et de l’enceinte disques.",
+      "expected_page": 4,
+      "expected_type": "image",
+      "expected_figure": "FIG-03",
+      "equipment": "SAN-LAB-2000",
+      "expected_status": "answered",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p4:image-1"
+      ]
+    },
+    {
+      "id": "LED_FIGURE",
+      "question": "Montrer le panneau avec ses voyants vert orange et rouge.",
+      "expected_page": 5,
+      "expected_type": "image",
+      "expected_figure": "FIG-04",
+      "equipment": "SAN-LAB-2000",
+      "expected_status": "answered",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p5:image-1"
+      ]
+    },
+    {
+      "id": "WORKFLOW_FIGURE",
+      "question": "Quelle figure illustre le circuit documentaire de maintenance ?",
+      "expected_page": 6,
+      "expected_type": "image",
+      "expected_figure": "FIG-05",
+      "equipment": "SAN-LAB-2000",
+      "expected_status": "answered",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p6:image-1"
+      ]
+    },
+    {
+      "id": "AMBIGUOUS",
+      "question": "Que signifie le voyant orange ?",
+      "expected_page": 5,
+      "expected_type": "text",
+      "expected_figure": null,
+      "equipment": "SAN-LAB-2000",
+      "expected_status": "needs_clarification",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p5:text-12",
+        "SAN-MAN-001:1.1:p5:table-1"
+      ]
+    },
+    {
+      "id": "ABSENT",
+      "question": "Que signifie AL-99 ?",
+      "expected_page": null,
+      "expected_type": null,
+      "expected_figure": null,
+      "equipment": "SAN-LAB-2000",
+      "expected_status": "needs_clarification",
+      "reference_element_ids": []
+    },
+    {
+      "id": "UNKNOWN",
+      "question": "Quelle pression faut-il sur la pompe POMPE-X ?",
+      "expected_page": null,
+      "expected_type": null,
+      "expected_figure": null,
+      "equipment": "POMPE-X",
+      "expected_status": "needs_clarification",
+      "reference_element_ids": []
+    }
+  ]
+}

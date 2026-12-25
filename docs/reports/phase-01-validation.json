@@ -1,0 +1,1285 @@
+{
+  "date": "2026-11-05",
+  "test_count": 28,
+  "test_failures": 0,
+  "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+  "source_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+  "counts": {
+    "image": 6,
+    "table": 9,
+    "text": 141
+  },
+  "vectors": 156,
+  "models": {
+    "image": {
+      "dimensions": 512,
+      "name": "sentence-transformers/clip-ViT-B-32",
+      "normalized": true,
+      "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+    },
+    "text": {
+      "dimensions": 1024,
+      "name": "BAAI/bge-m3",
+      "normalized": true,
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+    }
+  },
+  "summary": "Real BGE-M3 and CLIP embeddings persisted; a fresh process retrieved text and image evidence from the same active build.",
+  "reuse_summary": "A second CLI ingestion returned reused=true with the identical build ID.",
+  "details": "The real manual produced 156 persisted vectors: 150 text/table and 6 image vectors. Separate CLI processes ingested, reimported, and searched the library. Text search for AL-01 ranked page 7 first; visual search ranked page 1 first. The fused first page was 5. Search reloaded only the pinned query encoders, not the document extraction/index pipeline.",
+  "text_hits": [
+    {
+      "bbox": [
+        61.0,
+        587.8738403320312,
+        499.17242431640625,
+        595.673828125
+      ],
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "document_id": "SAN-MAN-001",
+      "extraction_method": "native",
+      "figure_id": null,
+      "id": "SAN-MAN-001:1.1:p7:text-20",
+      "page": 7,
+      "revision": "1.1",
+      "text": "Q05\nQuel est le sens de AL-01 ?\nALARM-TAB-01",
+      "type": "text",
+      "rank": 1,
+      "score": 0.6695713069098854,
+      "score_type": "cosine"
+    },
+    {
+      "bbox": [
+        61.0,
+        309.8738098144531,
+        282.3940124511719,
+        317.673828125
+      ],
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "document_id": "SAN-MAN-001",
+      "extraction_method": "native",
+      "figure_id": null,
+      "id": "SAN-MAN-001:1.1:p7:text-10",
+      "page": 7,
+      "revision": "1.1",
+      "text": "Titre\nAlerte AL-01 sur fabric A",
+      "type": "text",
+      "rank": 2,
+      "score": 0.6613226586569577,
+      "score_type": "cosine"
+    },
+    {
+      "bbox": [
+        55.0,
+        345.0,
+        546.0,
+        495.0
+      ],
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "cell_bboxes": [
+        [
+          [
+            55.0,
+            345.0,
+            116.0,
+            370.0
+          ],
+          [
+            116.0,
+            345.0,
+            171.0,
+            370.0
+          ],
+          [
+            171.0,
+            345.0,
+            347.0,
+            370.0
+          ],
+          [
+            347.0,
+            345.0,
+            546.0,
+            370.0
+          ]
+        ],
+        [
+          [
+            55.0,
+            370.0,
+            116.0,
+            395.0
+          ],
+          [
+            116.0,
+            370.0,
+            171.0,
+            395.0
+          ],
+          [
+            171.0,
+            370.0,
+            347.0,
+            395.0
+          ],
+          [
+            347.0,
+            370.0,
+            546.0,
+            395.0
+          ]
+        ],
+        [
+          [
+            55.0,
+            395.0,
+            116.0,
+            420.0
+          ],
+          [
+            116.0,
+            395.0,
+            171.0,
+            420.0
+          ],
+          [
+            171.0,
+            395.0,
+            347.0,
+            420.0
+          ],
+          [
+            347.0,
+            395.0,
+            546.0,
+            420.0
+          ]
+        ],
+        [
+          [
+            55.0,
+            420.0,
+            116.0,
+            445.0
+          ],
+          [
+            116.0,
+            420.0,
+            171.0,
+            445.0
+          ],
+          [
+            171.0,
+            420.0,
+            347.0,
+            445.0
+          ],
+          [
+            347.0,
+            420.0,
+            546.0,
+            445.0
+          ]
+        ],
+        [
+          [
+            55.0,
+            445.0,
+            116.0,
+            470.0
+          ],
+          [
+            116.0,
+            445.0,
+            171.0,
+            470.0
+          ],
+          [
+            171.0,
+            445.0,
+            347.0,
+            470.0
+          ],
+          [
+            347.0,
+            445.0,
+            546.0,
+            470.0
+          ]
+        ],
+        [
+          [
+            55.0,
+            470.0,
+            116.0,
+            495.0
+          ],
+          [
+            116.0,
+            470.0,
+            171.0,
+            495.0
+          ],
+          [
+            171.0,
+            470.0,
+            347.0,
+            495.0
+          ],
+          [
+            347.0,
+            470.0,
+            546.0,
+            495.0
+          ]
+        ]
+      ],
+      "document_id": "SAN-MAN-001",
+      "extraction_method": "native-cell-text",
+      "figure_id": null,
+      "header": [
+        "Code",
+        "Etat",
+        "Signification pour le simulateur",
+        "Reponse documentaire"
+      ],
+      "header_external": false,
+      "id": "SAN-MAN-001:1.1:p5:table-1",
+      "page": 5,
+      "raw_rows": [
+        [
+          "Code",
+          "Etat",
+          "Significationpourlesimulateur",
+          "Reponsedocumentaire"
+        ],
+        [
+          "AL01\n-",
+          "Orange",
+          "CheminFCdegrade",
+          "Verifier DIAG -FC -01 et FIG -02"
+        ],
+        [
+          "AL02\n-",
+          "Orange",
+          "Disque en pre-alerte",
+          "Consulter FIG -03 et DISC -02"
+        ],
+        [
+          "AL03\n-",
+          "Rouge",
+          "Volumeindisponible",
+          "EscaladeprioritaireauresponsableSAN"
+        ],
+        [
+          "AL04\n-",
+          "Orange",
+          "Capacitelibrefaible",
+          "Consultertendancesetpolitiquecapacite"
+        ],
+        [
+          "AL00\n-",
+          "Vert",
+          "Etatnominaldeclare",
+          "Aucuneactionpreventiveimposee"
+        ]
+      ],
+      "revision": "1.1",
+      "rows": [
+        [
+          "Code",
+          "Etat",
+          "Signification pour le simulateur",
+          "Reponse documentaire"
+        ],
+        [
+          "AL-01",
+          "Orange",
+          "Chemin FC degrade",
+          "Verifier DIAG-FC-01 et FIG-02"
+        ],
+        [
+          "AL-02",
+          "Orange",
+          "Disque en pre-alerte",
+          "Consulter FIG-03 et DISC-02"
+        ],
+        [
+          "AL-03",
+          "Rouge",
+          "Volume indisponible",
+          "Escalade prioritaire au responsable SAN"
+        ],
+        [
+          "AL-04",
+          "Orange",
+          "Capacite libre faible",
+          "Consulter tendances et politique capacite"
+        ],
+        [
+          "AL-00",
+          "Vert",
+          "Etat nominal declare",
+          "Aucune action preventive imposee"
+        ]
+      ],
+      "text": "Code | Etat | Signification pour le simulateur | Reponse documentaire\nAL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02\nAL-02 | Orange | Disque en pre-alerte | Consulter FIG-03 et DISC-02\nAL-03 | Rouge | Volume indisponible | Escalade prioritaire au responsable SAN\nAL-04 | Orange | Capacite libre faible | Consulter tendances et politique capacite\nAL-00 | Vert | Etat nominal declare | Aucune action preventive imposee",
+      "type": "table",
+      "rank": 3,
+      "score": 0.5539929582995752,
+      "score_type": "cosine"
+    },
+    {
+      "bbox": [
+        55.0,
+        454.0,
+        546.0,
+        779.0
+      ],
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "cell_bboxes": [
+        [
+          [
+            55.0,
+            454.0,
+            97.0,
+            479.0
+          ],
+          [
+            97.0,
+            454.0,
+            435.0,
+            479.0
+          ],
+          [
+            435.0,
+            454.0,
+            546.0,
+            479.0
+          ]
+        ],
+        [
+          [
+            55.0,
+            479.0,
+            97.0,
+            504.0
+          ],
+          [
+            97.0,
+            479.0,
+            435.0,
+            504.0
+          ],
+          [
+            435.0,
+            479.0,
+            546.0,
+            504.0
+          ]
+        ],
+        [
+          [
+            55.0,
+            504.0,
+            97.0,
+            529.0
+          ],
+          [
+            97.0,
+            504.0,
+            435.0,
+            529.0
+          ],
+          [
+            435.0,
+            504.0,
+            546.0,
+            529.0
+          ]
+        ],
+        [
+          [
+            55.0,
+            529.0,
+            97.0,
+            554.0
+          ],
+          [
+            97.0,
+            529.0,
+            435.0,
+            554.0
+          ],
+          [
+            435.0,
+            529.0,
+            546.0,
+            554.0
+          ]
+        ],
+        [
+          [
+            55.0,
+            554.0,
+            97.0,
+            579.0
+          ],
+          [
+            97.0,
+            554.0,
+            435.0,
+            579.0
+          ],
+          [
+            435.0,
+            554.0,
+            546.0,
+            579.0
+          ]
+        ],
+        [
+          [
+            55.0,
+            579.0,
+            97.0,
+            604.0
+          ],
+          [
+            97.0,
+            579.0,
+            435.0,
+            604.0
+          ],
+          [
+            435.0,
+            579.0,
+            546.0,
+            604.0
+          ]
+        ],
+        [
+          [
+            55.0,
+            604.0,
+            97.0,
+            629.0
+          ],
+          [
+            97.0,
+            604.0,
+            435.0,
+            629.0
+          ],
+          [
+            435.0,
+            604.0,
+            546.0,
+            629.0
+          ]
+        ],
+        [
+          [
+            55.0,
+            629.0,
+            97.0,
+            654.0
+          ],
+          [
+            97.0,
+            629.0,
+            435.0,
+            654.0
+          ],
+          [
+            435.0,
+            629.0,
+            546.0,
+            654.0
+          ]
+        ],
+        [
+          [
+            55.0,
+            654.0,
+            97.0,
+            679.0
+          ],
+          [
+            97.0,
+            654.0,
+            435.0,
+            679.0
+          ],
+          [
+            435.0,
+            654.0,
+            546.0,
+            679.0
+          ]
+        ],
+        [
+          [
+            55.0,
+            679.0,
+            97.0,
+            704.0
+          ],
+          [
+            97.0,
+            679.0,
+            435.0,
+            704.0
+          ],
+          [
+            435.0,
+            679.0,
+            546.0,
+            704.0
+          ]
+        ],
+        [
+          [
+            55.0,
+            704.0,
+            97.0,
+            729.0
+          ],
+          [
+            97.0,
+            704.0,
+            435.0,
+            729.0
+          ],
+          [
+            435.0,
+            704.0,
+            546.0,
+            729.0
+          ]
+        ],
+        [
+          [
+            55.0,
+            729.0,
+            97.0,
+            754.0
+          ],
+          [
+            97.0,
+            729.0,
+            435.0,
+            754.0
+          ],
+          [
+            435.0,
+            729.0,
+            546.0,
+            754.0
+          ]
+        ],
+        [
+          [
+            55.0,
+            754.0,
+            97.0,
+            779.0
+          ],
+          [
+            97.0,
+            754.0,
+            435.0,
+            779.0
+          ],
+          [
+            435.0,
+            754.0,
+            546.0,
+            779.0
+          ]
+        ]
+      ],
+      "document_id": "SAN-MAN-001",
+      "extraction_method": "native-cell-text",
+      "figure_id": null,
+      "header": [
+        "ID",
+        "Question",
+        "Source attendue"
+      ],
+      "header_external": false,
+      "id": "SAN-MAN-001:1.1:p7:table-2",
+      "page": 7,
+      "raw_rows": [
+        [
+          "ID",
+          "Question",
+          "Sourceattendue"
+        ],
+        [
+          "Q01",
+          "Quelestleroledesdeuxfabrics?",
+          "FIG01 FIG02\n- , -"
+        ],
+        [
+          "Q02",
+          "Ouintervientlezoning?",
+          "FIG02\n-"
+        ],
+        [
+          "Q03",
+          "QuesignifieMPIO?",
+          "Section2"
+        ],
+        [
+          "Q04",
+          "Le disque B03 a-t -il un antecedent ?",
+          "INC117 FIG03\n- , -"
+        ],
+        [
+          "Q05",
+          "Quel est le sens de AL -01 ?",
+          "ALARMTAB01\n- -"
+        ],
+        [
+          "Q06",
+          "Le voyant orange permet -il un diagnostic certain ?",
+          "Section4"
+        ],
+        [
+          "Q07",
+          "Que faut -il verifier avant un ticket ?",
+          "PROCSAN01\n- -"
+        ],
+        [
+          "Q08",
+          "Quidoitapprouverlacreationduticket?",
+          "Section5"
+        ],
+        [
+          "Q09",
+          "Quelleprocedurecorrespondaunepertedechemin?",
+          "DIAGFC01\n- -"
+        ],
+        [
+          "Q10",
+          "Peut -on declencher un failover depuis MaintiDoc ?",
+          "Section5"
+        ],
+        [
+          "Q11",
+          "Quellealertetouchelacapacite?",
+          "AL04\n-"
+        ],
+        [
+          "Q12",
+          "Quels elements retrouve-t -on dans le ticket exemple ?",
+          "Section6"
+        ]
+      ],
+      "revision": "1.1",
+      "rows": [
+        [
+          "ID",
+          "Question",
+          "Source attendue"
+        ],
+        [
+          "Q01",
+          "Quel est le role des deux fabrics ?",
+          "FIG-01, FIG-02"
+        ],
+        [
+          "Q02",
+          "Ou intervient le zoning ?",
+          "FIG-02"
+        ],
+        [
+          "Q03",
+          "Que signifie MPIO ?",
+          "Section 2"
+        ],
+        [
+          "Q04",
+          "Le disque B03 a-t-il un antecedent ?",
+          "INC-117, FIG-03"
+        ],
+        [
+          "Q05",
+          "Quel est le sens de AL-01 ?",
+          "ALARM-TAB-01"
+        ],
+        [
+          "Q06",
+          "Le voyant orange permet-il un diagnostic certain ?",
+          "Section 4"
+        ],
+        [
+          "Q07",
+          "Que faut-il verifier avant un ticket ?",
+          "PROC-SAN-01"
+        ],
+        [
+          "Q08",
+          "Qui doit approuver la creation du ticket ?",
+          "Section 5"
+        ],
+        [
+          "Q09",
+          "Quelle procedure correspond a une perte de chemin ?",
+          "DIAG-FC-01"
+        ],
+        [
+          "Q10",
+          "Peut-on declencher un failover depuis MaintiDoc ?",
+          "Section 5"
+        ],
+        [
+          "Q11",
+          "Quelle alerte touche la capacite ?",
+          "AL-04"
+        ],
+        [
+          "Q12",
+          "Quels elements retrouve-t-on dans le ticket exemple ?",
+          "Section 6"
+        ]
+      ],
+      "text": "ID | Question | Source attendue\nQ01 | Quel est le role des deux fabrics ? | FIG-01, FIG-02\nQ02 | Ou intervient le zoning ? | FIG-02\nQ03 | Que signifie MPIO ? | Section 2\nQ04 | Le disque B03 a-t-il un antecedent ? | INC-117, FIG-03\nQ05 | Quel est le sens de AL-01 ? | ALARM-TAB-01\nQ06 | Le voyant orange permet-il un diagnostic certain ? | Section 4\nQ07 | Que faut-il verifier avant un ticket ? | PROC-SAN-01\nQ08 | Qui doit approuver la creation du ticket ? | Section 5\nQ09 | Quelle procedure correspond a une perte de chemin ? | DIAG-FC-01\nQ10 | Peut-on declencher un failover depuis MaintiDoc ? | Section 5\nQ11 | Quelle alerte touche la capacite ? | AL-04\nQ12 | Quels elements retrouve-t-on dans le ticket exemple ? | Section 6",
+      "type": "table",
+      "rank": 4,
+      "score": 0.532264080982401,
+      "score_type": "cosine"
+    },
+    {
+      "bbox": [
+        61.0,
+        259.8738098144531,
+        387.80322265625,
+        392.4224548339844
+      ],
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "cell_bboxes": [
+        [
+          [
+            61.0,
+            259.8738098144531,
+            181.0,
+            276.0
+          ],
+          [
+            181.0,
+            259.8738098144531,
+            387.80322265625,
+            276.0
+          ]
+        ],
+        [
+          [
+            61.0,
+            276.0,
+            181.0,
+            301.0
+          ],
+          [
+            181.0,
+            276.0,
+            387.80322265625,
+            301.0
+          ]
+        ],
+        [
+          [
+            61.0,
+            301.0,
+            181.0,
+            326.0
+          ],
+          [
+            181.0,
+            301.0,
+            387.80322265625,
+            326.0
+          ]
+        ],
+        [
+          [
+            61.0,
+            326.0,
+            181.0,
+            351.0
+          ],
+          [
+            181.0,
+            326.0,
+            387.80322265625,
+            351.0
+          ]
+        ],
+        [
+          [
+            61.0,
+            351.0,
+            181.0,
+            376.0
+          ],
+          [
+            181.0,
+            351.0,
+            387.80322265625,
+            376.0
+          ]
+        ],
+        [
+          [
+            61.0,
+            376.0,
+            181.0,
+            392.4224548339844
+          ],
+          [
+            181.0,
+            376.0,
+            387.80322265625,
+            392.4224548339844
+          ]
+        ]
+      ],
+      "document_id": "SAN-MAN-001",
+      "extraction_method": "native-cell-text",
+      "figure_id": null,
+      "header": [
+        "Champ",
+        "Exemple"
+      ],
+      "header_external": false,
+      "id": "SAN-MAN-001:1.1:p7:table-3",
+      "page": 7,
+      "raw_rows": [
+        [
+          "Champ",
+          "Exemple"
+        ],
+        [
+          "EquipmentID",
+          "SANLAB2000\n- -"
+        ],
+        [
+          "Titre",
+          "Alerte AL -01 sur fabric A"
+        ],
+        [
+          "Description",
+          "CheminFCdegradesurHBA1 recurrenceaverifier\n,"
+        ],
+        [
+          "Preuves",
+          "ALARMTAB01 FIG02 INC104\n- - , - , -"
+        ],
+        [
+          "Statut",
+          "Brouillon approbation requise\n-"
+        ]
+      ],
+      "revision": "1.1",
+      "rows": [
+        [
+          "Champ",
+          "Exemple"
+        ],
+        [
+          "Equipment ID",
+          "SAN-LAB-2000"
+        ],
+        [
+          "Titre",
+          "Alerte AL-01 sur fabric A"
+        ],
+        [
+          "Description",
+          "Chemin FC degrade sur HBA1, recurrence a verifier"
+        ],
+        [
+          "Preuves",
+          "ALARM-TAB-01, FIG-02, INC-104"
+        ],
+        [
+          "Statut",
+          "Brouillon - approbation requise"
+        ]
+      ],
+      "text": "Champ | Exemple\nEquipment ID | SAN-LAB-2000\nTitre | Alerte AL-01 sur fabric A\nDescription | Chemin FC degrade sur HBA1, recurrence a verifier\nPreuves | ALARM-TAB-01, FIG-02, INC-104\nStatut | Brouillon - approbation requise",
+      "type": "table",
+      "rank": 5,
+      "score": 0.5286021122500738,
+      "score_type": "cosine"
+    },
+    {
+      "bbox": [
+        61.0,
+        245.8738250732422,
+        346.3406066894531,
+        253.673828125
+      ],
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "document_id": "SAN-MAN-001",
+      "extraction_method": "native",
+      "figure_id": null,
+      "id": "SAN-MAN-001:1.1:p9:text-8",
+      "page": 9,
+      "revision": "1.1",
+      "text": "ALARM-TAB-01\nTableau\nCodes d alarmes",
+      "type": "text",
+      "rank": 6,
+      "score": 0.5130964109373616,
+      "score_type": "cosine"
+    },
+    {
+      "bbox": [
+        61.0,
+        637.8738403320312,
+        494.3832092285156,
+        645.673828125
+      ],
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "document_id": "SAN-MAN-001",
+      "extraction_method": "native",
+      "figure_id": null,
+      "id": "SAN-MAN-001:1.1:p7:text-22",
+      "page": 7,
+      "revision": "1.1",
+      "text": "Q07\nQue faut-il verifier avant un ticket ?\nPROC-SAN-01",
+      "type": "text",
+      "rank": 7,
+      "score": 0.4829261480610686,
+      "score_type": "cosine"
+    },
+    {
+      "bbox": [
+        61.0,
+        359.8738098144531,
+        311.9404296875,
+        367.673828125
+      ],
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "document_id": "SAN-MAN-001",
+      "extraction_method": "native",
+      "figure_id": null,
+      "id": "SAN-MAN-001:1.1:p7:text-12",
+      "page": 7,
+      "revision": "1.1",
+      "text": "Preuves\nALARM-TAB-01, FIG-02, INC-104",
+      "type": "text",
+      "rank": 8,
+      "score": 0.480696399858606,
+      "score_type": "cosine"
+    }
+  ],
+  "image_hits": [
+    {
+      "asset": "assets/000012.png",
+      "bbox": [
+        43.0,
+        238.0,
+        552.280029296875,
+        536.0
+      ],
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "document_id": "SAN-MAN-001",
+      "extraction_method": "embedded-original",
+      "figure_association": null,
+      "figure_id": null,
+      "height": 1072,
+      "id": "SAN-MAN-001:1.1:p1:image-1",
+      "occurrence_bboxes": [
+        [
+          43.0,
+          238.0,
+          552.280029296875,
+          536.0
+        ]
+      ],
+      "page": 1,
+      "revision": "1.1",
+      "text": "",
+      "type": "image",
+      "width": 2048,
+      "xref": 45,
+      "rank": 1,
+      "score": 0.22752753962847944,
+      "score_type": "cosine"
+    },
+    {
+      "asset": "assets/000047.png",
+      "bbox": [
+        52.63999938964844,
+        87.0,
+        542.6400146484375,
+        302.0
+      ],
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "document_id": "SAN-MAN-001",
+      "extraction_method": "embedded-original",
+      "figure_association": "single-image-and-caption",
+      "figure_id": "FIG-02",
+      "height": 570,
+      "id": "SAN-MAN-001:1.1:p3:image-1",
+      "occurrence_bboxes": [
+        [
+          52.63999938964844,
+          87.0,
+          542.6400146484375,
+          302.0
+        ]
+      ],
+      "page": 3,
+      "revision": "1.1",
+      "text": "deux chemins independants entre les HBA des hotes, les fabrics et les ports de controleur.",
+      "type": "image",
+      "width": 1300,
+      "xref": 6,
+      "rank": 2,
+      "score": 0.200017638095562,
+      "score_type": "cosine"
+    },
+    {
+      "asset": "assets/000081.png",
+      "bbox": [
+        52.63999938964844,
+        87.0,
+        542.6400146484375,
+        302.0
+      ],
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "document_id": "SAN-MAN-001",
+      "extraction_method": "embedded-original",
+      "figure_association": "single-image-and-caption",
+      "figure_id": "FIG-04",
+      "height": 570,
+      "id": "SAN-MAN-001:1.1:p5:image-1",
+      "occurrence_bboxes": [
+        [
+          52.63999938964844,
+          87.0,
+          542.6400146484375,
+          302.0
+        ]
+      ],
+      "page": 5,
+      "revision": "1.1",
+      "text": "signification uniquement conventionnelle dans le simulateur SAN-LAB 2000 ; ne pas extrapoler a",
+      "type": "image",
+      "width": 1300,
+      "xref": 10,
+      "rank": 3,
+      "score": 0.19361988149516035,
+      "score_type": "cosine"
+    },
+    {
+      "asset": "assets/000031.png",
+      "bbox": [
+        52.63999938964844,
+        385.0,
+        542.6400146484375,
+        600.0
+      ],
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "document_id": "SAN-MAN-001",
+      "extraction_method": "embedded-original",
+      "figure_association": "single-image-and-caption",
+      "figure_id": "FIG-01",
+      "height": 570,
+      "id": "SAN-MAN-001:1.1:p2:image-1",
+      "occurrence_bboxes": [
+        [
+          52.63999938964844,
+          385.0,
+          542.6400146484375,
+          600.0
+        ]
+      ],
+      "page": 2,
+      "revision": "1.1",
+      "text": "schema logique. Les lignes illustrent des chemins de communication et non un cablage",
+      "type": "image",
+      "width": 1300,
+      "xref": 4,
+      "rank": 4,
+      "score": 0.1592206996327789,
+      "score_type": "cosine"
+    },
+    {
+      "asset": "assets/000101.png",
+      "bbox": [
+        52.63999938964844,
+        87.0,
+        542.6400146484375,
+        302.0
+      ],
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "document_id": "SAN-MAN-001",
+      "extraction_method": "embedded-original",
+      "figure_association": "single-image-and-caption",
+      "figure_id": "FIG-05",
+      "height": 570,
+      "id": "SAN-MAN-001:1.1:p6:image-1",
+      "occurrence_bboxes": [
+        [
+          52.63999938964844,
+          87.0,
+          542.6400146484375,
+          302.0
+        ]
+      ],
+      "page": 6,
+      "revision": "1.1",
+      "text": "circuit documentaire de traitement d’une alerte. La validation humaine precede toute action",
+      "type": "image",
+      "width": 1300,
+      "xref": 12,
+      "rank": 5,
+      "score": 0.15527425058853211,
+      "score_type": "cosine"
+    },
+    {
+      "asset": "assets/000064.png",
+      "bbox": [
+        52.63999938964844,
+        87.0,
+        542.6400146484375,
+        302.0
+      ],
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "document_id": "SAN-MAN-001",
+      "extraction_method": "embedded-original",
+      "figure_association": "single-image-and-caption",
+      "figure_id": "FIG-03",
+      "height": 570,
+      "id": "SAN-MAN-001:1.1:p4:image-1",
+      "occurrence_bboxes": [
+        [
+          52.63999938964844,
+          87.0,
+          542.6400146484375,
+          302.0
+        ]
+      ],
+      "page": 4,
+      "revision": "1.1",
+      "text": "vue didactique des chemins entre controleurs et enceinte disques. Aucun type de protection RAID",
+      "type": "image",
+      "width": 1300,
+      "xref": 8,
+      "rank": 6,
+      "score": 0.14420212868716065,
+      "score_type": "cosine"
+    }
+  ],
+  "pages": [
+    {
+      "document_id": "SAN-MAN-001",
+      "revision": "1.1",
+      "page": 5,
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "rrf": 0.031746031746031744
+    },
+    {
+      "document_id": "SAN-MAN-001",
+      "revision": "1.1",
+      "page": 1,
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "rrf": 0.01639344262295082
+    },
+    {
+      "document_id": "SAN-MAN-001",
+      "revision": "1.1",
+      "page": 7,
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "rrf": 0.01639344262295082
+    },
+    {
+      "document_id": "SAN-MAN-001",
+      "revision": "1.1",
+      "page": 3,
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "rrf": 0.016129032258064516
+    },
+    {
+      "document_id": "SAN-MAN-001",
+      "revision": "1.1",
+      "page": 2,
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "rrf": 0.015625
+    },
+    {
+      "document_id": "SAN-MAN-001",
+      "revision": "1.1",
+      "page": 6,
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "rrf": 0.015384615384615385
+    },
+    {
+      "document_id": "SAN-MAN-001",
+      "revision": "1.1",
+      "page": 4,
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "rrf": 0.015151515151515152
+    },
+    {
+      "document_id": "SAN-MAN-001",
+      "revision": "1.1",
+      "page": 9,
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "rrf": 0.015151515151515152
+    }
+  ],
+  "real_ingest": [
+    {
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "reused": false,
+      "extraction_report": {
+        "pages": 9,
+        "warnings": [
+          "Page 2 table 1: detector text differs from native cell text; both retained for inspection.",
+          "Page 3 table 1: detector text differs from native cell text; both retained for inspection.",
+          "Page 4 table 1: detector text differs from native cell text; both retained for inspection.",
+          "Page 5 table 1: detector text differs from native cell text; both retained for inspection.",
+          "Page 6 table 1: detector text differs from native cell text; both retained for inspection.",
+          "Page 7 table 1: detector text differs from native cell text; both retained for inspection.",
+          "Page 7 table 2: detector text differs from native cell text; both retained for inspection.",
+          "Page 7 table 3: detector text differs from native cell text; both retained for inspection.",
+          "Page 7: vector drawing content present; review for vector-only diagrams (page rendering is Phase 2).",
+          "Page 9 table 1: detector text differs from native cell text; both retained for inspection.",
+          "Page 9: vector drawing content present; review for vector-only diagrams (page rendering is Phase 2)."
+        ],
+        "counts": {
+          "text": 141,
+          "table": 9,
+          "image": 6
+        }
+      }
+    }
+  ],
+  "real_reimport": [
+    {
+      "build_id": "d7459613-7a6e-47bd-ba28-0cd0b8ccecf4",
+      "reused": true
+    }
+  ],
+  "visual_inspection": {
+    "figures": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "table_pages": [
+      3,
+      5
+    ]
+  },
+  "generation_tested": false,
+  "real_ui_inventory_check": "passed: actual SAN-MAN-001 rendered without loading encoders",
+  "retrieval_limitation": "Text first returned the question-list page 7; visual first returned cover page 1. RRF first returned alarm page 5. No claim of diagnostic/retrieval accuracy from this single smoke test."
+}

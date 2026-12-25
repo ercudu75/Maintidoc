@@ -1,0 +1,14 @@
+{
+  "version": "maintidoc-phase6-cloud-v1",
+  "reference_cases": ["WWPN", "AL02", "FC_CONTROLS", "ABSENT", "PANEL_AL02", "CONTRADICTION", "BLUR", "FIGURE_CONTROL"],
+  "provider_comparison": ["WWPN", "MPIO"],
+  "additional_case": {
+    "id": "MPIO",
+    "document_case": "MPIO",
+    "status": "answered",
+    "facts": ["chemins multiples|plusieurs chemins|chemins d.acc[eè]s multiples|multipathing", "basculement|bascul"],
+    "source_ids": ["SAN-MAN-001:1.1:p3:table-1"],
+    "mode": "text"
+  },
+  "approved_photo_fixtures": ["panel_al02", "panel_al03", "blur", "control"]
+}

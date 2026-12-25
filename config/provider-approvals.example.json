@@ -1,0 +1,7 @@
+{
+  "Groq": {"approved": false},
+  "Gemini": {"approved": false},
+  "OCR.space": {"approved": false},
+  "EmailJS": {"approved": false},
+  "Gmail": {"approved": false}
+}

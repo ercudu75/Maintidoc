@@ -1,0 +1,5 @@
+{
+  "status": "passed",
+  "ingestion_seconds": 53.955,
+  "qdrant_collections": 2
+}

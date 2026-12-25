@@ -1,0 +1,5 @@
+{
+  "base_4bit_test_loss": 1.9674139022827148,
+  "qlora_test_loss": 0.027838917449116707,
+  "test_examples": 9
+}

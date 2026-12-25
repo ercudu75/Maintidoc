@@ -1,0 +1,5 @@
+{
+  "python_version": "3.12",
+  "dependencies": ["./src", "./scripts"],
+  "graphs": {"maintidoc": "./scripts/langsmith_studio_graph.py:graph"}
+}

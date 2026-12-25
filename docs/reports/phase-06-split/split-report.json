@@ -1,0 +1,28 @@
+{
+  "status": "blocked",
+  "seed": 42,
+  "requested_eval_group_fraction": 0.2,
+  "similarity_threshold": 0.88,
+  "input": {
+    "baie SAN": {
+      "rows": 21,
+      "equipment_ids": 1
+    },
+    "équipement absent": {
+      "rows": 1,
+      "equipment_ids": 1
+    }
+  },
+  "eligible": {
+    "baie SAN": {
+      "rows": 20,
+      "equipment_ids": 1
+    }
+  },
+  "excluded_case_ids": [
+    "ABSENT",
+    "UNKNOWN"
+  ],
+  "attempts_checked": 0,
+  "reason": "requires_at_least_two_eligible_equipment_ids"
+}

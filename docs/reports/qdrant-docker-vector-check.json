@@ -1,0 +1,18 @@
+[
+  {
+    "library": "/path/to/MaintiDoc_SAN/data",
+    "point_payloads_and_vectors_verified": 156
+  },
+  {
+    "library": "/path/to/MaintiDoc_SAN/data/notebook-phase1-2",
+    "point_payloads_and_vectors_verified": 156
+  },
+  {
+    "library": "/path/to/MaintiDoc_SAN/data/phase2-validation",
+    "point_payloads_and_vectors_verified": 156
+  },
+  {
+    "library": "/path/to/MaintiDoc_SAN/data/ui-preview",
+    "point_payloads_and_vectors_verified": 156
+  }
+]

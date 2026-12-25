@@ -1,0 +1,11 @@
+{
+  "documents": [
+    {
+      "document_id": "SAN-MAN-001",
+      "revision": "1.1",
+      "source": "docs/Manuel_Maintenance_SAN_Projet_Integrateur.pdf",
+      "equipment_family": "SAN-LAB-2000",
+      "allowed_groups": ["san-demo"]
+    }
+  ]
+}

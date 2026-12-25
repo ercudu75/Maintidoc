@@ -1,0 +1,14 @@
+{
+  "cases": [
+    "Deux navigateurs : comptes Alice et Bob distincts, cookies HttpOnly",
+    "Actualisation : Alice et Bob restent connectés à leur propre compte",
+    "Cookie d’authentification inaccessible à document.cookie",
+    "Nouvel onglet du même navigateur : session restaurée sans mot de passe",
+    "Déconnexion d’Alice définitive après refresh, session de Bob conservée",
+    "Désactivation de Bob : refresh refuse la restauration de session",
+    "Expiration serveur : refresh exige une nouvelle connexion"
+  ],
+  "javascript_errors": [],
+  "live_data": false,
+  "credentials_recorded": false
+}

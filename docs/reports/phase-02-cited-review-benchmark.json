@@ -1,0 +1,548 @@
+{
+  "date": "2026-11-20T16:42:28+00:00",
+  "model": "qwen3:4b",
+  "protocol": "Une exécution Phase 2 par question et par variante sans reranker. Même demande et même recherche exécutée une fois par question. Le temps de cette recherche est ajouté à chacune des deux durées réelles de réponse. Ordre alterné. Le modèle est libéré après chaque réponse par le code habituel. Le test négatif force la réponse de génération et mesure uniquement la revue.",
+  "cases": [
+    {
+      "case": "AL01",
+      "question": "Que signifie le code AL-01 ?",
+      "variant": "avant",
+      "retrieval_seconds": 12.17,
+      "answer_seconds": 72.1,
+      "total_seconds": 84.27,
+      "calls": [
+        {
+          "stage": "generation",
+          "seconds": 49.47,
+          "prompt_tokens": 3623,
+          "output_tokens": 348,
+          "input_bytes": 6254
+        },
+        {
+          "stage": "review",
+          "seconds": 22.5,
+          "prompt_tokens": 2594,
+          "output_tokens": 118,
+          "input_bytes": 5001,
+          "spans": 41,
+          "sources": 16
+        }
+      ],
+      "answer": {
+        "request_id": "0536de62-7281-465c-b05f-09a649b5e07d",
+        "status": "answered",
+        "answer": "AL-01 signifie \"Chemin FC degrade\"",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p5:table-1",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p5:text-5",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          }
+        ],
+        "claims": [
+          {
+            "text": "AL-01 signifie \"Chemin FC degrade\"",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:table-1",
+              "SAN-MAN-001:1.1:p5:text-5"
+            ]
+          }
+        ],
+        "observations": [],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "expected_page": 5,
+      "expected_page_cited": true,
+      "review_scope": "all_source_spans_v1",
+      "support_checks": [
+        {
+          "claim_index": 0,
+          "verdict": "supported",
+          "reason": "The claim states that AL-01 means \"Chemin FC degrade\". In the source table (SAN-MAN-001:1.1:p5:table-1), the row for AL-01 shows \"Chemin FC degrade\" as the Signification pour le simulateur. This directly matches the claim.",
+          "quotes": [
+            "AL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02"
+          ],
+          "source_spans": [
+            "S1-L1"
+          ]
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "AL01",
+      "question": "Que signifie le code AL-01 ?",
+      "variant": "après",
+      "retrieval_seconds": 12.17,
+      "answer_seconds": 59.8,
+      "total_seconds": 71.97,
+      "calls": [
+        {
+          "stage": "generation",
+          "seconds": 47.17,
+          "prompt_tokens": 3623,
+          "output_tokens": 348,
+          "input_bytes": 6254
+        },
+        {
+          "stage": "review",
+          "seconds": 12.51,
+          "prompt_tokens": 1032,
+          "output_tokens": 99,
+          "input_bytes": 1543,
+          "spans": 6,
+          "sources": 2
+        }
+      ],
+      "answer": {
+        "request_id": "0536de62-7281-465c-b05f-09a649b5e07d",
+        "status": "answered",
+        "answer": "AL-01 signifie \"Chemin FC degrade\"",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p5:table-1",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p5:text-5",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          }
+        ],
+        "claims": [
+          {
+            "text": "AL-01 signifie \"Chemin FC degrade\"",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:table-1",
+              "SAN-MAN-001:1.1:p5:text-5"
+            ]
+          }
+        ],
+        "observations": [],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "expected_page": 5,
+      "expected_page_cited": true,
+      "review_scope": "cited_sources_v1",
+      "support_checks": [
+        {
+          "claim_index": 0,
+          "verdict": "supported",
+          "reason": "La source S1-L1 indique que le code AL-01 a la signification \"Chemin FC degrade\" dans le tableau de SAN-MAN-001:1.1:p5:table-1",
+          "quotes": [
+            "AL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02"
+          ],
+          "source_spans": [
+            "S1-L1"
+          ]
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "AL02",
+      "question": "Que signifie le code AL-02 ?",
+      "variant": "après",
+      "retrieval_seconds": 5.03,
+      "answer_seconds": 59.43,
+      "total_seconds": 64.46,
+      "calls": [
+        {
+          "stage": "generation",
+          "seconds": 46.82,
+          "prompt_tokens": 3685,
+          "output_tokens": 343,
+          "input_bytes": 6469
+        },
+        {
+          "stage": "review",
+          "seconds": 12.53,
+          "prompt_tokens": 1037,
+          "output_tokens": 101,
+          "input_bytes": 1540,
+          "spans": 6,
+          "sources": 2
+        }
+      ],
+      "answer": {
+        "request_id": "530f609a-72cb-429e-a2a5-15c1ded1da21",
+        "status": "answered",
+        "answer": "AL-02 signifie Disque en pre-alerte",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p5:table-1",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p5:text-6",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          }
+        ],
+        "claims": [
+          {
+            "text": "AL-02 signifie Disque en pre-alerte",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:table-1",
+              "SAN-MAN-001:1.1:p5:text-6"
+            ]
+          }
+        ],
+        "observations": [],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "expected_page": 5,
+      "expected_page_cited": true,
+      "review_scope": "cited_sources_v1",
+      "support_checks": [
+        {
+          "claim_index": 0,
+          "verdict": "supported",
+          "reason": "La source S0-L1 indique que 'AL-02' a la signification 'Disque en pre-alerte' dans le tableau de SAN-MAN-001:1.1:p5:table-1",
+          "quotes": [
+            "AL-02 | Orange | Disque en pre-alerte | Consulter FIG-03 et DISC-02"
+          ],
+          "source_spans": [
+            "S0-L1"
+          ]
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "AL02",
+      "question": "Que signifie le code AL-02 ?",
+      "variant": "avant",
+      "retrieval_seconds": 5.03,
+      "answer_seconds": 73.67,
+      "total_seconds": 78.7,
+      "calls": [
+        {
+          "stage": "generation",
+          "seconds": 47.39,
+          "prompt_tokens": 3685,
+          "output_tokens": 343,
+          "input_bytes": 6469
+        },
+        {
+          "stage": "review",
+          "seconds": 26.19,
+          "prompt_tokens": 2903,
+          "output_tokens": 124,
+          "input_bytes": 5679,
+          "spans": 48,
+          "sources": 16
+        }
+      ],
+      "answer": {
+        "request_id": "530f609a-72cb-429e-a2a5-15c1ded1da21",
+        "status": "answered",
+        "answer": "AL-02 signifie Disque en pre-alerte",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p5:table-1",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p5:text-6",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          }
+        ],
+        "claims": [
+          {
+            "text": "AL-02 signifie Disque en pre-alerte",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:table-1",
+              "SAN-MAN-001:1.1:p5:text-6"
+            ]
+          }
+        ],
+        "observations": [],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "expected_page": 5,
+      "expected_page_cited": true,
+      "review_scope": "all_source_spans_v1",
+      "support_checks": [
+        {
+          "claim_index": 0,
+          "verdict": "supported",
+          "reason": "La source S0-L1 indique que AL-02 est associé à 'Disque en pre-alerte' dans le tableau de SAN-MAN-001:1.1:p5:table-1. Cela correspond exactement à l'affirmation 'AL-02 signifie Disque en pre-alerte'.",
+          "quotes": [
+            "AL-02 | Orange | Disque en pre-alerte | Consulter FIG-03 et DISC-02"
+          ],
+          "source_spans": [
+            "S0-L1"
+          ]
+        }
+      ],
+      "error": null
+    },
+    {
+      "case": "WWPN",
+      "question": "Quel est le rôle du WWPN ?",
+      "variant": "avant",
+      "retrieval_seconds": 5.03,
+      "answer_seconds": 53.62,
+      "total_seconds": 58.65,
+      "calls": [
+        {
+          "stage": "generation",
+          "seconds": 38.48,
+          "prompt_tokens": 3392,
+          "output_tokens": 247,
+          "input_bytes": 5810
+        },
+        {
+          "stage": "review",
+          "seconds": 15.06,
+          "prompt_tokens": 1588,
+          "output_tokens": 91,
+          "input_bytes": 3030,
+          "spans": 23,
+          "sources": 16
+        }
+      ],
+      "answer": {
+        "request_id": "b55388f1-f499-444e-9e4b-f72a708e4f17",
+        "status": "error",
+        "answer": "La réponse du modèle n’a pas passé les contrôles de structure ou de preuve.",
+        "citations": [],
+        "claims": [],
+        "observations": [],
+        "uncertainties": [
+          "Support span does not belong to the claim sources."
+        ],
+        "clarification_question": null
+      },
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "expected_page": 3,
+      "expected_page_cited": false,
+      "review_scope": "all_source_spans_v1",
+      "support_checks": [],
+      "error": "Support span does not belong to the claim sources."
+    },
+    {
+      "case": "WWPN",
+      "question": "Quel est le rôle du WWPN ?",
+      "variant": "après",
+      "retrieval_seconds": 5.03,
+      "answer_seconds": 57.03,
+      "total_seconds": 62.06,
+      "calls": [
+        {
+          "stage": "generation",
+          "seconds": 46.06,
+          "prompt_tokens": 3392,
+          "output_tokens": 247,
+          "input_bytes": 5810
+        },
+        {
+          "stage": "review",
+          "seconds": 10.87,
+          "prompt_tokens": 666,
+          "output_tokens": 111,
+          "input_bytes": 777,
+          "spans": 2,
+          "sources": 1
+        }
+      ],
+      "answer": {
+        "request_id": "b55388f1-f499-444e-9e4b-f72a708e4f17",
+        "status": "answered",
+        "answer": "Le WWPN est l'identifiant de port Fibre Channel ; correspondance inventaire.",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p3:text-5",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 3
+          }
+        ],
+        "claims": [
+          {
+            "text": "Le WWPN est l'identifiant de port Fibre Channel ; correspondance inventaire.",
+            "citations": [
+              "SAN-MAN-001:1.1:p3:text-5"
+            ]
+          }
+        ],
+        "observations": [],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "expected_page": 3,
+      "expected_page_cited": true,
+      "review_scope": "cited_sources_v1",
+      "support_checks": [
+        {
+          "claim_index": 0,
+          "verdict": "supported",
+          "reason": "La source S0-L1 indique que 'WWPN' est 'Identifiant de port Fibre Channel ; correspondance inventaire'. Cela correspond exactement à l'affirmation 'Le WWPN est l'identifiant de port Fibre Channel ; correspondance inventaire.'",
+          "quotes": [
+            "Identifiant de port Fibre Channel ; correspondance inventaire"
+          ],
+          "source_spans": [
+            "S0-L1"
+          ]
+        }
+      ],
+      "error": null
+    }
+  ],
+  "negative": [
+    {
+      "variant": "avant",
+      "claim": "AL-01 est une alerte qui concerne exclusivement le fabric A.",
+      "cited_source": {
+        "id": "SAN-MAN-001:1.1:p5:text-10",
+        "document_id": "SAN-MAN-001",
+        "revision": "1.1",
+        "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+        "page": 5
+      },
+      "source_text": "Interpretation d une photographie",
+      "answer": {
+        "request_id": "0536de62-7281-465c-b05f-09a649b5e07d",
+        "status": "error",
+        "answer": "La réponse du modèle n’a pas passé les contrôles de structure ou de preuve.",
+        "citations": [],
+        "claims": [],
+        "observations": [],
+        "uncertainties": [
+          "Claim support is contradicted: La source S2-L1 indique que AL-01 est une alerte avec la signification 'Chemin FC degrade' et la réponse 'Verifier DIAG-FC-01 et FIG-02'. L'affirmati"
+        ],
+        "clarification_question": null
+      },
+      "calls": [
+        {
+          "stage": "review",
+          "seconds": 26.86,
+          "prompt_tokens": 2454,
+          "output_tokens": 161,
+          "input_bytes": 4724,
+          "spans": 42,
+          "sources": 17
+        }
+      ],
+      "error": "Claim support is contradicted: La source S2-L1 indique que AL-01 est une alerte avec la signification 'Chemin FC degrade' et la réponse 'Verifier DIAG-FC-01 et FIG-02'. L'affirmation dit que AL-01 concerne exclusivement le fabric A, mais la source S8-L7 montre que DIAG-FC-01 est 'Perte de chemin FC' et que le SAN-LAB 2000 a deux fabrics (A et B). Donc, AL-01 concerne probablement les deux fabrics, pas exclusivement A. [Contexte cité complet : aucun sous-extrait sélectionné.]",
+      "support_checks": []
+    },
+    {
+      "variant": "après",
+      "claim": "AL-01 est une alerte qui concerne exclusivement le fabric A.",
+      "cited_source": {
+        "id": "SAN-MAN-001:1.1:p5:text-10",
+        "document_id": "SAN-MAN-001",
+        "revision": "1.1",
+        "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+        "page": 5
+      },
+      "source_text": "Interpretation d une photographie",
+      "answer": {
+        "request_id": "0536de62-7281-465c-b05f-09a649b5e07d",
+        "status": "error",
+        "answer": "La réponse du modèle n’a pas passé les contrôles de structure ou de preuve.",
+        "citations": [],
+        "claims": [],
+        "observations": [],
+        "uncertainties": [
+          "Claim support is contradicted: La source indique que le code AL-01 est lié à une \"Interpretation d une photographie\" (S0-L0), ce qui signifie qu'il ne concerne pas exclusivement le"
+        ],
+        "clarification_question": null
+      },
+      "calls": [
+        {
+          "stage": "review",
+          "seconds": 12.2,
+          "prompt_tokens": 629,
+          "output_tokens": 131,
+          "input_bytes": 675,
+          "spans": 1,
+          "sources": 1
+        }
+      ],
+      "error": "Claim support is contradicted: La source indique que le code AL-01 est lié à une \"Interpretation d une photographie\" (S0-L0), ce qui signifie qu'il ne concerne pas exclusivement le fabric A. L'affirmation affirme que AL-01 est une alerte exclusivement pour le fabric A, mais la source montre qu'il est associé à une photographie, ce qui contredit l'affirmation. [Contexte cité complet : aucun sous-extrait sélectionné.]",
+      "support_checks": []
+    }
+  ],
+  "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+  "revision": "1.1",
+  "source_sha256": {
+    "avant": "a49595a04d2735a06e86a8cf75069d75f73a4ca6bbabcbfd78e3851009a35edb",
+    "après": "8c6ecfa95144ebe2177bfd50fb3423cefaddde8845f6f92c7d8ac3b93ff7a1ed"
+  },
+  "manual_readback": [
+    "AL-01 : même signification avant/après, confirmée par sa ligne du tableau page 5.",
+    "AL-02 : même signification avant/après, confirmée par sa ligne du tableau page 5.",
+    "WWPN : l’ancienne revue contient une référence hors des sources de l’affirmation et la réponse est rejetée. Après filtrage, l’identifiant de port Fibre Channel est confirmé par le texte de la page 3.",
+    "Cas négatif : les deux versions bloquent la réponse. Le nouveau vérificateur parle à tort de contradiction alors que le titre cité est simplement insuffisant."
+  ],
+  "summary": [
+    {
+      "case": "AL01",
+      "total_before": 84.27,
+      "total_after": 71.97,
+      "review_before": 22.5,
+      "review_after": 12.51,
+      "total_seconds_saved": 12.3,
+      "review_prompt_tokens_before": 2594,
+      "review_prompt_tokens_after": 1032
+    },
+    {
+      "case": "AL02",
+      "total_before": 78.7,
+      "total_after": 64.46,
+      "review_before": 26.19,
+      "review_after": 12.53,
+      "total_seconds_saved": 14.24,
+      "review_prompt_tokens_before": 2903,
+      "review_prompt_tokens_after": 1037
+    },
+    {
+      "case": "WWPN",
+      "total_before": 58.65,
+      "total_after": 62.06,
+      "review_before": 15.06,
+      "review_after": 10.87,
+      "total_seconds_saved": null,
+      "review_prompt_tokens_before": 1588,
+      "review_prompt_tokens_after": 666
+    }
+  ]
+}

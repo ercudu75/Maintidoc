@@ -1,0 +1,38 @@
+{
+  "version": "demo-v1",
+  "scope": "single-equipment-pedagogical",
+  "grouping": "fact_and_source_page",
+  "seed": 42,
+  "annotation_status": "provisional_agent",
+  "human_reviewed": false,
+  "corpus_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+  "splits": {
+    "train": {
+      "sha256": "586f2b2278f668087b9f4b4d5c47dc15d869b38e80cd1e10f546a281e4cf4bd6",
+      "count": 30,
+      "labels": {
+        "supported": 10,
+        "contradicted": 10,
+        "uncertain": 10
+      }
+    },
+    "val": {
+      "sha256": "c9d48e6710bc0391afd31ce22b0f8abd23f378f361cd051799883983cd596b3d",
+      "count": 6,
+      "labels": {
+        "supported": 2,
+        "contradicted": 2,
+        "uncertain": 2
+      }
+    },
+    "test": {
+      "sha256": "bb56761dc24ae666934d140c231a4604df198212b641cd5f58570d03e7a01cd6",
+      "count": 9,
+      "labels": {
+        "supported": 3,
+        "contradicted": 3,
+        "uncertain": 3
+      }
+    }
+  }
+}

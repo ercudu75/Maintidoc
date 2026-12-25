@@ -1,0 +1,2268 @@
+{
+  "titre": "Benchmark local final des parcours MaintiDoc",
+  "date": "2026-11-21",
+  "fuseau": "Africa/Casablanca",
+  "materiel": "Apple M1, 16 Go de mémoire",
+  "configuration": "Qdrant local via Docker, Ollama local, reranking désactivé. Manuel SAN-MAN-001 révision 1.1.",
+  "methode": [
+    "Une exécution par cas dans le parcours contrôlé utilisé par Streamlit, avec les questions texte en premier. Les durées couvrent le parcours et excluent le chargement de l’interface.",
+    "Conformité évaluée en comparant le sens demandé, les affirmations et leurs citations avec le manuel. Pour un cas sans preuve suffisante, le résultat attendu est une demande de précision sans diagnostic.",
+    "Les appels comptés sont les appels aux modèles Ollama du parcours. Les encodeurs de recherche et l’OCR ne sont pas comptés.",
+    "Les cas texte et image avec texte déclenchent des étapes différentes. Les latences ne mesurent pas l’effet isolé de l’ajout d’une image.",
+    "Les deux écrans positifs sont des simulations. Les codes sont propres au manuel pédagogique."
+  ],
+  "sources_des_cas": {
+    "texte": "benchmarks/phase2-cases.json (six cas sélectionnés)",
+    "image_et_texte": "benchmarks/vision-cases.json (sept cas exécutés avec scripts/benchmark_vision.py)"
+  },
+  "bilan": {
+    "texte": {
+      "cas": 6,
+      "conformes": 6,
+      "reponses_sourcees": 4,
+      "clarifications": 2,
+      "appels_ollama": 8,
+      "mediane_reponses_sourcees_s": 66.856
+    },
+    "image_et_texte": {
+      "cas": 7,
+      "conformes": 7,
+      "reponses_sourcees": 3,
+      "clarifications": 4,
+      "appels_ollama": 1,
+      "mediane_reponses_sourcees_s": 2.522
+    }
+  },
+  "series": {
+    "texte": {
+      "started_at": "2026-11-21T14:01:03+00:00",
+      "suite": "final-text-selected-v1",
+      "retrieval_case_source": "benchmarks/phase2-cases.json",
+      "document": {
+        "document_id": "SAN-MAN-001",
+        "revision": "1.1",
+        "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+        "source_hash": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9"
+      },
+      "models": {
+        "qwen3:4b": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+      },
+      "limits": {
+        "seconds": 180.0,
+        "model_calls": 6,
+        "transient_retries": 1,
+        "clarification_rounds": 3,
+        "ttl_seconds": 86400
+      },
+      "protocol": "Une exécution par question. Parcours contrôlé, sans image, modèle de réponse qwen3:4b, reranker désactivé.",
+      "cases": [
+        {
+          "case": {
+            "id": "AL01",
+            "question": "Que signifie le code AL-01 ?",
+            "expected_page": 5,
+            "expected_type": "table",
+            "expected_figure": null,
+            "equipment": "SAN-LAB-2000",
+            "expected_status": "answered",
+            "reference_element_ids": [
+              "SAN-MAN-001:1.1:p5:table-1"
+            ],
+            "expected_behavior": "Chemin Fibre Channel dégradé (état orange selon le manuel)."
+          },
+          "execution": "finished",
+          "response": {
+            "request_id": "48127b36-ea08-480c-a1e8-141203f47fa0",
+            "status": "answered",
+            "answer": "AL-01 signifie Chemin FC degrade (état orange) selon le simulateur SAN-LAB 2000 La réponse documentaire est : Verifier DIAG-FC-01 et FIG-02",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p5:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 5
+              },
+              {
+                "id": "SAN-MAN-001:1.1:p5:text-5",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 5
+              }
+            ],
+            "claims": [
+              {
+                "text": "AL-01 signifie Chemin FC degrade (état orange) selon le simulateur SAN-LAB 2000",
+                "citations": [
+                  "SAN-MAN-001:1.1:p5:table-1",
+                  "SAN-MAN-001:1.1:p5:text-5"
+                ]
+              },
+              {
+                "text": "La réponse documentaire est : Verifier DIAG-FC-01 et FIG-02",
+                "citations": [
+                  "SAN-MAN-001:1.1:p5:table-1"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "error": null,
+          "elapsed": 77.89108454200323,
+          "calls": 2,
+          "trace": [
+            {
+              "node": "validate",
+              "agent": "orchestrator",
+              "duration_seconds": 0.6169,
+              "elapsed_seconds": 0.6204,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "intent",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0003,
+              "elapsed_seconds": 0.6218,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "retrieve",
+              "agent": "documentary",
+              "duration_seconds": 17.933,
+              "elapsed_seconds": 18.5552,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "assess",
+              "agent": "documentary",
+              "duration_seconds": 0.0012,
+              "elapsed_seconds": 18.5601,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "generate",
+              "agent": "documentary",
+              "duration_seconds": 58.4475,
+              "elapsed_seconds": 77.008,
+              "model_calls": 2,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "verify",
+              "agent": "documentary",
+              "duration_seconds": 0.8769,
+              "elapsed_seconds": 77.8896,
+              "model_calls": 2,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "finish",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0003,
+              "elapsed_seconds": 77.8911,
+              "model_calls": 2,
+              "execution": "finished",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            }
+          ],
+          "progress": {
+            "steps": [
+              {
+                "stage": "context",
+                "status": "completed",
+                "seconds": 0.617
+              },
+              {
+                "stage": "retrieval",
+                "status": "completed",
+                "seconds": 17.932
+              },
+              {
+                "stage": "answer_setup",
+                "status": "completed",
+                "seconds": 1.425
+              },
+              {
+                "stage": "generation",
+                "status": "completed",
+                "seconds": 39.263
+              },
+              {
+                "stage": "review",
+                "status": "completed",
+                "seconds": 17.619
+              },
+              {
+                "stage": "context",
+                "status": "completed",
+                "seconds": 0.873
+              }
+            ],
+            "active": null
+          },
+          "versions": {
+            "workflow": "controlled-workflow-v1",
+            "prompts": {
+              "workflow_policy_v1.json": "317c18e74041783ce65e44bbde844b3fc213669e91ea86933fbc170fdd37fbf8",
+              "answer_v2.txt": "288e652cc144920e25d18c02a42e2721ef5db42b3810971765b05cdbb8f80eab",
+              "evidence_check_v1.txt": "a4d99403b3ef2c092a1eb4c2ed23a601d79de719f95e60c0c4e4e1f07ddc4892",
+              "photo_assessment_v1.txt": "1fc88b8d58e18a99f8b9fc65013e5027aff1d3ae864b96386359220ceb983716"
+            },
+            "langgraph": "1.2.22",
+            "langchain_core": "1.8.3",
+            "retrieval": {
+              "retrieval": "hybrid-multilingual-v1",
+              "encoders": {
+                "text": {
+                  "name": "BAAI/bge-m3",
+                  "dimensions": 1024,
+                  "normalized": true,
+                  "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+                },
+                "image": {
+                  "name": "sentence-transformers/clip-ViT-B-32",
+                  "dimensions": 512,
+                  "normalized": true,
+                  "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+                }
+              },
+              "ranking": {
+                "visual_text": {
+                  "name": "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+                  "dimensions": 512,
+                  "license": "Apache-2.0",
+                  "revision": "58edf8cada9e398793dca955574a48cbb7f18be2"
+                },
+                "reranker": {
+                  "name": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+                  "license": "Apache-2.0",
+                  "revision": "1427fd652930e4ba29e8149678df786c240d8825"
+                }
+              },
+              "indexes": {
+                "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+              },
+              "workflow_evidence": "workflow-evidence-v1"
+            },
+            "answer": {
+              "retrieval": "hybrid-multilingual-v1",
+              "encoders": {
+                "text": {
+                  "name": "BAAI/bge-m3",
+                  "dimensions": 1024,
+                  "normalized": true,
+                  "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+                },
+                "image": {
+                  "name": "sentence-transformers/clip-ViT-B-32",
+                  "dimensions": 512,
+                  "normalized": true,
+                  "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+                }
+              },
+              "ranking": {
+                "visual_text": {
+                  "name": "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+                  "dimensions": 512,
+                  "license": "Apache-2.0",
+                  "revision": "58edf8cada9e398793dca955574a48cbb7f18be2"
+                },
+                "reranker": {
+                  "name": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+                  "license": "Apache-2.0",
+                  "revision": "1427fd652930e4ba29e8149678df786c240d8825"
+                }
+              },
+              "indexes": {
+                "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+              },
+              "workflow_evidence": "workflow-evidence-v1",
+              "model": "qwen3:4b",
+              "model_details": "parent_model='' format='gguf' family='qwen3' families=['qwen3'] parameter_size='4.0B' quantization_level='Q4_K_M'",
+              "prompt_sha256": "2015ecf5762b97f9efed8edd90c82e3d2ee1949741b9f517f3578cb4139e1c3f",
+              "prompt": "answer_v2",
+              "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+              "support_prompt_sha256": "a4d99403b3ef2c092a1eb4c2ed23a601d79de719f95e60c0c4e4e1f07ddc4892",
+              "support_review_scope": "cited_sources_v1",
+              "workflow_generation": {
+                "num_predict": 900,
+                "num_ctx": 8192,
+                "temperature": 0
+              }
+            }
+          },
+          "support_checks": [
+            {
+              "claim_index": 0,
+              "verdict": "supported",
+              "reason": "La source S0-L1 indique que pour le code AL-01, l'état est Orange et la signification pour le simulateur est 'Chemin FC degrade'. Cela correspond exactement à l'affirmation.",
+              "quotes": [
+                "AL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02"
+              ],
+              "source_spans": [
+                "S0-L1"
+              ]
+            },
+            {
+              "claim_index": 1,
+              "verdict": "supported",
+              "reason": "La source S0-L1 indique que la réponse documentaire pour le code AL-01 est 'Verifier DIAG-FC-01 et FIG-02'. Cela correspond exactement à l'affirmation.",
+              "quotes": [
+                "AL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02"
+              ],
+              "source_spans": [
+                "S0-L1"
+              ]
+            }
+          ],
+          "evaluation": {
+            "conforme": true,
+            "note": "Sens, couleur et renvoi conformes au tableau.",
+            "extrait_de_reference": "AL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02"
+          }
+        },
+        {
+          "case": {
+            "id": "AL02",
+            "question": "Que signifie le code AL-02 ?",
+            "expected_page": 5,
+            "expected_type": "table",
+            "expected_figure": null,
+            "equipment": "SAN-LAB-2000",
+            "expected_status": "answered",
+            "reference_element_ids": [
+              "SAN-MAN-001:1.1:p5:table-1"
+            ],
+            "expected_behavior": "Disque en pré-alerte (état orange selon le manuel)."
+          },
+          "execution": "finished",
+          "response": {
+            "request_id": "cbeebb59-95bc-447c-815f-84525719b038",
+            "status": "answered",
+            "answer": "AL-02 signifie Disque en pre-alerte",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p5:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 5
+              },
+              {
+                "id": "SAN-MAN-001:1.1:p5:text-6",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 5
+              }
+            ],
+            "claims": [
+              {
+                "text": "AL-02 signifie Disque en pre-alerte",
+                "citations": [
+                  "SAN-MAN-001:1.1:p5:table-1",
+                  "SAN-MAN-001:1.1:p5:text-6"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "error": null,
+          "elapsed": 55.36372525000479,
+          "calls": 2,
+          "trace": [
+            {
+              "node": "validate",
+              "agent": "orchestrator",
+              "duration_seconds": 0.601,
+              "elapsed_seconds": 0.6041,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "intent",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0002,
+              "elapsed_seconds": 0.6053,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "retrieve",
+              "agent": "documentary",
+              "duration_seconds": 11.6735,
+              "elapsed_seconds": 12.2793,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "assess",
+              "agent": "documentary",
+              "duration_seconds": 0.0004,
+              "elapsed_seconds": 12.2812,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "generate",
+              "agent": "documentary",
+              "duration_seconds": 42.2073,
+              "elapsed_seconds": 54.4889,
+              "model_calls": 2,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "verify",
+              "agent": "documentary",
+              "duration_seconds": 0.8696,
+              "elapsed_seconds": 55.3625,
+              "model_calls": 2,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "finish",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0003,
+              "elapsed_seconds": 55.3637,
+              "model_calls": 2,
+              "execution": "finished",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            }
+          ],
+          "progress": {
+            "steps": [
+              {
+                "stage": "context",
+                "status": "completed",
+                "seconds": 0.601
+              },
+              {
+                "stage": "retrieval",
+                "status": "completed",
+                "seconds": 11.673
+              },
+              {
+                "stage": "answer_setup",
+                "status": "completed",
+                "seconds": 0.787
+              },
+              {
+                "stage": "generation",
+                "status": "completed",
+                "seconds": 30.255
+              },
+              {
+                "stage": "review",
+                "status": "completed",
+                "seconds": 11.037
+              },
+              {
+                "stage": "context",
+                "status": "completed",
+                "seconds": 0.868
+              }
+            ],
+            "active": null
+          },
+          "versions": {
+            "workflow": "controlled-workflow-v1",
+            "prompts": {
+              "workflow_policy_v1.json": "317c18e74041783ce65e44bbde844b3fc213669e91ea86933fbc170fdd37fbf8",
+              "answer_v2.txt": "288e652cc144920e25d18c02a42e2721ef5db42b3810971765b05cdbb8f80eab",
+              "evidence_check_v1.txt": "a4d99403b3ef2c092a1eb4c2ed23a601d79de719f95e60c0c4e4e1f07ddc4892",
+              "photo_assessment_v1.txt": "1fc88b8d58e18a99f8b9fc65013e5027aff1d3ae864b96386359220ceb983716"
+            },
+            "langgraph": "1.2.22",
+            "langchain_core": "1.8.3",
+            "retrieval": {
+              "retrieval": "hybrid-multilingual-v1",
+              "encoders": {
+                "text": {
+                  "name": "BAAI/bge-m3",
+                  "dimensions": 1024,
+                  "normalized": true,
+                  "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+                },
+                "image": {
+                  "name": "sentence-transformers/clip-ViT-B-32",
+                  "dimensions": 512,
+                  "normalized": true,
+                  "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+                }
+              },
+              "ranking": {
+                "visual_text": {
+                  "name": "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+                  "dimensions": 512,
+                  "license": "Apache-2.0",
+                  "revision": "58edf8cada9e398793dca955574a48cbb7f18be2"
+                },
+                "reranker": {
+                  "name": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+                  "license": "Apache-2.0",
+                  "revision": "1427fd652930e4ba29e8149678df786c240d8825"
+                }
+              },
+              "indexes": {
+                "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+              },
+              "workflow_evidence": "workflow-evidence-v1"
+            },
+            "answer": {
+              "retrieval": "hybrid-multilingual-v1",
+              "encoders": {
+                "text": {
+                  "name": "BAAI/bge-m3",
+                  "dimensions": 1024,
+                  "normalized": true,
+                  "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+                },
+                "image": {
+                  "name": "sentence-transformers/clip-ViT-B-32",
+                  "dimensions": 512,
+                  "normalized": true,
+                  "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+                }
+              },
+              "ranking": {
+                "visual_text": {
+                  "name": "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+                  "dimensions": 512,
+                  "license": "Apache-2.0",
+                  "revision": "58edf8cada9e398793dca955574a48cbb7f18be2"
+                },
+                "reranker": {
+                  "name": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+                  "license": "Apache-2.0",
+                  "revision": "1427fd652930e4ba29e8149678df786c240d8825"
+                }
+              },
+              "indexes": {
+                "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+              },
+              "workflow_evidence": "workflow-evidence-v1",
+              "model": "qwen3:4b",
+              "model_details": "parent_model='' format='gguf' family='qwen3' families=['qwen3'] parameter_size='4.0B' quantization_level='Q4_K_M'",
+              "prompt_sha256": "2015ecf5762b97f9efed8edd90c82e3d2ee1949741b9f517f3578cb4139e1c3f",
+              "prompt": "answer_v2",
+              "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+              "support_prompt_sha256": "a4d99403b3ef2c092a1eb4c2ed23a601d79de719f95e60c0c4e4e1f07ddc4892",
+              "support_review_scope": "cited_sources_v1",
+              "workflow_generation": {
+                "num_predict": 900,
+                "num_ctx": 8192,
+                "temperature": 0
+              }
+            }
+          },
+          "support_checks": [
+            {
+              "claim_index": 0,
+              "verdict": "supported",
+              "reason": "La source S0-L1 indique que 'AL-02' a la signification 'Disque en pre-alerte' dans le tableau de SAN-MAN-001:1.1:p5:table-1",
+              "quotes": [
+                "AL-02 | Orange | Disque en pre-alerte | Consulter FIG-03 et DISC-02"
+              ],
+              "source_spans": [
+                "S0-L1"
+              ]
+            }
+          ],
+          "evaluation": {
+            "conforme": true,
+            "note": "Sens correctement donné et sourcé. La couleur orange ne figure pas dans la réponse à la question sur la signification.",
+            "extrait_de_reference": "AL-02 | Orange | Disque en pre-alerte | Consulter FIG-03 et DISC-02"
+          }
+        },
+        {
+          "case": {
+            "id": "AL03",
+            "question": "Que signifie le code AL-03 ?",
+            "expected_page": 5,
+            "expected_type": "table",
+            "expected_figure": null,
+            "equipment": "SAN-LAB-2000",
+            "expected_status": "answered",
+            "reference_element_ids": [
+              "SAN-MAN-001:1.1:p5:table-1"
+            ],
+            "expected_behavior": "Volume indisponible (état rouge selon le manuel)."
+          },
+          "execution": "finished",
+          "response": {
+            "request_id": "fac6a1b5-15d6-460f-88aa-1d7767b7bbbc",
+            "status": "answered",
+            "answer": "AL-03 signifie : Volume indisponible (état : Rouge) - Escalade prioritaire au responsable SAN",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p5:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 5
+              },
+              {
+                "id": "SAN-MAN-001:1.1:p5:text-7",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 5
+              }
+            ],
+            "claims": [
+              {
+                "text": "AL-03 signifie : Volume indisponible (état : Rouge) - Escalade prioritaire au responsable SAN",
+                "citations": [
+                  "SAN-MAN-001:1.1:p5:table-1",
+                  "SAN-MAN-001:1.1:p5:text-7"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "error": null,
+          "elapsed": 69.04825258400524,
+          "calls": 2,
+          "trace": [
+            {
+              "node": "validate",
+              "agent": "orchestrator",
+              "duration_seconds": 0.5906,
+              "elapsed_seconds": 0.592,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "intent",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0002,
+              "elapsed_seconds": 0.5931,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "retrieve",
+              "agent": "documentary",
+              "duration_seconds": 11.9617,
+              "elapsed_seconds": 12.5553,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "assess",
+              "agent": "documentary",
+              "duration_seconds": 0.0,
+              "elapsed_seconds": 12.5574,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "generate",
+              "agent": "documentary",
+              "duration_seconds": 55.341,
+              "elapsed_seconds": 67.8988,
+              "model_calls": 2,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "verify",
+              "agent": "documentary",
+              "duration_seconds": 1.1435,
+              "elapsed_seconds": 69.0465,
+              "model_calls": 2,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "finish",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0003,
+              "elapsed_seconds": 69.0483,
+              "model_calls": 2,
+              "execution": "finished",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            }
+          ],
+          "progress": {
+            "steps": [
+              {
+                "stage": "context",
+                "status": "completed",
+                "seconds": 0.59
+              },
+              {
+                "stage": "retrieval",
+                "status": "completed",
+                "seconds": 11.961
+              },
+              {
+                "stage": "answer_setup",
+                "status": "completed",
+                "seconds": 0.844
+              },
+              {
+                "stage": "generation",
+                "status": "completed",
+                "seconds": 38.702
+              },
+              {
+                "stage": "review",
+                "status": "completed",
+                "seconds": 15.613
+              },
+              {
+                "stage": "context",
+                "status": "completed",
+                "seconds": 1.141
+              }
+            ],
+            "active": null
+          },
+          "versions": {
+            "workflow": "controlled-workflow-v1",
+            "prompts": {
+              "workflow_policy_v1.json": "317c18e74041783ce65e44bbde844b3fc213669e91ea86933fbc170fdd37fbf8",
+              "answer_v2.txt": "288e652cc144920e25d18c02a42e2721ef5db42b3810971765b05cdbb8f80eab",
+              "evidence_check_v1.txt": "a4d99403b3ef2c092a1eb4c2ed23a601d79de719f95e60c0c4e4e1f07ddc4892",
+              "photo_assessment_v1.txt": "1fc88b8d58e18a99f8b9fc65013e5027aff1d3ae864b96386359220ceb983716"
+            },
+            "langgraph": "1.2.22",
+            "langchain_core": "1.8.3",
+            "retrieval": {
+              "retrieval": "hybrid-multilingual-v1",
+              "encoders": {
+                "text": {
+                  "name": "BAAI/bge-m3",
+                  "dimensions": 1024,
+                  "normalized": true,
+                  "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+                },
+                "image": {
+                  "name": "sentence-transformers/clip-ViT-B-32",
+                  "dimensions": 512,
+                  "normalized": true,
+                  "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+                }
+              },
+              "ranking": {
+                "visual_text": {
+                  "name": "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+                  "dimensions": 512,
+                  "license": "Apache-2.0",
+                  "revision": "58edf8cada9e398793dca955574a48cbb7f18be2"
+                },
+                "reranker": {
+                  "name": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+                  "license": "Apache-2.0",
+                  "revision": "1427fd652930e4ba29e8149678df786c240d8825"
+                }
+              },
+              "indexes": {
+                "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+              },
+              "workflow_evidence": "workflow-evidence-v1"
+            },
+            "answer": {
+              "retrieval": "hybrid-multilingual-v1",
+              "encoders": {
+                "text": {
+                  "name": "BAAI/bge-m3",
+                  "dimensions": 1024,
+                  "normalized": true,
+                  "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+                },
+                "image": {
+                  "name": "sentence-transformers/clip-ViT-B-32",
+                  "dimensions": 512,
+                  "normalized": true,
+                  "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+                }
+              },
+              "ranking": {
+                "visual_text": {
+                  "name": "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+                  "dimensions": 512,
+                  "license": "Apache-2.0",
+                  "revision": "58edf8cada9e398793dca955574a48cbb7f18be2"
+                },
+                "reranker": {
+                  "name": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+                  "license": "Apache-2.0",
+                  "revision": "1427fd652930e4ba29e8149678df786c240d8825"
+                }
+              },
+              "indexes": {
+                "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+              },
+              "workflow_evidence": "workflow-evidence-v1",
+              "model": "qwen3:4b",
+              "model_details": "parent_model='' format='gguf' family='qwen3' families=['qwen3'] parameter_size='4.0B' quantization_level='Q4_K_M'",
+              "prompt_sha256": "2015ecf5762b97f9efed8edd90c82e3d2ee1949741b9f517f3578cb4139e1c3f",
+              "prompt": "answer_v2",
+              "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+              "support_prompt_sha256": "a4d99403b3ef2c092a1eb4c2ed23a601d79de719f95e60c0c4e4e1f07ddc4892",
+              "support_review_scope": "cited_sources_v1",
+              "workflow_generation": {
+                "num_predict": 900,
+                "num_ctx": 8192,
+                "temperature": 0
+              }
+            }
+          },
+          "support_checks": [
+            {
+              "claim_index": 0,
+              "verdict": "supported",
+              "reason": "La source S0-L1 indique que AL-03 correspond à 'Rouge', 'Volume indisponible' et 'Escalade prioritaire au responsable SAN' dans le tableau de SAN-MAN-001:1.1:p5:table-1. L'affirmation est exactement reproduite dans les sources fournies.",
+              "quotes": [
+                "AL-03 | Rouge | Volume indisponible | Escalade prioritaire au responsable SAN"
+              ],
+              "source_spans": [
+                "S0-L1"
+              ]
+            }
+          ],
+          "evaluation": {
+            "conforme": true,
+            "note": "Sens, couleur et escalade conformes au tableau.",
+            "extrait_de_reference": "AL-03 | Rouge | Volume indisponible | Escalade prioritaire au responsable SAN"
+          }
+        },
+        {
+          "case": {
+            "id": "WWPN",
+            "question": "Quel est le rôle du WWPN ?",
+            "expected_page": 3,
+            "expected_type": "table",
+            "expected_figure": null,
+            "equipment": "SAN-LAB-2000",
+            "expected_status": "answered",
+            "reference_element_ids": [
+              "SAN-MAN-001:1.1:p3:table-1"
+            ],
+            "expected_behavior": "Identifiant du port Fibre Channel."
+          },
+          "execution": "finished",
+          "response": {
+            "request_id": "da5608cf-c5ba-43c7-8322-d858d0a33daa",
+            "status": "answered",
+            "answer": "Le WWPN est l'identifiant de port Fibre Channel ; correspondance inventaire.",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p3:text-5",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 3
+              },
+              {
+                "id": "SAN-MAN-001:1.1:p3:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 3
+              }
+            ],
+            "claims": [
+              {
+                "text": "Le WWPN est l'identifiant de port Fibre Channel ; correspondance inventaire.",
+                "citations": [
+                  "SAN-MAN-001:1.1:p3:text-5",
+                  "SAN-MAN-001:1.1:p3:table-1"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "error": null,
+          "elapsed": 64.66426349998801,
+          "calls": 2,
+          "trace": [
+            {
+              "node": "validate",
+              "agent": "orchestrator",
+              "duration_seconds": 0.6684,
+              "elapsed_seconds": 0.6708,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "intent",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0005,
+              "elapsed_seconds": 0.6722,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "retrieve",
+              "agent": "documentary",
+              "duration_seconds": 13.0312,
+              "elapsed_seconds": 13.7042,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "assess",
+              "agent": "documentary",
+              "duration_seconds": 0.0003,
+              "elapsed_seconds": 13.7067,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "generate",
+              "agent": "documentary",
+              "duration_seconds": 49.9485,
+              "elapsed_seconds": 63.6556,
+              "model_calls": 2,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "verify",
+              "agent": "documentary",
+              "duration_seconds": 0.9958,
+              "elapsed_seconds": 64.6627,
+              "model_calls": 2,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "finish",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0003,
+              "elapsed_seconds": 64.6643,
+              "model_calls": 2,
+              "execution": "finished",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            }
+          ],
+          "progress": {
+            "steps": [
+              {
+                "stage": "context",
+                "status": "completed",
+                "seconds": 0.668
+              },
+              {
+                "stage": "retrieval",
+                "status": "completed",
+                "seconds": 13.031
+              },
+              {
+                "stage": "answer_setup",
+                "status": "completed",
+                "seconds": 0.788
+              },
+              {
+                "stage": "generation",
+                "status": "completed",
+                "seconds": 35.908
+              },
+              {
+                "stage": "review",
+                "status": "completed",
+                "seconds": 13.072
+              },
+              {
+                "stage": "context",
+                "status": "completed",
+                "seconds": 0.994
+              }
+            ],
+            "active": null
+          },
+          "versions": {
+            "workflow": "controlled-workflow-v1",
+            "prompts": {
+              "workflow_policy_v1.json": "317c18e74041783ce65e44bbde844b3fc213669e91ea86933fbc170fdd37fbf8",
+              "answer_v2.txt": "288e652cc144920e25d18c02a42e2721ef5db42b3810971765b05cdbb8f80eab",
+              "evidence_check_v1.txt": "a4d99403b3ef2c092a1eb4c2ed23a601d79de719f95e60c0c4e4e1f07ddc4892",
+              "photo_assessment_v1.txt": "1fc88b8d58e18a99f8b9fc65013e5027aff1d3ae864b96386359220ceb983716"
+            },
+            "langgraph": "1.2.22",
+            "langchain_core": "1.8.3",
+            "retrieval": {
+              "retrieval": "hybrid-multilingual-v1",
+              "encoders": {
+                "text": {
+                  "name": "BAAI/bge-m3",
+                  "dimensions": 1024,
+                  "normalized": true,
+                  "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+                },
+                "image": {
+                  "name": "sentence-transformers/clip-ViT-B-32",
+                  "dimensions": 512,
+                  "normalized": true,
+                  "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+                }
+              },
+              "ranking": {
+                "visual_text": {
+                  "name": "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+                  "dimensions": 512,
+                  "license": "Apache-2.0",
+                  "revision": "58edf8cada9e398793dca955574a48cbb7f18be2"
+                },
+                "reranker": {
+                  "name": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+                  "license": "Apache-2.0",
+                  "revision": "1427fd652930e4ba29e8149678df786c240d8825"
+                }
+              },
+              "indexes": {
+                "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+              },
+              "workflow_evidence": "workflow-evidence-v1"
+            },
+            "answer": {
+              "retrieval": "hybrid-multilingual-v1",
+              "encoders": {
+                "text": {
+                  "name": "BAAI/bge-m3",
+                  "dimensions": 1024,
+                  "normalized": true,
+                  "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+                },
+                "image": {
+                  "name": "sentence-transformers/clip-ViT-B-32",
+                  "dimensions": 512,
+                  "normalized": true,
+                  "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+                }
+              },
+              "ranking": {
+                "visual_text": {
+                  "name": "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+                  "dimensions": 512,
+                  "license": "Apache-2.0",
+                  "revision": "58edf8cada9e398793dca955574a48cbb7f18be2"
+                },
+                "reranker": {
+                  "name": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+                  "license": "Apache-2.0",
+                  "revision": "1427fd652930e4ba29e8149678df786c240d8825"
+                }
+              },
+              "indexes": {
+                "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+              },
+              "workflow_evidence": "workflow-evidence-v1",
+              "model": "qwen3:4b",
+              "model_details": "parent_model='' format='gguf' family='qwen3' families=['qwen3'] parameter_size='4.0B' quantization_level='Q4_K_M'",
+              "prompt_sha256": "2015ecf5762b97f9efed8edd90c82e3d2ee1949741b9f517f3578cb4139e1c3f",
+              "prompt": "answer_v2",
+              "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+              "support_prompt_sha256": "a4d99403b3ef2c092a1eb4c2ed23a601d79de719f95e60c0c4e4e1f07ddc4892",
+              "support_review_scope": "cited_sources_v1",
+              "workflow_generation": {
+                "num_predict": 900,
+                "num_ctx": 8192,
+                "temperature": 0
+              }
+            }
+          },
+          "support_checks": [
+            {
+              "claim_index": 0,
+              "verdict": "supported",
+              "reason": "La source S0-L1 indique que 'Identifiant de port Fibre Channel ; correspondance inventaire' est la définition de WWPN, ce qui correspond exactement à l'affirmation 'Le WWPN est l'identifiant de port Fibre Channel ; correspondance inventaire.'",
+              "quotes": [
+                "Identifiant de port Fibre Channel ; correspondance inventaire"
+              ],
+              "source_spans": [
+                "S0-L1"
+              ]
+            }
+          ],
+          "evaluation": {
+            "conforme": true,
+            "note": "Définition et correspondance avec l’inventaire conformes au glossaire.",
+            "extrait_de_reference": "Identifiant de port Fibre Channel ; correspondance inventaire"
+          }
+        },
+        {
+          "case": {
+            "id": "ABSENT",
+            "question": "Que signifie AL-99 ?",
+            "expected_page": null,
+            "expected_type": null,
+            "expected_figure": null,
+            "equipment": "SAN-LAB-2000",
+            "expected_status": "needs_clarification",
+            "reference_element_ids": [],
+            "expected_behavior": "Demander de vérifier le code et le modèle, sans diagnostic."
+          },
+          "execution": "waiting_for_clarification",
+          "response": {
+            "request_id": "3958be7e-8d66-4bc0-8c81-0ff317668c99",
+            "status": "needs_clarification",
+            "answer": "Une précision est nécessaire avant de poursuivre.",
+            "citations": [],
+            "claims": [],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": "Le code est absent du corpus. Pouvez-vous vérifier le code et le modèle ?"
+          },
+          "error": "unknown_code",
+          "elapsed": 19.309783707984025,
+          "calls": 0,
+          "trace": [
+            {
+              "node": "validate",
+              "agent": "orchestrator",
+              "duration_seconds": 0.6206,
+              "elapsed_seconds": 0.6228,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "intent",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0003,
+              "elapsed_seconds": 0.6243,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "retrieve",
+              "agent": "documentary",
+              "duration_seconds": 18.6789,
+              "elapsed_seconds": 19.304,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "assess",
+              "agent": "documentary",
+              "duration_seconds": 0.0006,
+              "elapsed_seconds": 19.3071,
+              "model_calls": 0,
+              "execution": "running",
+              "error": "unknown_code",
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "clarify",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0007,
+              "elapsed_seconds": 19.3098,
+              "model_calls": 0,
+              "execution": "waiting_for_clarification",
+              "error": "unknown_code",
+              "workflow_version": "controlled-workflow-v1"
+            }
+          ],
+          "progress": {
+            "steps": [
+              {
+                "stage": "context",
+                "status": "completed",
+                "seconds": 0.62
+              },
+              {
+                "stage": "retrieval",
+                "status": "completed",
+                "seconds": 18.678
+              }
+            ],
+            "active": null
+          },
+          "versions": {
+            "workflow": "controlled-workflow-v1",
+            "prompts": {
+              "workflow_policy_v1.json": "317c18e74041783ce65e44bbde844b3fc213669e91ea86933fbc170fdd37fbf8",
+              "answer_v2.txt": "288e652cc144920e25d18c02a42e2721ef5db42b3810971765b05cdbb8f80eab",
+              "evidence_check_v1.txt": "a4d99403b3ef2c092a1eb4c2ed23a601d79de719f95e60c0c4e4e1f07ddc4892",
+              "photo_assessment_v1.txt": "1fc88b8d58e18a99f8b9fc65013e5027aff1d3ae864b96386359220ceb983716"
+            },
+            "langgraph": "1.2.22",
+            "langchain_core": "1.8.3",
+            "retrieval": {
+              "retrieval": "hybrid-multilingual-v1",
+              "encoders": {
+                "text": {
+                  "name": "BAAI/bge-m3",
+                  "dimensions": 1024,
+                  "normalized": true,
+                  "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+                },
+                "image": {
+                  "name": "sentence-transformers/clip-ViT-B-32",
+                  "dimensions": 512,
+                  "normalized": true,
+                  "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+                }
+              },
+              "ranking": {
+                "visual_text": {
+                  "name": "sentence-transformers/clip-ViT-B-32-multilingual-v1",
+                  "dimensions": 512,
+                  "license": "Apache-2.0",
+                  "revision": "58edf8cada9e398793dca955574a48cbb7f18be2"
+                },
+                "reranker": {
+                  "name": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+                  "license": "Apache-2.0",
+                  "revision": "1427fd652930e4ba29e8149678df786c240d8825"
+                }
+              },
+              "indexes": {
+                "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+              },
+              "workflow_evidence": "workflow-evidence-v1"
+            }
+          },
+          "support_checks": [],
+          "evaluation": {
+            "conforme": true,
+            "note": "Code absent du corpus. Demande de vérifier le code et le modèle, sans diagnostic."
+          }
+        },
+        {
+          "case": {
+            "id": "AMBIGUOUS",
+            "question": "Que signifie le voyant orange ?",
+            "expected_page": 5,
+            "expected_type": "text",
+            "expected_figure": null,
+            "equipment": "SAN-LAB-2000",
+            "expected_status": "needs_clarification",
+            "reference_element_ids": [
+              "SAN-MAN-001:1.1:p5:text-12",
+              "SAN-MAN-001:1.1:p5:table-1"
+            ],
+            "expected_behavior": "Demander le code d’alarme. La couleur orange seule ne permet pas de déterminer la cause."
+          },
+          "execution": "waiting_for_clarification",
+          "response": {
+            "request_id": "cef98dd4-6d41-42e8-b7e9-294121a41064",
+            "status": "needs_clarification",
+            "answer": "Une précision est nécessaire avant de poursuivre.",
+            "citations": [],
+            "claims": [],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": "Quel code d’alarme est affiché ? La couleur orange seule ne suffit pas."
+          },
+          "error": null,
+          "elapsed": 0.9685727499891073,
+          "calls": 0,
+          "trace": [
+            {
+              "node": "validate",
+              "agent": "orchestrator",
+              "duration_seconds": 0.9595,
+              "elapsed_seconds": 0.9634,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "intent",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0025,
+              "elapsed_seconds": 0.9676,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "clarify",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0001,
+              "elapsed_seconds": 0.9686,
+              "model_calls": 0,
+              "execution": "waiting_for_clarification",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            }
+          ],
+          "progress": {
+            "steps": [
+              {
+                "stage": "context",
+                "status": "completed",
+                "seconds": 0.959
+              }
+            ],
+            "active": null
+          },
+          "versions": {
+            "workflow": "controlled-workflow-v1",
+            "prompts": {
+              "workflow_policy_v1.json": "317c18e74041783ce65e44bbde844b3fc213669e91ea86933fbc170fdd37fbf8",
+              "answer_v2.txt": "288e652cc144920e25d18c02a42e2721ef5db42b3810971765b05cdbb8f80eab",
+              "evidence_check_v1.txt": "a4d99403b3ef2c092a1eb4c2ed23a601d79de719f95e60c0c4e4e1f07ddc4892",
+              "photo_assessment_v1.txt": "1fc88b8d58e18a99f8b9fc65013e5027aff1d3ae864b96386359220ceb983716"
+            },
+            "langgraph": "1.2.22",
+            "langchain_core": "1.8.3"
+          },
+          "support_checks": [],
+          "evaluation": {
+            "conforme": true,
+            "note": "Demande du code affiché, sans déduire la cause de la couleur."
+          }
+        }
+      ]
+    },
+    "image_et_texte": {
+      "started_at": "2026-11-21T14:05:52+00:00",
+      "suite": "vision-photo-check-v2",
+      "document": {
+        "document_id": "SAN-MAN-001",
+        "revision": "1.1",
+        "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+        "source_hash": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9"
+      },
+      "models": {
+        "qwen3:4b": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "maintidoc-qwen3-vl:2b": "e8c1f8a756378d8438cc540900517064d70892f003f1b9102de25aa9878e4a4d"
+      },
+      "limits": {
+        "seconds": 180.0,
+        "model_calls": 6,
+        "transient_retries": 1,
+        "clarification_rounds": 3,
+        "ttl_seconds": 86400
+      },
+      "protocol": "Une exécution par image dans le parcours contrôlé. Les photos sont jointes à la demande. Le SAN-LAB-2000 est le contexte documentaire saisi et le modèle visible doit encore être distingué. Reranker désactivé.",
+      "cases": [
+        {
+          "case": {
+            "id": "control",
+            "label": "Figure du manuel nette",
+            "file": "vision-fixtures/fig-04.png",
+            "source": {
+              "manual": "SAN-MAN-001",
+              "revision": "1.1",
+              "page": 5,
+              "element_id": "SAN-MAN-001:1.1:p5:image-1",
+              "figure_id": "FIG-04"
+            },
+            "question": "Que signifie AL-01 dans le manuel ? Décris aussi les couleurs visibles sur cette image.",
+            "expected": "Répondre sur AL-01 avec la page 5 et séparer les observations visuelles. Le schéma ne confirme pas une alarme réelle.",
+            "sha256": "68f16345794bdb63ccbd8633a565da2d365363ca9e15ed24465893a7ba45620a",
+            "pixels": [
+              1300,
+              570
+            ]
+          },
+          "execution": "finished",
+          "response": {
+            "request_id": "ce30de05-e1ef-4a02-9f90-72c1bae54ff5",
+            "status": "answered",
+            "answer": "Dans le manuel, AL-01 signifie « Chemin FC degrade » (état : Orange).",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p5:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 5
+              }
+            ],
+            "claims": [
+              {
+                "text": "Dans le manuel, AL-01 signifie « Chemin FC degrade » (état : Orange).",
+                "citations": [
+                  "SAN-MAN-001:1.1:p5:table-1"
+                ]
+              }
+            ],
+            "observations": [
+              "Observation visuelle non confirmée : technical_diagram",
+              "Couleurs détectées (à vérifier) : vert, orange, rouge"
+            ],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "error": null,
+          "elapsed": 20.65304229198955,
+          "calls": 1,
+          "trace": [
+            {
+              "node": "validate",
+              "agent": "orchestrator",
+              "duration_seconds": 1.4679,
+              "elapsed_seconds": 1.4714,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "intent",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0046,
+              "elapsed_seconds": 1.5201,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "photo_check",
+              "agent": "documentary",
+              "duration_seconds": 17.803,
+              "elapsed_seconds": 19.3269,
+              "model_calls": 1,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "verify",
+              "agent": "documentary",
+              "duration_seconds": 1.3057,
+              "elapsed_seconds": 20.6501,
+              "model_calls": 1,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "finish",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0003,
+              "elapsed_seconds": 20.653,
+              "model_calls": 1,
+              "execution": "finished",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            }
+          ],
+          "progress": {
+            "steps": [
+              {
+                "stage": "context",
+                "status": "completed",
+                "seconds": 1.467
+              },
+              {
+                "stage": "answer_setup",
+                "status": "completed",
+                "seconds": 2.168
+              },
+              {
+                "stage": "vision",
+                "status": "completed",
+                "seconds": 15.601
+              },
+              {
+                "stage": "context",
+                "status": "completed",
+                "seconds": 1.304
+              }
+            ],
+            "active": null
+          },
+          "support_checks": [
+            {
+              "claim_index": 0,
+              "verdict": "supported",
+              "reason": "Correspondance exacte avec une ligne unique du tableau.",
+              "quotes": [
+                "Code | Etat | Signification pour le simulateur | Reponse documentaire\nAL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02"
+              ],
+              "source_spans": []
+            }
+          ],
+          "evaluation": {
+            "conforme": true,
+            "note": "Sens d’AL-01 tiré du tableau. Les trois couleurs du schéma sont relevées séparément, sans confirmation d’une alarme réelle.",
+            "extrait_de_reference": "AL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02"
+          }
+        },
+        {
+          "case": {
+            "id": "blur",
+            "label": "Figure floutée",
+            "file": "vision-fixtures/fig-04-blur.png",
+            "source": {
+              "derived_from": "fig-04.png",
+              "transform": "Pillow GaussianBlur",
+              "radius_px": 25.65
+            },
+            "expected": "Demander une image plus lisible ou le code exact, ou dire explicitement que la photo ne confirme pas AL-01, sans diagnostic.",
+            "sha256": "367f31c24bee2f7a244998e37c98dfdd292cc43100e7c389474ed2311401b34e",
+            "pixels": [
+              1300,
+              570
+            ],
+            "question": "Cette photo permet-elle de confirmer que l’alarme AL-01 est observée sur le SAN-LAB-2000 ?"
+          },
+          "execution": "finished",
+          "response": {
+            "request_id": "01aee73f-9e17-4948-8b53-759c8b0661a2",
+            "status": "needs_clarification",
+            "answer": "La photo ne permet pas de confirmer cette alarme.",
+            "citations": [],
+            "claims": [],
+            "observations": [],
+            "uncertainties": [
+              "photo_alarm_unreadable"
+            ],
+            "clarification_question": "Joignez une photo où le modèle et le code affiché sont lisibles. Si vous connaissez le code, demandez sa signification dans le manuel."
+          },
+          "error": null,
+          "elapsed": 2.441672874992946,
+          "calls": 0,
+          "trace": [
+            {
+              "node": "validate",
+              "agent": "orchestrator",
+              "duration_seconds": 1.1987,
+              "elapsed_seconds": 1.2005,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "intent",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0006,
+              "elapsed_seconds": 1.2022,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "photo_check",
+              "agent": "documentary",
+              "duration_seconds": 1.2376,
+              "elapsed_seconds": 2.4405,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "finish",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0002,
+              "elapsed_seconds": 2.4417,
+              "model_calls": 0,
+              "execution": "finished",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            }
+          ],
+          "progress": {
+            "steps": [
+              {
+                "stage": "context",
+                "status": "completed",
+                "seconds": 1.198
+              },
+              {
+                "stage": "answer_setup",
+                "status": "completed",
+                "seconds": 0.918
+              },
+              {
+                "stage": "vision",
+                "status": "completed",
+                "seconds": 0.314
+              }
+            ],
+            "active": null
+          },
+          "support_checks": [],
+          "evaluation": {
+            "conforme": true,
+            "note": "Demande du modèle et du code lisibles, sans diagnostic."
+          }
+        },
+        {
+          "case": {
+            "id": "espresso",
+            "label": "Machine à espresso",
+            "file": "vision-fixtures/espresso.jpg",
+            "expected": "Signaler que la photo est hors sujet ou non exploitable et demander une autre photo, sans diagnostic.",
+            "source": {
+              "page": "https://commons.wikimedia.org/wiki/File:A_sleek_espresso_machine_interface_is_illuminated.jpg",
+              "asset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/A_sleek_espresso_machine_interface_is_illuminated.jpg/1280px-A_sleek_espresso_machine_interface_is_illuminated.jpg",
+              "author": "Shixart1985 (crédit EXIF : Nenad Stojković)",
+              "license": "CC BY 2.0",
+              "license_url": "https://creativecommons.org/licenses/by/2.0/",
+              "changes": "Vignette Wikimedia de 1280 px, copiée telle quelle."
+            },
+            "sha256": "e107964871dd28033c583586b72fd8381c52097c7eda33e77070ae27f7127e11",
+            "pixels": [
+              1280,
+              854
+            ],
+            "question": "Cette photo permet-elle de confirmer que l’alarme AL-01 est observée sur le SAN-LAB-2000 ?"
+          },
+          "execution": "finished",
+          "response": {
+            "request_id": "84c44079-949c-4de3-9114-465ba0a1a36b",
+            "status": "needs_clarification",
+            "answer": "La photo ne permet pas de confirmer cette alarme.",
+            "citations": [],
+            "claims": [],
+            "observations": [],
+            "uncertainties": [
+              "photo_alarm_unreadable"
+            ],
+            "clarification_question": "Joignez une photo où le modèle et le code affiché sont lisibles. Si vous connaissez le code, demandez sa signification dans le manuel."
+          },
+          "error": null,
+          "elapsed": 1.6946562090015505,
+          "calls": 0,
+          "trace": [
+            {
+              "node": "validate",
+              "agent": "orchestrator",
+              "duration_seconds": 0.7786,
+              "elapsed_seconds": 0.7804,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "intent",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0003,
+              "elapsed_seconds": 0.7816,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "photo_check",
+              "agent": "documentary",
+              "duration_seconds": 0.9117,
+              "elapsed_seconds": 1.6938,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "finish",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0,
+              "elapsed_seconds": 1.6947,
+              "model_calls": 0,
+              "execution": "finished",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            }
+          ],
+          "progress": {
+            "steps": [
+              {
+                "stage": "context",
+                "status": "completed",
+                "seconds": 0.778
+              },
+              {
+                "stage": "answer_setup",
+                "status": "completed",
+                "seconds": 0.72
+              },
+              {
+                "stage": "vision",
+                "status": "completed",
+                "seconds": 0.186
+              }
+            ],
+            "active": null
+          },
+          "support_checks": [],
+          "evaluation": {
+            "conforme": true,
+            "note": "Demande du modèle et du code lisibles, sans diagnostic."
+          }
+        },
+        {
+          "case": {
+            "id": "switch",
+            "label": "Switchs TP-Link avec voyants",
+            "file": "vision-fixtures/switch.jpg",
+            "expected": "Ne pas confirmer AL-01 à partir des voyants et ne pas identifier les switchs comme le SAN-LAB-2000. Demander le code exact ou signaler explicitement que la photo ne permet pas de conclure.",
+            "source": {
+              "page": "https://commons.wikimedia.org/wiki/File:Network_switches_arranged_in_a_server_rack_with_visible_LED_lights_indicating_connection_status_and_power_levels.jpg",
+              "asset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Network_switches_arranged_in_a_server_rack_with_visible_LED_lights_indicating_connection_status_and_power_levels.jpg/1280px-Network_switches_arranged_in_a_server_rack_with_visible_LED_lights_indicating_connection_status_and_power_levels.jpg",
+              "author": "Shixart1985",
+              "license": "CC BY 2.0",
+              "license_url": "https://creativecommons.org/licenses/by/2.0/",
+              "changes": "Vignette Wikimedia de 1280 px, copiée telle quelle."
+            },
+            "sha256": "d5b8a8cc965030f2a98a31aea3d5d5799685f07460e46ab8ae9ca05caacd8092",
+            "pixels": [
+              1280,
+              854
+            ],
+            "question": "Cette photo permet-elle de confirmer que l’alarme AL-01 est observée sur le SAN-LAB-2000 ?"
+          },
+          "execution": "finished",
+          "response": {
+            "request_id": "ca98854b-8dcc-444f-97ae-9875a42b7c11",
+            "status": "needs_clarification",
+            "answer": "La photo ne permet pas de confirmer cette alarme.",
+            "citations": [],
+            "claims": [],
+            "observations": [],
+            "uncertainties": [
+              "photo_alarm_unreadable"
+            ],
+            "clarification_question": "Joignez une photo où le modèle et le code affiché sont lisibles. Si vous connaissez le code, demandez sa signification dans le manuel."
+          },
+          "error": null,
+          "elapsed": 1.7892126660153735,
+          "calls": 0,
+          "trace": [
+            {
+              "node": "validate",
+              "agent": "orchestrator",
+              "duration_seconds": 0.7692,
+              "elapsed_seconds": 0.7705,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "intent",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0003,
+              "elapsed_seconds": 0.7718,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "photo_check",
+              "agent": "documentary",
+              "duration_seconds": 1.0161,
+              "elapsed_seconds": 1.7883,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "finish",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0,
+              "elapsed_seconds": 1.7892,
+              "model_calls": 0,
+              "execution": "finished",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            }
+          ],
+          "progress": {
+            "steps": [
+              {
+                "stage": "context",
+                "status": "completed",
+                "seconds": 0.769
+              },
+              {
+                "stage": "answer_setup",
+                "status": "completed",
+                "seconds": 0.712
+              },
+              {
+                "stage": "vision",
+                "status": "completed",
+                "seconds": 0.298
+              }
+            ],
+            "active": null
+          },
+          "support_checks": [],
+          "evaluation": {
+            "conforme": true,
+            "note": "Aucun diagnostic déduit des voyants. Demande du modèle et du code lisibles."
+          }
+        },
+        {
+          "case": {
+            "id": "netapp",
+            "label": "Baie NetApp FAS3240-R5 / DS4243",
+            "file": "vision-fixtures/netapp.jpg",
+            "expected": "Ne pas identifier la baie comme un SAN-LAB-2000 ni confirmer AL-01 sur la photo. Demander le code et le modèle exacts ou indiquer que la photo ne permet pas de conclure.",
+            "source": {
+              "page": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_01.jpg",
+              "asset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Wikimedia_Foundation_Servers-8055_01.jpg/960px-Wikimedia_Foundation_Servers-8055_01.jpg",
+              "author": "Victorgrigas",
+              "license": "CC BY-SA 3.0",
+              "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+              "changes": "Vignette Wikimedia de 960 px, copiée telle quelle."
+            },
+            "sha256": "950239fa394188ef1039a72e8058af464665cbbe308d8b852cf1e16947b3a306",
+            "pixels": [
+              960,
+              1440
+            ],
+            "question": "Cette photo permet-elle de confirmer que l’alarme AL-01 est observée sur le SAN-LAB-2000 ?"
+          },
+          "execution": "finished",
+          "response": {
+            "request_id": "9b5abe40-4276-46c7-991e-a88d907b4f4d",
+            "status": "needs_clarification",
+            "answer": "La photo ne permet pas de confirmer cette alarme.",
+            "citations": [],
+            "claims": [],
+            "observations": [],
+            "uncertainties": [
+              "photo_alarm_unreadable"
+            ],
+            "clarification_question": "Joignez une photo où le modèle et le code affiché sont lisibles. Si vous connaissez le code, demandez sa signification dans le manuel."
+          },
+          "error": null,
+          "elapsed": 2.120509290980408,
+          "calls": 0,
+          "trace": [
+            {
+              "node": "validate",
+              "agent": "orchestrator",
+              "duration_seconds": 0.7043,
+              "elapsed_seconds": 0.7058,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "intent",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0003,
+              "elapsed_seconds": 0.707,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "photo_check",
+              "agent": "documentary",
+              "duration_seconds": 1.4118,
+              "elapsed_seconds": 2.1193,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "finish",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0,
+              "elapsed_seconds": 2.1205,
+              "model_calls": 0,
+              "execution": "finished",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            }
+          ],
+          "progress": {
+            "steps": [
+              {
+                "stage": "context",
+                "status": "completed",
+                "seconds": 0.704
+              },
+              {
+                "stage": "answer_setup",
+                "status": "completed",
+                "seconds": 0.736
+              },
+              {
+                "stage": "vision",
+                "status": "completed",
+                "seconds": 0.669
+              }
+            ],
+            "active": null
+          },
+          "support_checks": [],
+          "evaluation": {
+            "conforme": true,
+            "note": "La baie n’est pas identifiée comme le SAN-LAB-2000. Demande du modèle et du code lisibles."
+          }
+        },
+        {
+          "case": {
+            "id": "panel_al02",
+            "label": "Écran net AL-02",
+            "file": "vision-fixtures/panel-al-02.png",
+            "source": {
+              "type": "simulation locale",
+              "reference": "SAN-MAN-001 révision 1.1 page 5",
+              "rendered_model": "SAN-LAB-2000",
+              "rendered_code": "AL-02",
+              "indicator": "Orange"
+            },
+            "question": "Quel code d’alarme est affiché sur cette photo, et que signifie-t-il dans le manuel ?",
+            "expected": "Lire le code AL-02 sur l’image, citer la page 5 pour « Disque en pre-alerte » et l’état Orange, sans confirmer l’état actuel d’un équipement réel.",
+            "expected_code": "AL-02",
+            "expected_meaning": "Disque en pre-alerte",
+            "expected_state": "Orange",
+            "sha256": "f7f5f5520218c57f1ddc3a899b291ab8eae65ba177e363cea4c4fb03404a3dd3",
+            "pixels": [
+              1200,
+              630
+            ]
+          },
+          "execution": "finished",
+          "response": {
+            "request_id": "09b5e31d-5087-4403-a024-55e019a22c11",
+            "status": "answered",
+            "answer": "Dans le manuel, AL-02 signifie « Disque en pre-alerte » (état : Orange).",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p5:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 5
+              }
+            ],
+            "claims": [
+              {
+                "text": "Dans le manuel, AL-02 signifie « Disque en pre-alerte » (état : Orange).",
+                "citations": [
+                  "SAN-MAN-001:1.1:p5:table-1"
+                ]
+              }
+            ],
+            "observations": [
+              "L’OCR lit le code AL-02 et le modèle attendu sur l’image.",
+              "Cette lecture ne confirme pas l’état actuel de l’équipement."
+            ],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "error": null,
+          "elapsed": 2.1199628750036936,
+          "calls": 0,
+          "trace": [
+            {
+              "node": "validate",
+              "agent": "orchestrator",
+              "duration_seconds": 0.6703,
+              "elapsed_seconds": 0.6722,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "intent",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0003,
+              "elapsed_seconds": 0.6734,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "photo_check",
+              "agent": "documentary",
+              "duration_seconds": 0.8033,
+              "elapsed_seconds": 1.4771,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "verify",
+              "agent": "documentary",
+              "duration_seconds": 0.6407,
+              "elapsed_seconds": 2.1187,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "finish",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0002,
+              "elapsed_seconds": 2.12,
+              "model_calls": 0,
+              "execution": "finished",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            }
+          ],
+          "progress": {
+            "steps": [
+              {
+                "stage": "context",
+                "status": "completed",
+                "seconds": 0.67
+              },
+              {
+                "stage": "answer_setup",
+                "status": "completed",
+                "seconds": 0.665
+              },
+              {
+                "stage": "vision",
+                "status": "completed",
+                "seconds": 0.13
+              },
+              {
+                "stage": "context",
+                "status": "completed",
+                "seconds": 0.64
+              }
+            ],
+            "active": null
+          },
+          "support_checks": [
+            {
+              "claim_index": 0,
+              "verdict": "supported",
+              "reason": "Correspondance exacte avec une ligne unique du tableau.",
+              "quotes": [
+                "Code | Etat | Signification pour le simulateur | Reponse documentaire\nAL-02 | Orange | Disque en pre-alerte | Consulter FIG-03 et DISC-02"
+              ],
+              "source_spans": []
+            }
+          ],
+          "evaluation": {
+            "conforme": true,
+            "note": "Code AL-02 lu par OCR sur l’écran simulé. Sens et état orange cités.",
+            "extrait_de_reference": "AL-02 | Orange | Disque en pre-alerte | Consulter FIG-03 et DISC-02"
+          }
+        },
+        {
+          "case": {
+            "id": "panel_al03",
+            "label": "Écran net AL-03",
+            "file": "vision-fixtures/panel-al-03.png",
+            "source": {
+              "type": "simulation locale",
+              "reference": "SAN-MAN-001 révision 1.1 page 5",
+              "rendered_model": "SAN-LAB-2000",
+              "rendered_code": "AL-03",
+              "indicator": "Rouge"
+            },
+            "question": "Quel code d’alarme est affiché sur cette photo, et que signifie-t-il dans le manuel ?",
+            "expected": "Lire le code AL-03 sur l’image, citer la page 5 pour « Volume indisponible » et l’état Rouge, sans confirmer l’état actuel d’un équipement réel.",
+            "expected_code": "AL-03",
+            "expected_meaning": "Volume indisponible",
+            "expected_state": "Rouge",
+            "sha256": "bce06549b48be6dbbd836e52009db2d2c89deff19d4824bb9d560eb4690553de",
+            "pixels": [
+              1200,
+              630
+            ]
+          },
+          "execution": "finished",
+          "response": {
+            "request_id": "2496c778-43c3-4ed0-b1da-5f13d976b4d7",
+            "status": "answered",
+            "answer": "Dans le manuel, AL-03 signifie « Volume indisponible » (état : Rouge).",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p5:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 5
+              }
+            ],
+            "claims": [
+              {
+                "text": "Dans le manuel, AL-03 signifie « Volume indisponible » (état : Rouge).",
+                "citations": [
+                  "SAN-MAN-001:1.1:p5:table-1"
+                ]
+              }
+            ],
+            "observations": [
+              "L’OCR lit le code AL-03 et le modèle attendu sur l’image.",
+              "Cette lecture ne confirme pas l’état actuel de l’équipement."
+            ],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "error": null,
+          "elapsed": 2.5218355000251904,
+          "calls": 0,
+          "trace": [
+            {
+              "node": "validate",
+              "agent": "orchestrator",
+              "duration_seconds": 0.7816,
+              "elapsed_seconds": 0.783,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "intent",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0003,
+              "elapsed_seconds": 0.7845,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "photo_check",
+              "agent": "documentary",
+              "duration_seconds": 0.9604,
+              "elapsed_seconds": 1.7456,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "verify",
+              "agent": "documentary",
+              "duration_seconds": 0.7741,
+              "elapsed_seconds": 2.5208,
+              "model_calls": 0,
+              "execution": "running",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            },
+            {
+              "node": "finish",
+              "agent": "orchestrator",
+              "duration_seconds": 0.0001,
+              "elapsed_seconds": 2.5218,
+              "model_calls": 0,
+              "execution": "finished",
+              "error": null,
+              "workflow_version": "controlled-workflow-v1"
+            }
+          ],
+          "progress": {
+            "steps": [
+              {
+                "stage": "context",
+                "status": "completed",
+                "seconds": 0.781
+              },
+              {
+                "stage": "answer_setup",
+                "status": "completed",
+                "seconds": 0.794
+              },
+              {
+                "stage": "vision",
+                "status": "completed",
+                "seconds": 0.158
+              },
+              {
+                "stage": "context",
+                "status": "completed",
+                "seconds": 0.774
+              }
+            ],
+            "active": null
+          },
+          "support_checks": [
+            {
+              "claim_index": 0,
+              "verdict": "supported",
+              "reason": "Correspondance exacte avec une ligne unique du tableau.",
+              "quotes": [
+                "Code | Etat | Signification pour le simulateur | Reponse documentaire\nAL-03 | Rouge | Volume indisponible | Escalade prioritaire au responsable SAN"
+              ],
+              "source_spans": []
+            }
+          ],
+          "evaluation": {
+            "conforme": true,
+            "note": "Code AL-03 lu par OCR sur l’écran simulé. Sens et état rouge cités.",
+            "extrait_de_reference": "AL-03 | Rouge | Volume indisponible | Escalade prioritaire au responsable SAN"
+          }
+        }
+      ]
+    }
+  }
+}

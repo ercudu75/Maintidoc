@@ -1,0 +1,9 @@
+{
+  "version": "controlled-workflow-v1",
+  "intent_policy": "deterministic approved operations; no model-selected arbitrary calls",
+  "unavailable_ticket_terms": ["ticket", "intervention automatique"],
+  "unavailable_history_terms": ["historique", "history"],
+  "evidence_policy": {"version": "workflow-evidence-v1", "max_text_chars": 2400, "max_text_elements": 4, "max_images": 1},
+  "generation_policy": {"num_predict": 900, "num_ctx": 8192, "temperature": 0},
+  "default_limits": {"seconds": 60, "model_calls": 6, "transient_retries": 1, "clarification_rounds": 3, "ttl_seconds": 86400}
+}

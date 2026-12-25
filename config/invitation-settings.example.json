@@ -1,0 +1,11 @@
+{
+  "mode": "personal-demo",
+  "enabled": false,
+  "base_url": "http://127.0.0.1:8501",
+  "controller_name": "",
+  "contact_email": "admin@example.com",
+  "approved_by_user_id": "user:REPLACE_WITH_THE_ADMIN_ACCOUNT_ID",
+  "notice_version": "phase5-demo-v1",
+  "confirmed_on": "",
+  "confirmation_context": ""
+}

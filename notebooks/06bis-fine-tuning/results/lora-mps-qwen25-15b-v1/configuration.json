@@ -1,0 +1,18 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "run_id": "lora-mps-qwen25-15b-v1",
+  "dataset_id": "demo-v1:7d21a5668303f01c26f3a42dda7b41f1a3f7d5be649250a5c53aee6f228f55a7",
+  "dtype": "float32",
+  "rank": 4,
+  "alpha": 8,
+  "lr": 0.0002,
+  "seed": 42,
+  "epochs": 1,
+  "batch_size": 1,
+  "target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "max_length": 1024
+}

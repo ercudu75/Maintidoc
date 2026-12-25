@@ -1,0 +1,8 @@
+{
+  "tag": "maintidoc-san:phase7",
+  "id": "sha256:73328403e068c49fa14971b8e685715fb559226a4cd3798052472c28f2e7076e",
+  "architecture": "arm64",
+  "os": "linux",
+  "bytes": 1264100374,
+  "previous_test_image_id": "sha256:1089c60bcad1c9a6f020d56207e5a76a5bca523be8d914f251c4307c7c7d2c3d"
+}

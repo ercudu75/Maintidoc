@@ -1,0 +1,27 @@
+{
+  "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "dataset_id": "demo-v1:7d21a5668303f01c26f3a42dda7b41f1a3f7d5be649250a5c53aee6f228f55a7",
+  "fine_tune_type": "lora",
+  "num_layers": 28,
+  "lora_parameters": {
+    "rank": 8,
+    "scale": 2.0,
+    "dropout": 0.05,
+    "keys": [
+      "self_attn.q_proj",
+      "self_attn.v_proj"
+    ]
+  },
+  "quantization": {
+    "group_size": 64,
+    "bits": 4
+  },
+  "batch_size": 1,
+  "iters": 30,
+  "learning_rate": 0.0002,
+  "max_seq_length": 1024,
+  "seed": 42,
+  "mask_prompt": true
+}

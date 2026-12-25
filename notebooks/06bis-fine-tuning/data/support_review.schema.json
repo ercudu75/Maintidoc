@@ -1,0 +1,57 @@
+{
+  "$defs": {
+    "SupportCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_index": {
+          "minimum": 0,
+          "title": "Claim Index",
+          "type": "integer"
+        },
+        "verdict": {
+          "enum": [
+            "supported",
+            "uncertain",
+            "contradicted"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "source_spans": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "title": "Source Spans",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claim_index",
+        "verdict",
+        "reason"
+      ],
+      "title": "SupportCheck",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/SupportCheck"
+      },
+      "title": "Checks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "checks"
+  ],
+  "title": "SupportReview",
+  "type": "object"
+}

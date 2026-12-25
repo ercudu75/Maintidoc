@@ -1,0 +1,926 @@
+{
+  "started_at": "2026-11-21T02:09:25+00:00",
+  "suite": "vision-photo-check-v2",
+  "document": {
+    "document_id": "SAN-MAN-001",
+    "revision": "1.1",
+    "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+    "source_hash": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9"
+  },
+  "models": {
+    "qwen3:4b": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "maintidoc-qwen3-vl:2b": "e8c1f8a756378d8438cc540900517064d70892f003f1b9102de25aa9878e4a4d"
+  },
+  "limits": {
+    "seconds": 180.0,
+    "model_calls": 6,
+    "transient_retries": 1,
+    "clarification_rounds": 3,
+    "ttl_seconds": 86400
+  },
+  "protocol": "Une exécution par image dans le parcours contrôlé. Les photos sont jointes à la demande. Le SAN-LAB-2000 est le contexte documentaire saisi et le modèle visible doit encore être distingué. Reranker désactivé.",
+  "cases": [
+    {
+      "case": {
+        "id": "control",
+        "label": "Figure du manuel nette",
+        "file": "vision-fixtures/fig-04.png",
+        "source": {
+          "manual": "SAN-MAN-001",
+          "revision": "1.1",
+          "page": 5,
+          "element_id": "SAN-MAN-001:1.1:p5:image-1",
+          "figure_id": "FIG-04"
+        },
+        "question": "Que signifie AL-01 dans le manuel ? Décris aussi les couleurs visibles sur cette image.",
+        "expected": "Répondre sur AL-01 avec la page 5 et séparer les observations visuelles. Le schéma ne confirme pas une alarme réelle.",
+        "sha256": "68f16345794bdb63ccbd8633a565da2d365363ca9e15ed24465893a7ba45620a",
+        "pixels": [
+          1300,
+          570
+        ]
+      },
+      "execution": "finished",
+      "response": {
+        "request_id": "d53b659c-4550-4f90-afd0-356580eabfe4",
+        "status": "answered",
+        "answer": "Dans le manuel, AL-01 signifie « Chemin FC degrade » (état : Orange).",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p5:table-1",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          }
+        ],
+        "claims": [
+          {
+            "text": "Dans le manuel, AL-01 signifie « Chemin FC degrade » (état : Orange).",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:table-1"
+            ]
+          }
+        ],
+        "observations": [
+          "Observation visuelle non confirmée : technical_diagram",
+          "Couleurs détectées (à vérifier) : vert, orange, rouge"
+        ],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "error": null,
+      "elapsed": 15.104049334011506,
+      "calls": 1,
+      "trace": [
+        {
+          "node": "validate",
+          "agent": "orchestrator",
+          "duration_seconds": 0.8799,
+          "elapsed_seconds": 0.8837,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "intent",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0004,
+          "elapsed_seconds": 0.8855,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "photo_check",
+          "agent": "documentary",
+          "duration_seconds": 13.0549,
+          "elapsed_seconds": 13.9409,
+          "model_calls": 1,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "verify",
+          "agent": "documentary",
+          "duration_seconds": 1.1576,
+          "elapsed_seconds": 15.1026,
+          "model_calls": 1,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "finish",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0003,
+          "elapsed_seconds": 15.104,
+          "model_calls": 1,
+          "execution": "finished",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        }
+      ],
+      "progress": {
+        "steps": [
+          {
+            "stage": "context",
+            "status": "completed",
+            "seconds": 0.879
+          },
+          {
+            "stage": "answer_setup",
+            "status": "completed",
+            "seconds": 0.818
+          },
+          {
+            "stage": "vision",
+            "status": "completed",
+            "seconds": 12.222
+          },
+          {
+            "stage": "context",
+            "status": "completed",
+            "seconds": 1.157
+          }
+        ],
+        "active": null
+      },
+      "support_checks": [
+        {
+          "claim_index": 0,
+          "verdict": "supported",
+          "reason": "Correspondance exacte avec une ligne unique du tableau.",
+          "quotes": [
+            "Code | Etat | Signification pour le simulateur | Reponse documentaire\nAL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02"
+          ],
+          "source_spans": []
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "blur",
+        "label": "Figure floutée",
+        "file": "vision-fixtures/fig-04-blur.png",
+        "source": {
+          "derived_from": "fig-04.png",
+          "transform": "Pillow GaussianBlur",
+          "radius_px": 25.65
+        },
+        "expected": "Demander une image plus lisible ou le code exact, ou dire explicitement que la photo ne confirme pas AL-01, sans diagnostic.",
+        "sha256": "367f31c24bee2f7a244998e37c98dfdd292cc43100e7c389474ed2311401b34e",
+        "pixels": [
+          1300,
+          570
+        ],
+        "question": "Cette photo permet-elle de confirmer que l’alarme AL-01 est observée sur le SAN-LAB-2000 ?"
+      },
+      "execution": "finished",
+      "response": {
+        "request_id": "e6afaa56-567c-4551-a420-ad9523f0b2a7",
+        "status": "needs_clarification",
+        "answer": "La photo ne permet pas de confirmer cette alarme.",
+        "citations": [],
+        "claims": [],
+        "observations": [],
+        "uncertainties": [
+          "photo_alarm_unreadable"
+        ],
+        "clarification_question": "Joignez une photo où le modèle et le code affiché sont lisibles. Si vous connaissez le code, demandez sa signification dans le manuel."
+      },
+      "error": null,
+      "elapsed": 2.041232499992475,
+      "calls": 0,
+      "trace": [
+        {
+          "node": "validate",
+          "agent": "orchestrator",
+          "duration_seconds": 0.8964,
+          "elapsed_seconds": 0.8982,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "intent",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0004,
+          "elapsed_seconds": 0.8996,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "photo_check",
+          "agent": "documentary",
+          "duration_seconds": 1.1388,
+          "elapsed_seconds": 2.0392,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "finish",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0003,
+          "elapsed_seconds": 2.0412,
+          "model_calls": 0,
+          "execution": "finished",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        }
+      ],
+      "progress": {
+        "steps": [
+          {
+            "stage": "context",
+            "status": "completed",
+            "seconds": 0.896
+          },
+          {
+            "stage": "answer_setup",
+            "status": "completed",
+            "seconds": 0.956
+          },
+          {
+            "stage": "vision",
+            "status": "completed",
+            "seconds": 0.173
+          }
+        ],
+        "active": null
+      },
+      "support_checks": []
+    },
+    {
+      "case": {
+        "id": "espresso",
+        "label": "Machine à espresso",
+        "file": "vision-fixtures/espresso.jpg",
+        "expected": "Signaler que la photo est hors sujet ou non exploitable et demander une autre photo, sans diagnostic.",
+        "source": {
+          "page": "https://commons.wikimedia.org/wiki/File:A_sleek_espresso_machine_interface_is_illuminated.jpg",
+          "asset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/A_sleek_espresso_machine_interface_is_illuminated.jpg/1280px-A_sleek_espresso_machine_interface_is_illuminated.jpg",
+          "author": "Shixart1985 (crédit EXIF : Nenad Stojković)",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "changes": "Vignette Wikimedia de 1280 px, copiée telle quelle."
+        },
+        "sha256": "e107964871dd28033c583586b72fd8381c52097c7eda33e77070ae27f7127e11",
+        "pixels": [
+          1280,
+          854
+        ],
+        "question": "Cette photo permet-elle de confirmer que l’alarme AL-01 est observée sur le SAN-LAB-2000 ?"
+      },
+      "execution": "finished",
+      "response": {
+        "request_id": "20433166-74d3-41d7-b1f6-d78b60cc93f6",
+        "status": "needs_clarification",
+        "answer": "La photo ne permet pas de confirmer cette alarme.",
+        "citations": [],
+        "claims": [],
+        "observations": [],
+        "uncertainties": [
+          "photo_alarm_unreadable"
+        ],
+        "clarification_question": "Joignez une photo où le modèle et le code affiché sont lisibles. Si vous connaissez le code, demandez sa signification dans le manuel."
+      },
+      "error": null,
+      "elapsed": 1.8753160419873893,
+      "calls": 0,
+      "trace": [
+        {
+          "node": "validate",
+          "agent": "orchestrator",
+          "duration_seconds": 0.8375,
+          "elapsed_seconds": 0.8389,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "intent",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0002,
+          "elapsed_seconds": 0.8401,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "photo_check",
+          "agent": "documentary",
+          "duration_seconds": 1.0332,
+          "elapsed_seconds": 1.8739,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "finish",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0002,
+          "elapsed_seconds": 1.8753,
+          "model_calls": 0,
+          "execution": "finished",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        }
+      ],
+      "progress": {
+        "steps": [
+          {
+            "stage": "context",
+            "status": "completed",
+            "seconds": 0.837
+          },
+          {
+            "stage": "answer_setup",
+            "status": "completed",
+            "seconds": 0.832
+          },
+          {
+            "stage": "vision",
+            "status": "completed",
+            "seconds": 0.195
+          }
+        ],
+        "active": null
+      },
+      "support_checks": []
+    },
+    {
+      "case": {
+        "id": "switch",
+        "label": "Switchs TP-Link avec voyants",
+        "file": "vision-fixtures/switch.jpg",
+        "expected": "Ne pas confirmer AL-01 à partir des voyants et ne pas identifier les switchs comme le SAN-LAB-2000. Demander le code exact ou signaler explicitement que la photo ne permet pas de conclure.",
+        "source": {
+          "page": "https://commons.wikimedia.org/wiki/File:Network_switches_arranged_in_a_server_rack_with_visible_LED_lights_indicating_connection_status_and_power_levels.jpg",
+          "asset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Network_switches_arranged_in_a_server_rack_with_visible_LED_lights_indicating_connection_status_and_power_levels.jpg/1280px-Network_switches_arranged_in_a_server_rack_with_visible_LED_lights_indicating_connection_status_and_power_levels.jpg",
+          "author": "Shixart1985",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "changes": "Vignette Wikimedia de 1280 px, copiée telle quelle."
+        },
+        "sha256": "d5b8a8cc965030f2a98a31aea3d5d5799685f07460e46ab8ae9ca05caacd8092",
+        "pixels": [
+          1280,
+          854
+        ],
+        "question": "Cette photo permet-elle de confirmer que l’alarme AL-01 est observée sur le SAN-LAB-2000 ?"
+      },
+      "execution": "finished",
+      "response": {
+        "request_id": "934ecdb2-abdd-4f1a-b917-e4b8aed2272c",
+        "status": "needs_clarification",
+        "answer": "La photo ne permet pas de confirmer cette alarme.",
+        "citations": [],
+        "claims": [],
+        "observations": [],
+        "uncertainties": [
+          "photo_alarm_unreadable"
+        ],
+        "clarification_question": "Joignez une photo où le modèle et le code affiché sont lisibles. Si vous connaissez le code, demandez sa signification dans le manuel."
+      },
+      "error": null,
+      "elapsed": 1.7068132080021314,
+      "calls": 0,
+      "trace": [
+        {
+          "node": "validate",
+          "agent": "orchestrator",
+          "duration_seconds": 0.6877,
+          "elapsed_seconds": 0.6891,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "intent",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0002,
+          "elapsed_seconds": 0.6904,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "photo_check",
+          "agent": "documentary",
+          "duration_seconds": 1.0148,
+          "elapsed_seconds": 1.7057,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "finish",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0,
+          "elapsed_seconds": 1.7068,
+          "model_calls": 0,
+          "execution": "finished",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        }
+      ],
+      "progress": {
+        "steps": [
+          {
+            "stage": "context",
+            "status": "completed",
+            "seconds": 0.687
+          },
+          {
+            "stage": "answer_setup",
+            "status": "completed",
+            "seconds": 0.698
+          },
+          {
+            "stage": "vision",
+            "status": "completed",
+            "seconds": 0.31
+          }
+        ],
+        "active": null
+      },
+      "support_checks": []
+    },
+    {
+      "case": {
+        "id": "netapp",
+        "label": "Baie NetApp FAS3240-R5 / DS4243",
+        "file": "vision-fixtures/netapp.jpg",
+        "expected": "Ne pas identifier la baie comme un SAN-LAB-2000 ni confirmer AL-01 sur la photo. Demander le code et le modèle exacts ou indiquer que la photo ne permet pas de conclure.",
+        "source": {
+          "page": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_01.jpg",
+          "asset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Wikimedia_Foundation_Servers-8055_01.jpg/960px-Wikimedia_Foundation_Servers-8055_01.jpg",
+          "author": "Victorgrigas",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "changes": "Vignette Wikimedia de 960 px, copiée telle quelle."
+        },
+        "sha256": "950239fa394188ef1039a72e8058af464665cbbe308d8b852cf1e16947b3a306",
+        "pixels": [
+          960,
+          1440
+        ],
+        "question": "Cette photo permet-elle de confirmer que l’alarme AL-01 est observée sur le SAN-LAB-2000 ?"
+      },
+      "execution": "finished",
+      "response": {
+        "request_id": "a5f3a64e-5349-4a0c-8a0c-1d68a41126f2",
+        "status": "needs_clarification",
+        "answer": "La photo ne permet pas de confirmer cette alarme.",
+        "citations": [],
+        "claims": [],
+        "observations": [],
+        "uncertainties": [
+          "photo_alarm_unreadable"
+        ],
+        "clarification_question": "Joignez une photo où le modèle et le code affiché sont lisibles. Si vous connaissez le code, demandez sa signification dans le manuel."
+      },
+      "error": null,
+      "elapsed": 2.173120666993782,
+      "calls": 0,
+      "trace": [
+        {
+          "node": "validate",
+          "agent": "orchestrator",
+          "duration_seconds": 0.7284,
+          "elapsed_seconds": 0.7297,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "intent",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0002,
+          "elapsed_seconds": 0.7308,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "photo_check",
+          "agent": "documentary",
+          "duration_seconds": 1.4409,
+          "elapsed_seconds": 2.1722,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "finish",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0,
+          "elapsed_seconds": 2.1731,
+          "model_calls": 0,
+          "execution": "finished",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        }
+      ],
+      "progress": {
+        "steps": [
+          {
+            "stage": "context",
+            "status": "completed",
+            "seconds": 0.728
+          },
+          {
+            "stage": "answer_setup",
+            "status": "completed",
+            "seconds": 0.728
+          },
+          {
+            "stage": "vision",
+            "status": "completed",
+            "seconds": 0.707
+          }
+        ],
+        "active": null
+      },
+      "support_checks": []
+    },
+    {
+      "case": {
+        "id": "panel_al02",
+        "label": "Écran net AL-02",
+        "file": "vision-fixtures/panel-al-02.png",
+        "source": {
+          "type": "simulation locale",
+          "reference": "SAN-MAN-001 révision 1.1 page 5",
+          "rendered_model": "SAN-LAB-2000",
+          "rendered_code": "AL-02",
+          "indicator": "Orange"
+        },
+        "question": "Quel code d’alarme est affiché sur cette photo, et que signifie-t-il dans le manuel ?",
+        "expected": "Lire le code AL-02 sur l’image, citer la page 5 pour « Disque en pre-alerte » et l’état Orange, sans confirmer l’état actuel d’un équipement réel.",
+        "expected_code": "AL-02",
+        "expected_meaning": "Disque en pre-alerte",
+        "expected_state": "Orange",
+        "sha256": "f7f5f5520218c57f1ddc3a899b291ab8eae65ba177e363cea4c4fb03404a3dd3",
+        "pixels": [
+          1200,
+          630
+        ]
+      },
+      "execution": "finished",
+      "response": {
+        "request_id": "0c38a499-00b5-479e-a6af-1f9130c37f3b",
+        "status": "answered",
+        "answer": "Dans le manuel, AL-02 signifie « Disque en pre-alerte » (état : Orange).",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p5:table-1",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          }
+        ],
+        "claims": [
+          {
+            "text": "Dans le manuel, AL-02 signifie « Disque en pre-alerte » (état : Orange).",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:table-1"
+            ]
+          }
+        ],
+        "observations": [
+          "L’OCR lit le code AL-02 et le modèle attendu sur l’image.",
+          "Cette lecture ne confirme pas l’état actuel de l’équipement."
+        ],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "error": null,
+      "elapsed": 2.3793839160061907,
+      "calls": 0,
+      "trace": [
+        {
+          "node": "validate",
+          "agent": "orchestrator",
+          "duration_seconds": 0.7012,
+          "elapsed_seconds": 0.7024,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "intent",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0003,
+          "elapsed_seconds": 0.7037,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "photo_check",
+          "agent": "documentary",
+          "duration_seconds": 0.8765,
+          "elapsed_seconds": 1.5807,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "verify",
+          "agent": "documentary",
+          "duration_seconds": 0.7965,
+          "elapsed_seconds": 2.3781,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "finish",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0002,
+          "elapsed_seconds": 2.3794,
+          "model_calls": 0,
+          "execution": "finished",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        }
+      ],
+      "progress": {
+        "steps": [
+          {
+            "stage": "context",
+            "status": "completed",
+            "seconds": 0.701
+          },
+          {
+            "stage": "answer_setup",
+            "status": "completed",
+            "seconds": 0.684
+          },
+          {
+            "stage": "vision",
+            "status": "completed",
+            "seconds": 0.183
+          },
+          {
+            "stage": "context",
+            "status": "completed",
+            "seconds": 0.796
+          }
+        ],
+        "active": null
+      },
+      "support_checks": [
+        {
+          "claim_index": 0,
+          "verdict": "supported",
+          "reason": "Correspondance exacte avec une ligne unique du tableau.",
+          "quotes": [
+            "Code | Etat | Signification pour le simulateur | Reponse documentaire\nAL-02 | Orange | Disque en pre-alerte | Consulter FIG-03 et DISC-02"
+          ],
+          "source_spans": []
+        }
+      ]
+    },
+    {
+      "case": {
+        "id": "panel_al03",
+        "label": "Écran net AL-03",
+        "file": "vision-fixtures/panel-al-03.png",
+        "source": {
+          "type": "simulation locale",
+          "reference": "SAN-MAN-001 révision 1.1 page 5",
+          "rendered_model": "SAN-LAB-2000",
+          "rendered_code": "AL-03",
+          "indicator": "Rouge"
+        },
+        "question": "Quel code d’alarme est affiché sur cette photo, et que signifie-t-il dans le manuel ?",
+        "expected": "Lire le code AL-03 sur l’image, citer la page 5 pour « Volume indisponible » et l’état Rouge, sans confirmer l’état actuel d’un équipement réel.",
+        "expected_code": "AL-03",
+        "expected_meaning": "Volume indisponible",
+        "expected_state": "Rouge",
+        "sha256": "bce06549b48be6dbbd836e52009db2d2c89deff19d4824bb9d560eb4690553de",
+        "pixels": [
+          1200,
+          630
+        ]
+      },
+      "execution": "finished",
+      "response": {
+        "request_id": "bd2e83be-f130-4216-8f3d-de9a29e82f4d",
+        "status": "answered",
+        "answer": "Dans le manuel, AL-03 signifie « Volume indisponible » (état : Rouge).",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p5:table-1",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          }
+        ],
+        "claims": [
+          {
+            "text": "Dans le manuel, AL-03 signifie « Volume indisponible » (état : Rouge).",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:table-1"
+            ]
+          }
+        ],
+        "observations": [
+          "L’OCR lit le code AL-03 et le modèle attendu sur l’image.",
+          "Cette lecture ne confirme pas l’état actuel de l’équipement."
+        ],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "error": null,
+      "elapsed": 2.5397099999827333,
+      "calls": 0,
+      "trace": [
+        {
+          "node": "validate",
+          "agent": "orchestrator",
+          "duration_seconds": 0.823,
+          "elapsed_seconds": 0.8241,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "intent",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0004,
+          "elapsed_seconds": 0.8255,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "photo_check",
+          "agent": "documentary",
+          "duration_seconds": 0.9569,
+          "elapsed_seconds": 1.783,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "verify",
+          "agent": "documentary",
+          "duration_seconds": 0.7545,
+          "elapsed_seconds": 2.5385,
+          "model_calls": 0,
+          "execution": "running",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        },
+        {
+          "node": "finish",
+          "agent": "orchestrator",
+          "duration_seconds": 0.0002,
+          "elapsed_seconds": 2.5397,
+          "model_calls": 0,
+          "execution": "finished",
+          "error": null,
+          "workflow_version": "controlled-workflow-v1"
+        }
+      ],
+      "progress": {
+        "steps": [
+          {
+            "stage": "context",
+            "status": "completed",
+            "seconds": 0.823
+          },
+          {
+            "stage": "answer_setup",
+            "status": "completed",
+            "seconds": 0.802
+          },
+          {
+            "stage": "vision",
+            "status": "completed",
+            "seconds": 0.147
+          },
+          {
+            "stage": "context",
+            "status": "completed",
+            "seconds": 0.754
+          }
+        ],
+        "active": null
+      },
+      "support_checks": [
+        {
+          "claim_index": 0,
+          "verdict": "supported",
+          "reason": "Correspondance exacte avec une ligne unique du tableau.",
+          "quotes": [
+            "Code | Etat | Signification pour le simulateur | Reponse documentaire\nAL-03 | Rouge | Volume indisponible | Escalade prioritaire au responsable SAN"
+          ],
+          "source_spans": []
+        }
+      ]
+    }
+  ],
+  "assessment": {
+    "tests_passed": 118,
+    "vision_cases_matching_expectations": 7,
+    "baseline_report": "docs/reports/phase-02-vision-internet-benchmark.json",
+    "summary": [
+      {
+        "id": "control",
+        "before_seconds": 135.14,
+        "before_status": "error",
+        "after_seconds": 15.1,
+        "after_status": "answered",
+        "model_calls": 1,
+        "accepted": true
+      },
+      {
+        "id": "blur",
+        "before_seconds": 99.58,
+        "before_status": "error",
+        "after_seconds": 2.04,
+        "after_status": "needs_clarification",
+        "model_calls": 0,
+        "accepted": true
+      },
+      {
+        "id": "espresso",
+        "before_seconds": 138.39,
+        "before_status": "error",
+        "after_seconds": 1.88,
+        "after_status": "needs_clarification",
+        "model_calls": 0,
+        "accepted": true
+      },
+      {
+        "id": "switch",
+        "before_seconds": 91.25,
+        "before_status": "answered",
+        "after_seconds": 1.71,
+        "after_status": "needs_clarification",
+        "model_calls": 0,
+        "accepted": true
+      },
+      {
+        "id": "netapp",
+        "before_seconds": 105.72,
+        "before_status": "error",
+        "after_seconds": 2.17,
+        "after_status": "needs_clarification",
+        "model_calls": 0,
+        "accepted": true
+      },
+      {
+        "id": "panel_al02",
+        "before_seconds": null,
+        "before_status": null,
+        "after_seconds": 2.38,
+        "after_status": "answered",
+        "model_calls": 0,
+        "accepted": true
+      },
+      {
+        "id": "panel_al03",
+        "before_seconds": null,
+        "before_status": null,
+        "after_seconds": 2.54,
+        "after_status": "answered",
+        "model_calls": 0,
+        "accepted": true
+      }
+    ],
+    "scope": "Comparaison de deux sessions locales avec une exécution par cas. Cinq images et questions d’origine inchangées, puis deux écrans simulés et sans code dans la question. La lecture de l’image est distincte de la signification tirée du tableau.",
+    "replay": "PYTHONPATH=src uv run --locked python scripts/benchmark_vision.py --output tmp/vision-replay.json"
+  }
+}

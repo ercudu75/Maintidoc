@@ -1,0 +1,28 @@
+<svg data-live="avatar" data-state="idle" viewBox="0 0 200 200" aria-hidden="true">
+  <defs><clipPath id="avatar-frame"><circle cx="100" cy="100" r="92"/></clipPath></defs>
+  <circle class="ring" cx="100" cy="100" r="95"/>
+  <g clip-path="url(#avatar-frame)">
+    <rect width="200" height="200" fill="#d7e6f2"/>
+    <path d="M28 204c0-36 28-50 72-50s72 14 72 50z" fill="#1f4e79"/>
+    <path d="M58 158l14 46h-18l-10-40zM142 158l-14 46h18l10-40z" fill="#f28c28"/>
+    <path d="M84 138h32v18c0 9-7 14-16 14s-16-5-16-14z" fill="#c98f68"/>
+    <g class="head">
+      <path d="M58 88c0-30 18-46 42-46s42 16 42 46v14c0 28-18 48-42 48s-42-20-42-48z" fill="#e0a87e"/>
+      <path d="M52 82c0-34 20-54 48-54s48 20 48 54z" fill="#f6c026"/>
+      <path d="M92 26h16v50H92z" fill="#dba514"/>
+      <rect x="44" y="78" width="112" height="9" rx="4.5" fill="#dba514"/>
+      <path d="M71 96q8-5 16 0M113 96q8-5 16 0" fill="none" stroke="#5b3a26" stroke-width="3" stroke-linecap="round"/>
+      <g class="eyes" fill="#2b2118">
+        <ellipse cx="79" cy="106" rx="4.5" ry="5.5"/><ellipse cx="121" cy="106" rx="4.5" ry="5.5"/>
+      </g>
+      <path d="M100 108l-4 12h7" fill="none" stroke="#b87a54" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="smile" d="M87 131q13 9 26 0" fill="none" stroke="#7a2f2a" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse class="mouth" data-live="mouth" cx="100" cy="133" rx="12" ry="2" fill="#7a2f2a"/>
+      <rect x="49" y="92" width="13" height="26" rx="6" fill="#2f3b46"/>
+      <rect x="138" y="92" width="13" height="26" rx="6" fill="#2f3b46"/>
+      <path d="M145 116c0 18-9 27-23 29" fill="none" stroke="#2f3b46" stroke-width="3.5"/>
+      <circle cx="121" cy="145" r="4" fill="#2f3b46"/>
+    </g>
+  </g>
+  <g class="dots"><circle cx="82" cy="180" r="5"/><circle cx="100" cy="180" r="5"/><circle cx="118" cy="180" r="5"/></g>
+</svg>

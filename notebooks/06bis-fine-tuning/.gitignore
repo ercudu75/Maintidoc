@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.zip
+mlruns/
+# Only the final adapters and their JSON results are published.
+models/adaptateur/*/0*_adapters.safetensors
+results/*/checkpoints/

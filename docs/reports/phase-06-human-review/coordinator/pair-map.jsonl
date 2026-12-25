@@ -1,0 +1,17 @@
+{"case_id": "AMBIGUOUS", "passage_id": "SAN-MAN-001:1.1:p2:text-9", "equipment_type": "baie SAN", "category": "clarification", "reference_match": false, "pair_id": "84913a3c24452212152e2823"}
+{"case_id": "ABSENT", "passage_id": "SAN-MAN-001:1.1:p2:table-1", "equipment_type": "baie SAN", "category": "clarification", "reference_match": null, "pair_id": "8cb9ac5bd4ded7fe98c10731"}
+{"case_id": "HBA", "passage_id": "SAN-MAN-001:1.1:p7:table-3", "equipment_type": "baie SAN", "category": "text", "reference_match": false, "pair_id": "873d8b615eef366581e0349d"}
+{"case_id": "HISTORY_CAPACITY", "passage_id": "SAN-MAN-001:1.1:p7:table-1", "equipment_type": "baie SAN", "category": "text", "reference_match": true, "pair_id": "a4f80d6613e94c15e358a87c"}
+{"case_id": "ABSENT", "passage_id": "SAN-MAN-001:1.1:p4:table-1", "equipment_type": "baie SAN", "category": "clarification", "reference_match": null, "pair_id": "af620904c3da4bb15bfc25d0"}
+{"case_id": "ABSENT", "passage_id": "SAN-MAN-001:1.1:p5:text-9", "equipment_type": "baie SAN", "category": "clarification", "reference_match": null, "pair_id": "4c94c0969e37ee43b2ca53e9"}
+{"case_id": "AL00", "passage_id": "SAN-MAN-001:1.1:p5:text-7", "equipment_type": "baie SAN", "category": "text", "reference_match": false, "pair_id": "0379646d1c5a1de73aca8c76"}
+{"case_id": "HBA", "passage_id": "SAN-MAN-001:1.1:p3:table-1", "equipment_type": "baie SAN", "category": "text", "reference_match": true, "pair_id": "41c06a444c91d3f002f37f67"}
+{"case_id": "AL01", "passage_id": "SAN-MAN-001:1.1:p7:text-12", "equipment_type": "baie SAN", "category": "text", "reference_match": false, "pair_id": "38c103ee352ff0ae04df2fd8"}
+{"case_id": "AL01", "passage_id": "SAN-MAN-001:1.1:p5:table-1", "equipment_type": "baie SAN", "category": "text", "reference_match": true, "pair_id": "588a8c3df046050578a87988"}
+{"case_id": "ABSENT", "passage_id": "SAN-MAN-001:1.1:p2:text-15", "equipment_type": "baie SAN", "category": "clarification", "reference_match": null, "pair_id": "af01029e14aa05679d56331f"}
+{"case_id": "AL00", "passage_id": "SAN-MAN-001:1.1:p5:text-9", "equipment_type": "baie SAN", "category": "text", "reference_match": false, "pair_id": "3e0b476548446671e3fb7afe"}
+{"case_id": "AMBIGUOUS", "passage_id": "SAN-MAN-001:1.1:p5:table-1", "equipment_type": "baie SAN", "category": "clarification", "reference_match": true, "pair_id": "bcc1b4792dd220832e546821"}
+{"case_id": "ZONING", "passage_id": "SAN-MAN-001:1.1:p3:table-1", "equipment_type": "baie SAN", "category": "text", "reference_match": true, "pair_id": "42a95145340240417f775024"}
+{"case_id": "AMBIGUOUS", "passage_id": "SAN-MAN-001:1.1:p5:text-5", "equipment_type": "baie SAN", "category": "clarification", "reference_match": false, "pair_id": "cb5a1f431c64f2f8138d4433"}
+{"case_id": "AMBIGUOUS", "passage_id": "SAN-MAN-001:1.1:p5:text-13", "equipment_type": "baie SAN", "category": "clarification", "reference_match": false, "pair_id": "881fca538b9676389687bd12"}
+{"case_id": "AMBIGUOUS", "passage_id": "SAN-MAN-001:1.1:p2:text-4", "equipment_type": "baie SAN", "category": "clarification", "reference_match": false, "pair_id": "cfa36ffc062b27fba1844c20"}

@@ -1,0 +1,2740 @@
+{
+  "dataset_sha256": "3f8808777531a4001f34492e4322a62073406318dfa19bd9683aff75b41a6db3",
+  "reranker": {
+    "name": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "license": "Apache-2.0",
+    "revision": "1427fd652930e4ba29e8149678df786c240d8825"
+  },
+  "concurrency": 1,
+  "hardware_threads": 8,
+  "warmup_seconds": 11.0958,
+  "ranking_at": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "failure_at": 5,
+  "candidate_limit": 40,
+  "cases": [
+    {
+      "case_id": "AL01",
+      "question": "Que signifie le code AL-01 ?",
+      "equipment_id": "SAN-LAB-2000",
+      "equipment_type": "baie SAN",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p5:table-1"
+      ],
+      "category": "text",
+      "unseen_in_train": null,
+      "profiles": {
+        "baseline": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p7:text-10",
+            "SAN-MAN-001:1.1:p5:table-1",
+            "SAN-MAN-001:1.1:p7:table-3",
+            "SAN-MAN-001:1.1:p5:text-5",
+            "SAN-MAN-001:1.1:p9:text-8",
+            "SAN-MAN-001:1.1:p7:text-12",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p9:table-1",
+            "SAN-MAN-001:1.1:p5:text-14",
+            "SAN-MAN-001:1.1:p6:text-4",
+            "SAN-MAN-001:1.1:p1:text-12",
+            "SAN-MAN-001:1.1:p4:text-9",
+            "SAN-MAN-001:1.1:p5:text-6",
+            "SAN-MAN-001:1.1:p5:text-7",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p3:text-5",
+            "SAN-MAN-001:1.1:p3:text-6",
+            "SAN-MAN-001:1.1:p3:text-7",
+            "SAN-MAN-001:1.1:p3:text-8",
+            "SAN-MAN-001:1.1:p3:text-9"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_1": 0.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.1387,
+          "reranker_seconds": 0.0,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        },
+        "reranked": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p5:table-1",
+            "SAN-MAN-001:1.1:p7:text-10",
+            "SAN-MAN-001:1.1:p5:text-5",
+            "SAN-MAN-001:1.1:p7:table-3",
+            "SAN-MAN-001:1.1:p9:text-8",
+            "SAN-MAN-001:1.1:p5:text-14",
+            "SAN-MAN-001:1.1:p5:text-7",
+            "SAN-MAN-001:1.1:p7:text-12",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p1:text-12",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p3:text-9",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p6:text-4",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p5:text-6",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p3:text-7",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p3:text-8",
+            "SAN-MAN-001:1.1:p3:text-6",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p3:text-5",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p4:text-9",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p9:table-1",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p2:table-1"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.3543,
+          "reranker_seconds": 0.2152,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "AL02",
+      "question": "Que signifie le code AL-02 ?",
+      "equipment_id": "SAN-LAB-2000",
+      "equipment_type": "baie SAN",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p5:table-1"
+      ],
+      "category": "text",
+      "unseen_in_train": null,
+      "profiles": {
+        "reranked": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p5:table-1",
+            "SAN-MAN-001:1.1:p5:text-6",
+            "SAN-MAN-001:1.1:p5:text-5",
+            "SAN-MAN-001:1.1:p5:text-7",
+            "SAN-MAN-001:1.1:p4:text-9",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p9:text-10",
+            "SAN-MAN-001:1.1:p7:text-12",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p7:text-10",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p7:table-3",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p3:text-9",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p3:text-7",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p3:text-8",
+            "SAN-MAN-001:1.1:p3:text-6",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p3:text-5",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p9:text-8",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p5:text-2",
+            "SAN-MAN-001:1.1:p7:text-9",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p9:table-1"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.3666,
+          "reranker_seconds": 0.2372,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        },
+        "baseline": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p5:table-1",
+            "SAN-MAN-001:1.1:p5:text-6",
+            "SAN-MAN-001:1.1:p7:text-10",
+            "SAN-MAN-001:1.1:p4:text-9",
+            "SAN-MAN-001:1.1:p7:table-3",
+            "SAN-MAN-001:1.1:p7:text-12",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p9:text-10",
+            "SAN-MAN-001:1.1:p9:text-8",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p5:text-7",
+            "SAN-MAN-001:1.1:p5:text-5",
+            "SAN-MAN-001:1.1:p5:text-2",
+            "SAN-MAN-001:1.1:p7:text-9",
+            "SAN-MAN-001:1.1:p9:table-1",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p3:text-5",
+            "SAN-MAN-001:1.1:p3:text-6",
+            "SAN-MAN-001:1.1:p3:text-7",
+            "SAN-MAN-001:1.1:p3:text-8",
+            "SAN-MAN-001:1.1:p3:text-9"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.1519,
+          "reranker_seconds": 0.0,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "AL03",
+      "question": "Que signifie le code AL-03 ?",
+      "equipment_id": "SAN-LAB-2000",
+      "equipment_type": "baie SAN",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p5:table-1"
+      ],
+      "category": "text",
+      "unseen_in_train": null,
+      "profiles": {
+        "baseline": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p5:text-7",
+            "SAN-MAN-001:1.1:p5:table-1",
+            "SAN-MAN-001:1.1:p7:text-10",
+            "SAN-MAN-001:1.1:p7:table-3",
+            "SAN-MAN-001:1.1:p5:text-6",
+            "SAN-MAN-001:1.1:p4:text-9",
+            "SAN-MAN-001:1.1:p7:text-4",
+            "SAN-MAN-001:1.1:p9:text-8",
+            "SAN-MAN-001:1.1:p9:text-5",
+            "SAN-MAN-001:1.1:p7:text-12",
+            "SAN-MAN-001:1.1:p4:text-1",
+            "SAN-MAN-001:1.1:p9:table-1",
+            "SAN-MAN-001:1.1:p5:text-14",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p3:text-5",
+            "SAN-MAN-001:1.1:p3:text-6",
+            "SAN-MAN-001:1.1:p3:text-7",
+            "SAN-MAN-001:1.1:p3:text-8",
+            "SAN-MAN-001:1.1:p3:text-9"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_1": 0.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.1385,
+          "reranker_seconds": 0.0,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        },
+        "reranked": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p5:table-1",
+            "SAN-MAN-001:1.1:p5:text-7",
+            "SAN-MAN-001:1.1:p5:text-6",
+            "SAN-MAN-001:1.1:p7:text-10",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p3:text-9",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p9:text-5",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p7:table-3",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p5:text-14",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p3:text-7",
+            "SAN-MAN-001:1.1:p4:text-1",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p7:text-12",
+            "SAN-MAN-001:1.1:p9:text-8",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p4:text-9",
+            "SAN-MAN-001:1.1:p3:text-8",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p3:text-6",
+            "SAN-MAN-001:1.1:p3:text-5",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p7:text-4",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p9:table-1"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.375,
+          "reranker_seconds": 0.2285,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "AL04",
+      "question": "Quelle alerte indique une capacité libre faible ?",
+      "equipment_id": "SAN-LAB-2000",
+      "equipment_type": "baie SAN",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p5:table-1"
+      ],
+      "category": "text",
+      "unseen_in_train": null,
+      "profiles": {
+        "reranked": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p5:text-8",
+            "SAN-MAN-001:1.1:p5:table-1",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p4:text-6",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p6:text-10",
+            "SAN-MAN-001:1.1:p7:text-10",
+            "SAN-MAN-001:1.1:p6:text-11",
+            "SAN-MAN-001:1.1:p4:text-8",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p4:text-10",
+            "SAN-MAN-001:1.1:p6:text-12",
+            "SAN-MAN-001:1.1:p7:text-5",
+            "SAN-MAN-001:1.1:p4:text-11",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p7:table-1",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p5:text-12",
+            "SAN-MAN-001:1.1:p4:text-1",
+            "SAN-MAN-001:1.1:p6:text-2",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p6:text-5",
+            "SAN-MAN-001:1.1:p9:text-11",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p3:text-10",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p7:table-3",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p4:table-1",
+            "SAN-MAN-001:1.1:p7:text-11",
+            "SAN-MAN-001:1.1:p9:table-1",
+            "SAN-MAN-001:1.1:p4:text-13",
+            "SAN-MAN-001:1.1:p2:table-1"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_1": 0.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.4178,
+          "reranker_seconds": 0.2706,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        },
+        "baseline": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p5:table-1",
+            "SAN-MAN-001:1.1:p5:text-8",
+            "SAN-MAN-001:1.1:p4:text-8",
+            "SAN-MAN-001:1.1:p7:text-10",
+            "SAN-MAN-001:1.1:p4:table-1",
+            "SAN-MAN-001:1.1:p7:table-3",
+            "SAN-MAN-001:1.1:p4:text-10",
+            "SAN-MAN-001:1.1:p4:text-1",
+            "SAN-MAN-001:1.1:p9:text-11",
+            "SAN-MAN-001:1.1:p6:text-10",
+            "SAN-MAN-001:1.1:p4:text-6",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p6:text-11",
+            "SAN-MAN-001:1.1:p7:text-5",
+            "SAN-MAN-001:1.1:p6:text-2",
+            "SAN-MAN-001:1.1:p6:text-12",
+            "SAN-MAN-001:1.1:p5:text-12",
+            "SAN-MAN-001:1.1:p7:table-1",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p6:text-5",
+            "SAN-MAN-001:1.1:p9:table-1",
+            "SAN-MAN-001:1.1:p7:text-11",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p4:text-13",
+            "SAN-MAN-001:1.1:p4:text-11",
+            "SAN-MAN-001:1.1:p3:text-10",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p2:text-16"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.1344,
+          "reranker_seconds": 0.0,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "AL00",
+      "question": "Que signifie le code AL-00 ?",
+      "equipment_id": "SAN-LAB-2000",
+      "equipment_type": "baie SAN",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p5:table-1"
+      ],
+      "category": "text",
+      "unseen_in_train": null,
+      "profiles": {
+        "baseline": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p5:table-1",
+            "SAN-MAN-001:1.1:p5:text-9",
+            "SAN-MAN-001:1.1:p7:text-10",
+            "SAN-MAN-001:1.1:p7:table-3",
+            "SAN-MAN-001:1.1:p9:text-8",
+            "SAN-MAN-001:1.1:p5:text-6",
+            "SAN-MAN-001:1.1:p5:text-7",
+            "SAN-MAN-001:1.1:p4:text-9",
+            "SAN-MAN-001:1.1:p7:text-12",
+            "SAN-MAN-001:1.1:p7:text-9",
+            "SAN-MAN-001:1.1:p9:table-1",
+            "SAN-MAN-001:1.1:p5:text-14",
+            "SAN-MAN-001:1.1:p5:text-2",
+            "SAN-MAN-001:1.1:p5:text-5",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p3:text-5",
+            "SAN-MAN-001:1.1:p3:text-6",
+            "SAN-MAN-001:1.1:p3:text-7",
+            "SAN-MAN-001:1.1:p3:text-8"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.1329,
+          "reranker_seconds": 0.0,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        },
+        "reranked": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p5:text-9",
+            "SAN-MAN-001:1.1:p5:table-1",
+            "SAN-MAN-001:1.1:p5:text-5",
+            "SAN-MAN-001:1.1:p7:text-10",
+            "SAN-MAN-001:1.1:p5:text-7",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p7:table-3",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p5:text-14",
+            "SAN-MAN-001:1.1:p5:text-6",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p3:text-7",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p9:text-8",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p7:text-12",
+            "SAN-MAN-001:1.1:p3:text-6",
+            "SAN-MAN-001:1.1:p3:text-8",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p3:text-5",
+            "SAN-MAN-001:1.1:p4:text-9",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p7:text-9",
+            "SAN-MAN-001:1.1:p5:text-2",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p9:table-1"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_1": 0.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.3542,
+          "reranker_seconds": 0.2211,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "MPIO",
+      "question": "Que signifie MPIO dans ce manuel ?",
+      "equipment_id": "SAN-LAB-2000",
+      "equipment_type": "baie SAN",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p3:table-1"
+      ],
+      "category": "text",
+      "unseen_in_train": null,
+      "profiles": {
+        "reranked": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p3:table-1",
+            "SAN-MAN-001:1.1:p3:text-8",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p6:text-12",
+            "SAN-MAN-001:1.1:p9:text-4",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p1:text-11",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p6:text-6",
+            "SAN-MAN-001:1.1:p4:text-14",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p1:text-2",
+            "SAN-MAN-001:1.1:p9:text-18",
+            "SAN-MAN-001:1.1:p6:table-1",
+            "SAN-MAN-001:1.1:p9:table-1",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p9:text-21",
+            "SAN-MAN-001:1.1:p5:text-15",
+            "SAN-MAN-001:1.1:p8:text-1",
+            "SAN-MAN-001:1.1:p4:text-15",
+            "SAN-MAN-001:1.1:p6:text-18",
+            "SAN-MAN-001:1.1:p7:text-28",
+            "SAN-MAN-001:1.1:p3:text-14",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-8"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.3962,
+          "reranker_seconds": 0.251,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        },
+        "baseline": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p9:text-4",
+            "SAN-MAN-001:1.1:p3:text-8",
+            "SAN-MAN-001:1.1:p1:text-2",
+            "SAN-MAN-001:1.1:p9:text-18",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p5:text-15",
+            "SAN-MAN-001:1.1:p6:text-6",
+            "SAN-MAN-001:1.1:p3:table-1",
+            "SAN-MAN-001:1.1:p3:text-14",
+            "SAN-MAN-001:1.1:p1:text-11",
+            "SAN-MAN-001:1.1:p9:text-21",
+            "SAN-MAN-001:1.1:p9:table-1",
+            "SAN-MAN-001:1.1:p8:text-1",
+            "SAN-MAN-001:1.1:p4:text-15",
+            "SAN-MAN-001:1.1:p4:text-14",
+            "SAN-MAN-001:1.1:p6:text-18",
+            "SAN-MAN-001:1.1:p7:text-28",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p6:table-1",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p6:text-12",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p3:text-4"
+          ],
+          "metrics": {
+            "recall_at_5": 0.0,
+            "mrr_at_10": 0.125,
+            "ndcg_at_5": 0.0,
+            "recall_at_1": 0.0,
+            "recall_at_3": 0.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": false,
+          "seconds": 0.146,
+          "reranker_seconds": 0.0,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "WWPN",
+      "question": "Quel est le rôle du WWPN ?",
+      "equipment_id": "SAN-LAB-2000",
+      "equipment_type": "baie SAN",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p3:table-1"
+      ],
+      "category": "text",
+      "unseen_in_train": null,
+      "profiles": {
+        "baseline": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p3:text-5",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p3:table-1",
+            "SAN-MAN-001:1.1:p3:text-11",
+            "SAN-MAN-001:1.1:p6:text-12",
+            "SAN-MAN-001:1.1:p4:text-14",
+            "SAN-MAN-001:1.1:p6:text-1",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p9:text-7",
+            "SAN-MAN-001:1.1:p4:text-3",
+            "SAN-MAN-001:1.1:p6:text-7",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p6:text-3",
+            "SAN-MAN-001:1.1:p4:text-8",
+            "SAN-MAN-001:1.1:p5:text-13",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p3:text-6",
+            "SAN-MAN-001:1.1:p3:text-7",
+            "SAN-MAN-001:1.1:p3:text-8",
+            "SAN-MAN-001:1.1:p3:text-9",
+            "SAN-MAN-001:1.1:p3:text-10",
+            "SAN-MAN-001:1.1:p3:text-12"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.3333333333333333,
+            "ndcg_at_5": 0.5,
+            "recall_at_1": 0.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.1492,
+          "reranker_seconds": 0.0,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        },
+        "reranked": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p3:text-5",
+            "SAN-MAN-001:1.1:p3:table-1",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p3:text-10",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p5:text-13",
+            "SAN-MAN-001:1.1:p6:text-12",
+            "SAN-MAN-001:1.1:p3:text-9",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p6:text-7",
+            "SAN-MAN-001:1.1:p3:text-8",
+            "SAN-MAN-001:1.1:p6:text-1",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p3:text-12",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p6:text-3",
+            "SAN-MAN-001:1.1:p3:text-7",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p3:text-11",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p4:text-14",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p4:text-3",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p9:text-7",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p3:text-6",
+            "SAN-MAN-001:1.1:p4:text-8",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p2:text-8"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_1": 0.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.365,
+          "reranker_seconds": 0.2039,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "HBA",
+      "question": "Que signifie HBA ?",
+      "equipment_id": "SAN-LAB-2000",
+      "equipment_type": "baie SAN",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p3:table-1"
+      ],
+      "category": "text",
+      "unseen_in_train": null,
+      "profiles": {
+        "reranked": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p3:table-1",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p6:text-11",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p4:text-5",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p7:text-3",
+            "SAN-MAN-001:1.1:p3:text-7",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p6:text-3",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p3:text-6",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p7:text-11",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p1:text-10",
+            "SAN-MAN-001:1.1:p3:text-5",
+            "SAN-MAN-001:1.1:p7:text-14",
+            "SAN-MAN-001:1.1:p5:text-10",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p9:text-18",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p7:table-1",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p4:table-1",
+            "SAN-MAN-001:1.1:p7:table-3",
+            "SAN-MAN-001:1.1:p4:text-13",
+            "SAN-MAN-001:1.1:p5:table-1"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.4658,
+          "reranker_seconds": 0.3304,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        },
+        "baseline": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p3:table-1",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p7:text-11",
+            "SAN-MAN-001:1.1:p7:table-3",
+            "SAN-MAN-001:1.1:p4:table-1",
+            "SAN-MAN-001:1.1:p7:text-3",
+            "SAN-MAN-001:1.1:p4:text-5",
+            "SAN-MAN-001:1.1:p7:table-1",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p6:text-11",
+            "SAN-MAN-001:1.1:p5:text-10",
+            "SAN-MAN-001:1.1:p9:text-18",
+            "SAN-MAN-001:1.1:p4:text-13",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p6:text-3",
+            "SAN-MAN-001:1.1:p5:table-1",
+            "SAN-MAN-001:1.1:p1:text-10",
+            "SAN-MAN-001:1.1:p7:text-14",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p3:text-5",
+            "SAN-MAN-001:1.1:p3:text-6",
+            "SAN-MAN-001:1.1:p3:text-7"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_1": 0.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.2273,
+          "reranker_seconds": 0.0,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "ZONING",
+      "question": "Où intervient le zoning ?",
+      "equipment_id": "SAN-LAB-2000",
+      "equipment_type": "baie SAN",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p3:table-1"
+      ],
+      "category": "text",
+      "unseen_in_train": null,
+      "profiles": {
+        "baseline": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p6:text-17",
+            "SAN-MAN-001:1.1:p3:text-6",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p3:text-11",
+            "SAN-MAN-001:1.1:p3:table-1",
+            "SAN-MAN-001:1.1:p6:text-12",
+            "SAN-MAN-001:1.1:p6:table-1",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p4:text-7",
+            "SAN-MAN-001:1.1:p4:text-5",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p6:text-10",
+            "SAN-MAN-001:1.1:p4:table-1",
+            "SAN-MAN-001:1.1:p6:text-3",
+            "SAN-MAN-001:1.1:p5:text-13",
+            "SAN-MAN-001:1.1:p6:text-5",
+            "SAN-MAN-001:1.1:p6:text-7",
+            "SAN-MAN-001:1.1:p7:text-1",
+            "SAN-MAN-001:1.1:p3:text-10",
+            "SAN-MAN-001:1.1:p9:text-13",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p3:text-5"
+          ],
+          "metrics": {
+            "recall_at_5": 0.0,
+            "mrr_at_10": 0.16666666666666666,
+            "ndcg_at_5": 0.0,
+            "recall_at_1": 0.0,
+            "recall_at_3": 0.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": false,
+          "seconds": 0.2513,
+          "reranker_seconds": 0.0,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        },
+        "reranked": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p6:text-3",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p3:text-6",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p5:text-13",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p4:text-5",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p6:table-1",
+            "SAN-MAN-001:1.1:p3:text-10",
+            "SAN-MAN-001:1.1:p6:text-10",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p3:table-1",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p6:text-5",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p6:text-12",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p7:text-1",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p9:text-13",
+            "SAN-MAN-001:1.1:p6:text-7",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p3:text-11",
+            "SAN-MAN-001:1.1:p3:text-5",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p6:text-17",
+            "SAN-MAN-001:1.1:p4:text-7",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p4:table-1"
+          ],
+          "metrics": {
+            "recall_at_5": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_1": 0.0,
+            "recall_at_3": 0.0,
+            "recall_at_10": 0.0
+          },
+          "reason": null,
+          "pass": false,
+          "seconds": 0.4639,
+          "reranker_seconds": 0.2629,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "MASKING",
+      "question": "Quelle est la fonction du LUN masking ?",
+      "equipment_id": "SAN-LAB-2000",
+      "equipment_type": "baie SAN",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p3:table-1"
+      ],
+      "category": "text",
+      "unseen_in_train": null,
+      "profiles": {
+        "reranked": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p3:text-7",
+            "SAN-MAN-001:1.1:p3:table-1",
+            "SAN-MAN-001:1.1:p3:text-10",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p6:text-5",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p3:text-12",
+            "SAN-MAN-001:1.1:p1:text-2",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p4:text-14",
+            "SAN-MAN-001:1.1:p3:text-8",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p3:text-9",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p4:text-8",
+            "SAN-MAN-001:1.1:p3:text-13",
+            "SAN-MAN-001:1.1:p4:text-13",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p3:text-6",
+            "SAN-MAN-001:1.1:p6:text-17",
+            "SAN-MAN-001:1.1:p6:table-1",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p4:table-1",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p3:text-11",
+            "SAN-MAN-001:1.1:p3:text-5",
+            "SAN-MAN-001:1.1:p3:text-4"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_1": 0.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.3443,
+          "reranker_seconds": 0.2017,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        },
+        "baseline": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p3:text-7",
+            "SAN-MAN-001:1.1:p4:text-8",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p6:text-17",
+            "SAN-MAN-001:1.1:p3:table-1",
+            "SAN-MAN-001:1.1:p4:table-1",
+            "SAN-MAN-001:1.1:p6:table-1",
+            "SAN-MAN-001:1.1:p1:text-2",
+            "SAN-MAN-001:1.1:p4:text-13",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p6:text-5",
+            "SAN-MAN-001:1.1:p4:text-14",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p3:text-5",
+            "SAN-MAN-001:1.1:p3:text-6",
+            "SAN-MAN-001:1.1:p3:text-8",
+            "SAN-MAN-001:1.1:p3:text-9",
+            "SAN-MAN-001:1.1:p3:text-10",
+            "SAN-MAN-001:1.1:p3:text-11",
+            "SAN-MAN-001:1.1:p3:text-12",
+            "SAN-MAN-001:1.1:p3:text-13"
+          ],
+          "metrics": {
+            "recall_at_5": 0.0,
+            "mrr_at_10": 0.14285714285714285,
+            "ndcg_at_5": 0.0,
+            "recall_at_1": 0.0,
+            "recall_at_3": 0.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": false,
+          "seconds": 0.1285,
+          "reranker_seconds": 0.0,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "CONTROLLERS",
+      "question": "Quels contrôleurs sont présents dans le SAN-LAB 2000 ?",
+      "equipment_id": "SAN-LAB-2000",
+      "equipment_type": "baie SAN",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p2:table-1"
+      ],
+      "category": "text",
+      "unseen_in_train": null,
+      "profiles": {
+        "baseline": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p1:text-1",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p1:text-7",
+            "SAN-MAN-001:1.1:p5:text-2",
+            "SAN-MAN-001:1.1:p4:text-1",
+            "SAN-MAN-001:1.1:p1:text-5",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p9:text-5",
+            "SAN-MAN-001:1.1:p7:text-9",
+            "SAN-MAN-001:1.1:p9:text-18",
+            "SAN-MAN-001:1.1:p7:table-3",
+            "SAN-MAN-001:1.1:p5:text-3",
+            "SAN-MAN-001:1.1:p4:text-2",
+            "SAN-MAN-001:1.1:p1:text-2",
+            "SAN-MAN-001:1.1:p9:table-1",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p1:text-12",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p4:table-1",
+            "SAN-MAN-001:1.1:p6:text-4",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p3:text-5",
+            "SAN-MAN-001:1.1:p3:text-6"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.25,
+            "ndcg_at_5": 0.43067655807339306,
+            "recall_at_1": 0.0,
+            "recall_at_3": 0.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.1368,
+          "reranker_seconds": 0.0,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        },
+        "reranked": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p1:text-1",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p7:text-9",
+            "SAN-MAN-001:1.1:p1:text-7",
+            "SAN-MAN-001:1.1:p7:table-3",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p1:text-2",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p5:text-3",
+            "SAN-MAN-001:1.1:p4:text-1",
+            "SAN-MAN-001:1.1:p5:text-2",
+            "SAN-MAN-001:1.1:p1:text-5",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p1:text-12",
+            "SAN-MAN-001:1.1:p9:text-5",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p9:table-1",
+            "SAN-MAN-001:1.1:p6:text-4",
+            "SAN-MAN-001:1.1:p9:text-18",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p4:table-1",
+            "SAN-MAN-001:1.1:p4:text-2",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p3:text-6",
+            "SAN-MAN-001:1.1:p3:text-5"
+          ],
+          "metrics": {
+            "recall_at_5": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_1": 0.0,
+            "recall_at_3": 0.0,
+            "recall_at_10": 0.0
+          },
+          "reason": null,
+          "pass": false,
+          "seconds": 0.3841,
+          "reranker_seconds": 0.2495,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "HISTORY_DISK",
+      "question": "Le disque B03 a-t-il un antécédent ?",
+      "equipment_id": "SAN-LAB-2000",
+      "equipment_type": "baie SAN",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p7:table-1"
+      ],
+      "category": "text",
+      "unseen_in_train": null,
+      "profiles": {
+        "reranked": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p7:text-4",
+            "SAN-MAN-001:1.1:p7:table-1",
+            "SAN-MAN-001:1.1:p4:text-9",
+            "SAN-MAN-001:1.1:p5:text-6",
+            "SAN-MAN-001:1.1:p5:text-7",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p4:text-7",
+            "SAN-MAN-001:1.1:p9:text-10",
+            "SAN-MAN-001:1.1:p9:text-5",
+            "SAN-MAN-001:1.1:p4:text-2",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p4:table-1",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p5:table-1",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p3:text-14",
+            "SAN-MAN-001:1.1:p7:text-7",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p4:text-13",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p3:text-5",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p4:text-1",
+            "SAN-MAN-001:1.1:p3:text-6",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p9:table-1",
+            "SAN-MAN-001:1.1:p3:text-3"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_1": 0.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.3771,
+          "reranker_seconds": 0.241,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        },
+        "baseline": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p7:text-4",
+            "SAN-MAN-001:1.1:p7:table-1",
+            "SAN-MAN-001:1.1:p4:text-9",
+            "SAN-MAN-001:1.1:p4:text-1",
+            "SAN-MAN-001:1.1:p9:text-5",
+            "SAN-MAN-001:1.1:p4:text-7",
+            "SAN-MAN-001:1.1:p5:text-6",
+            "SAN-MAN-001:1.1:p9:text-10",
+            "SAN-MAN-001:1.1:p4:text-2",
+            "SAN-MAN-001:1.1:p4:table-1",
+            "SAN-MAN-001:1.1:p5:text-7",
+            "SAN-MAN-001:1.1:p3:text-14",
+            "SAN-MAN-001:1.1:p4:text-13",
+            "SAN-MAN-001:1.1:p9:table-1",
+            "SAN-MAN-001:1.1:p7:text-7",
+            "SAN-MAN-001:1.1:p5:table-1",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p3:text-5",
+            "SAN-MAN-001:1.1:p3:text-6"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_1": 0.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.1282,
+          "reranker_seconds": 0.0,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "HISTORY_CAPACITY",
+      "question": "Quel incident indiquait une capacité à 88 % ?",
+      "equipment_id": "SAN-LAB-2000",
+      "equipment_type": "baie SAN",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p7:table-1"
+      ],
+      "category": "text",
+      "unseen_in_train": null,
+      "profiles": {
+        "baseline": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p7:text-5",
+            "SAN-MAN-001:1.1:p7:table-1",
+            "SAN-MAN-001:1.1:p4:text-8",
+            "SAN-MAN-001:1.1:p4:text-1",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p4:table-1",
+            "SAN-MAN-001:1.1:p5:text-8",
+            "SAN-MAN-001:1.1:p6:text-10",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p4:text-11",
+            "SAN-MAN-001:1.1:p7:text-7",
+            "SAN-MAN-001:1.1:p7:text-15",
+            "SAN-MAN-001:1.1:p1:text-10",
+            "SAN-MAN-001:1.1:p7:text-10",
+            "SAN-MAN-001:1.1:p9:text-12",
+            "SAN-MAN-001:1.1:p9:text-19",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p9:text-18",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p6:text-3",
+            "SAN-MAN-001:1.1:p7:text-11",
+            "SAN-MAN-001:1.1:p5:table-1",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p6:text-12",
+            "SAN-MAN-001:1.1:p4:text-5",
+            "SAN-MAN-001:1.1:p4:text-14",
+            "SAN-MAN-001:1.1:p6:text-9",
+            "SAN-MAN-001:1.1:p7:text-3",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p7:table-3",
+            "SAN-MAN-001:1.1:p7:text-8",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-14"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_1": 0.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.1308,
+          "reranker_seconds": 0.0,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        },
+        "reranked": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p7:text-5",
+            "SAN-MAN-001:1.1:p7:table-1",
+            "SAN-MAN-001:1.1:p6:text-3",
+            "SAN-MAN-001:1.1:p6:text-9",
+            "SAN-MAN-001:1.1:p6:text-10",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p1:text-10",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p4:text-14",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p7:text-8",
+            "SAN-MAN-001:1.1:p9:text-12",
+            "SAN-MAN-001:1.1:p6:text-12",
+            "SAN-MAN-001:1.1:p7:text-3",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p4:text-11",
+            "SAN-MAN-001:1.1:p4:text-5",
+            "SAN-MAN-001:1.1:p7:text-15",
+            "SAN-MAN-001:1.1:p5:text-8",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p9:text-19",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p7:text-7",
+            "SAN-MAN-001:1.1:p4:text-8",
+            "SAN-MAN-001:1.1:p4:text-1",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p7:text-11",
+            "SAN-MAN-001:1.1:p7:text-10",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p4:table-1",
+            "SAN-MAN-001:1.1:p9:text-18",
+            "SAN-MAN-001:1.1:p7:table-3",
+            "SAN-MAN-001:1.1:p5:table-1",
+            "SAN-MAN-001:1.1:p2:table-1"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_1": 0.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.3537,
+          "reranker_seconds": 0.2242,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "APPROVAL",
+      "question": "Qui doit approuver la création du ticket ?",
+      "equipment_id": "SAN-LAB-2000",
+      "equipment_type": "baie SAN",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p6:text-16",
+        "SAN-MAN-001:1.1:p6:table-1"
+      ],
+      "category": "text",
+      "unseen_in_train": null,
+      "profiles": {
+        "reranked": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p6:text-16",
+            "SAN-MAN-001:1.1:p6:text-8",
+            "SAN-MAN-001:1.1:p6:table-1",
+            "SAN-MAN-001:1.1:p6:text-15",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p3:text-12",
+            "SAN-MAN-001:1.1:p4:text-3",
+            "SAN-MAN-001:1.1:p1:text-10",
+            "SAN-MAN-001:1.1:p5:text-13",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p7:text-15",
+            "SAN-MAN-001:1.1:p4:text-11",
+            "SAN-MAN-001:1.1:p7:text-13",
+            "SAN-MAN-001:1.1:p7:text-7",
+            "SAN-MAN-001:1.1:p5:text-1",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p5:text-12",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p7:text-2",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p6:text-2",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p7:table-1",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p3:text-5",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p2:text-8"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 1.0,
+            "ndcg_at_5": 0.9197207891481876,
+            "recall_at_1": 0.5,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.3373,
+          "reranker_seconds": 0.2033,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        },
+        "baseline": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p6:text-8",
+            "SAN-MAN-001:1.1:p6:text-16",
+            "SAN-MAN-001:1.1:p7:text-7",
+            "SAN-MAN-001:1.1:p6:text-15",
+            "SAN-MAN-001:1.1:p7:text-2",
+            "SAN-MAN-001:1.1:p4:text-11",
+            "SAN-MAN-001:1.1:p6:table-1",
+            "SAN-MAN-001:1.1:p7:table-1",
+            "SAN-MAN-001:1.1:p5:text-12",
+            "SAN-MAN-001:1.1:p7:text-13",
+            "SAN-MAN-001:1.1:p5:text-13",
+            "SAN-MAN-001:1.1:p3:text-12",
+            "SAN-MAN-001:1.1:p6:text-2",
+            "SAN-MAN-001:1.1:p4:text-3",
+            "SAN-MAN-001:1.1:p1:text-10",
+            "SAN-MAN-001:1.1:p5:text-1",
+            "SAN-MAN-001:1.1:p7:text-15",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p3:text-5"
+          ],
+          "metrics": {
+            "recall_at_5": 0.5,
+            "mrr_at_10": 0.5,
+            "ndcg_at_5": 0.38685280723454163,
+            "recall_at_1": 0.0,
+            "recall_at_3": 0.5,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.1273,
+          "reranker_seconds": 0.0,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "FC_FIGURE",
+      "question": "Quelle figure montre les deux chemins Fibre Channel indépendants ?",
+      "equipment_id": "SAN-LAB-2000",
+      "equipment_type": "baie SAN",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p3:image-1"
+      ],
+      "category": "visual",
+      "unseen_in_train": null,
+      "profiles": {
+        "baseline": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p3:image-1",
+            "SAN-MAN-001:1.1:p6:image-1",
+            "SAN-MAN-001:1.1:p2:image-1",
+            "SAN-MAN-001:1.1:p4:image-1",
+            "SAN-MAN-001:1.1:p5:image-1"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.1373,
+          "reranker_seconds": 0.0,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        },
+        "reranked": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p3:image-1",
+            "SAN-MAN-001:1.1:p6:image-1",
+            "SAN-MAN-001:1.1:p2:image-1",
+            "SAN-MAN-001:1.1:p4:image-1",
+            "SAN-MAN-001:1.1:p5:image-1"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.3617,
+          "reranker_seconds": 0.2288,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "ARCH_FIGURE",
+      "question": "Afficher le schéma de l’architecture logique du SAN.",
+      "equipment_id": "SAN-LAB-2000",
+      "equipment_type": "baie SAN",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p2:image-1"
+      ],
+      "category": "visual",
+      "unseen_in_train": null,
+      "profiles": {
+        "reranked": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p2:image-1",
+            "SAN-MAN-001:1.1:p4:image-1",
+            "SAN-MAN-001:1.1:p5:image-1",
+            "SAN-MAN-001:1.1:p3:image-1",
+            "SAN-MAN-001:1.1:p6:image-1"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.3692,
+          "reranker_seconds": 0.2333,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        },
+        "baseline": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p2:image-1",
+            "SAN-MAN-001:1.1:p4:image-1",
+            "SAN-MAN-001:1.1:p5:image-1",
+            "SAN-MAN-001:1.1:p3:image-1",
+            "SAN-MAN-001:1.1:p6:image-1"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.1287,
+          "reranker_seconds": 0.0,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "DISK_FIGURE",
+      "question": "Montrer le schéma des contrôleurs et de l’enceinte disques.",
+      "equipment_id": "SAN-LAB-2000",
+      "equipment_type": "baie SAN",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p4:image-1"
+      ],
+      "category": "visual",
+      "unseen_in_train": null,
+      "profiles": {
+        "baseline": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p3:image-1",
+            "SAN-MAN-001:1.1:p4:image-1",
+            "SAN-MAN-001:1.1:p5:image-1",
+            "SAN-MAN-001:1.1:p6:image-1",
+            "SAN-MAN-001:1.1:p2:image-1"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_1": 0.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.1342,
+          "reranker_seconds": 0.0,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        },
+        "reranked": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p3:image-1",
+            "SAN-MAN-001:1.1:p4:image-1",
+            "SAN-MAN-001:1.1:p5:image-1",
+            "SAN-MAN-001:1.1:p6:image-1",
+            "SAN-MAN-001:1.1:p2:image-1"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_1": 0.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.3727,
+          "reranker_seconds": 0.2357,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "LED_FIGURE",
+      "question": "Montrer le panneau avec ses voyants vert orange et rouge.",
+      "equipment_id": "SAN-LAB-2000",
+      "equipment_type": "baie SAN",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p5:image-1"
+      ],
+      "category": "visual",
+      "unseen_in_train": null,
+      "profiles": {
+        "reranked": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p5:image-1",
+            "SAN-MAN-001:1.1:p2:image-1",
+            "SAN-MAN-001:1.1:p3:image-1",
+            "SAN-MAN-001:1.1:p6:image-1",
+            "SAN-MAN-001:1.1:p4:image-1"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.3777,
+          "reranker_seconds": 0.2423,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        },
+        "baseline": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p5:image-1",
+            "SAN-MAN-001:1.1:p2:image-1",
+            "SAN-MAN-001:1.1:p3:image-1",
+            "SAN-MAN-001:1.1:p6:image-1",
+            "SAN-MAN-001:1.1:p4:image-1"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_1": 1.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.1258,
+          "reranker_seconds": 0.0,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "WORKFLOW_FIGURE",
+      "question": "Quelle figure illustre le circuit documentaire de maintenance ?",
+      "equipment_id": "SAN-LAB-2000",
+      "equipment_type": "baie SAN",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p6:image-1"
+      ],
+      "category": "visual",
+      "unseen_in_train": null,
+      "profiles": {
+        "baseline": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p3:image-1",
+            "SAN-MAN-001:1.1:p6:image-1",
+            "SAN-MAN-001:1.1:p5:image-1",
+            "SAN-MAN-001:1.1:p4:image-1",
+            "SAN-MAN-001:1.1:p2:image-1"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_1": 0.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.1387,
+          "reranker_seconds": 0.0,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        },
+        "reranked": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p3:image-1",
+            "SAN-MAN-001:1.1:p6:image-1",
+            "SAN-MAN-001:1.1:p5:image-1",
+            "SAN-MAN-001:1.1:p4:image-1",
+            "SAN-MAN-001:1.1:p2:image-1"
+          ],
+          "metrics": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_1": 0.0,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.3676,
+          "reranker_seconds": 0.2325,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "AMBIGUOUS",
+      "question": "Que signifie le voyant orange ?",
+      "equipment_id": "SAN-LAB-2000",
+      "equipment_type": "baie SAN",
+      "reference_element_ids": [
+        "SAN-MAN-001:1.1:p5:text-12",
+        "SAN-MAN-001:1.1:p5:table-1"
+      ],
+      "category": "clarification",
+      "unseen_in_train": null,
+      "profiles": {
+        "reranked": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p5:text-11",
+            "SAN-MAN-001:1.1:p5:text-6",
+            "SAN-MAN-001:1.1:p6:text-3",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p5:text-13",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p6:text-12",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p1:text-6",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p9:text-6",
+            "SAN-MAN-001:1.1:p6:text-5",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p5:text-1",
+            "SAN-MAN-001:1.1:p9:text-18",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p5:text-10",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p5:text-5",
+            "SAN-MAN-001:1.1:p5:text-8",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p3:table-1",
+            "SAN-MAN-001:1.1:p5:table-1",
+            "SAN-MAN-001:1.1:p4:table-1",
+            "SAN-MAN-001:1.1:p4:text-13",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p5:text-4"
+          ],
+          "metrics": {
+            "recall_at_5": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_1": 0.0,
+            "recall_at_3": 0.0,
+            "recall_at_10": 0.0
+          },
+          "reason": null,
+          "pass": false,
+          "seconds": 0.3441,
+          "reranker_seconds": 0.209,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        },
+        "baseline": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p5:text-11",
+            "SAN-MAN-001:1.1:p5:table-1",
+            "SAN-MAN-001:1.1:p5:text-5",
+            "SAN-MAN-001:1.1:p5:text-6",
+            "SAN-MAN-001:1.1:p5:text-1",
+            "SAN-MAN-001:1.1:p5:text-8",
+            "SAN-MAN-001:1.1:p5:text-10",
+            "SAN-MAN-001:1.1:p9:text-18",
+            "SAN-MAN-001:1.1:p4:text-13",
+            "SAN-MAN-001:1.1:p4:table-1",
+            "SAN-MAN-001:1.1:p3:table-1",
+            "SAN-MAN-001:1.1:p6:text-12",
+            "SAN-MAN-001:1.1:p9:text-6",
+            "SAN-MAN-001:1.1:p5:text-13",
+            "SAN-MAN-001:1.1:p1:text-6",
+            "SAN-MAN-001:1.1:p5:text-4",
+            "SAN-MAN-001:1.1:p6:text-3",
+            "SAN-MAN-001:1.1:p6:text-5",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p3:text-4"
+          ],
+          "metrics": {
+            "recall_at_5": 0.5,
+            "mrr_at_10": 0.5,
+            "ndcg_at_5": 0.38685280723454163,
+            "recall_at_1": 0.0,
+            "recall_at_3": 0.5,
+            "recall_at_10": 0.5
+          },
+          "reason": null,
+          "pass": true,
+          "seconds": 0.1334,
+          "reranker_seconds": 0.0,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "ABSENT",
+      "question": "Que signifie AL-99 ?",
+      "equipment_id": "SAN-LAB-2000",
+      "equipment_type": "baie SAN",
+      "reference_element_ids": [],
+      "category": "clarification",
+      "unseen_in_train": null,
+      "profiles": {
+        "baseline": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p7:text-10",
+            "SAN-MAN-001:1.1:p5:table-1",
+            "SAN-MAN-001:1.1:p7:table-3",
+            "SAN-MAN-001:1.1:p5:text-3",
+            "SAN-MAN-001:1.1:p5:text-7",
+            "SAN-MAN-001:1.1:p4:table-1",
+            "SAN-MAN-001:1.1:p5:text-6",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p5:text-9",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p3:table-1",
+            "SAN-MAN-001:1.1:p5:text-2",
+            "SAN-MAN-001:1.1:p4:text-13",
+            "SAN-MAN-001:1.1:p4:text-9",
+            "SAN-MAN-001:1.1:p4:text-14",
+            "SAN-MAN-001:1.1:p9:text-18",
+            "SAN-MAN-001:1.1:p6:text-2",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p3:text-5",
+            "SAN-MAN-001:1.1:p3:text-6",
+            "SAN-MAN-001:1.1:p3:text-7"
+          ],
+          "metrics": null,
+          "reason": "unknown_code",
+          "pass": true,
+          "seconds": 0.1356,
+          "reranker_seconds": 0.0,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        },
+        "reranked": {
+          "top_ids": [
+            "SAN-MAN-001:1.1:p5:text-9",
+            "SAN-MAN-001:1.1:p2:text-14",
+            "SAN-MAN-001:1.1:p2:text-10",
+            "SAN-MAN-001:1.1:p5:text-3",
+            "SAN-MAN-001:1.1:p2:text-16",
+            "SAN-MAN-001:1.1:p2:text-5",
+            "SAN-MAN-001:1.1:p2:text-7",
+            "SAN-MAN-001:1.1:p2:text-9",
+            "SAN-MAN-001:1.1:p5:text-7",
+            "SAN-MAN-001:1.1:p4:text-14",
+            "SAN-MAN-001:1.1:p2:text-13",
+            "SAN-MAN-001:1.1:p2:text-12",
+            "SAN-MAN-001:1.1:p2:text-3",
+            "SAN-MAN-001:1.1:p3:text-7",
+            "SAN-MAN-001:1.1:p7:text-10",
+            "SAN-MAN-001:1.1:p2:text-4",
+            "SAN-MAN-001:1.1:p2:text-11",
+            "SAN-MAN-001:1.1:p2:text-1",
+            "SAN-MAN-001:1.1:p3:text-6",
+            "SAN-MAN-001:1.1:p6:text-2",
+            "SAN-MAN-001:1.1:p2:text-17",
+            "SAN-MAN-001:1.1:p3:text-1",
+            "SAN-MAN-001:1.1:p9:text-18",
+            "SAN-MAN-001:1.1:p3:text-5",
+            "SAN-MAN-001:1.1:p2:text-15",
+            "SAN-MAN-001:1.1:p3:text-2",
+            "SAN-MAN-001:1.1:p5:text-6",
+            "SAN-MAN-001:1.1:p3:text-3",
+            "SAN-MAN-001:1.1:p2:text-6",
+            "SAN-MAN-001:1.1:p2:text-2",
+            "SAN-MAN-001:1.1:p3:text-4",
+            "SAN-MAN-001:1.1:p5:table-1",
+            "SAN-MAN-001:1.1:p4:text-9",
+            "SAN-MAN-001:1.1:p7:table-3",
+            "SAN-MAN-001:1.1:p2:text-8",
+            "SAN-MAN-001:1.1:p2:table-1",
+            "SAN-MAN-001:1.1:p5:text-2",
+            "SAN-MAN-001:1.1:p3:table-1",
+            "SAN-MAN-001:1.1:p4:text-13",
+            "SAN-MAN-001:1.1:p4:table-1"
+          ],
+          "metrics": null,
+          "reason": "unknown_code",
+          "pass": true,
+          "seconds": 0.3531,
+          "reranker_seconds": 0.2227,
+          "indexes": {
+            "SAN-MAN-001": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "UNKNOWN",
+      "question": "Quelle pression faut-il sur la pompe POMPE-X ?",
+      "equipment_id": "POMPE-X",
+      "equipment_type": "équipement absent",
+      "reference_element_ids": [],
+      "category": "clarification",
+      "unseen_in_train": null,
+      "profiles": {
+        "reranked": {
+          "top_ids": [],
+          "metrics": null,
+          "reason": "unknown_equipment",
+          "pass": true,
+          "seconds": 0.0001,
+          "reranker_seconds": 0.0,
+          "indexes": {}
+        },
+        "baseline": {
+          "top_ids": [],
+          "metrics": null,
+          "reason": "unknown_equipment",
+          "pass": true,
+          "seconds": 0.0001,
+          "reranker_seconds": 0.0,
+          "indexes": {}
+        }
+      }
+    }
+  ],
+  "overall_by_category": {
+    "clarification": {
+      "baseline": {
+        "n": 3,
+        "ranked_cases_with_judgments": 1,
+        "rates": {
+          "recall_at_5": 0.5,
+          "mrr_at_10": 0.5,
+          "ndcg_at_5": 0.38685280723454163,
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.5,
+          "recall_at_10": 0.5
+        },
+        "latency": {
+          "n": 3,
+          "median_seconds": 0.133,
+          "p95_seconds": 0.136
+        },
+        "reranking_latency": null,
+        "failures": 0
+      },
+      "reranked": {
+        "n": 3,
+        "ranked_cases_with_judgments": 1,
+        "rates": {
+          "recall_at_5": 0.0,
+          "mrr_at_10": 0.0,
+          "ndcg_at_5": 0.0,
+          "recall_at_1": 0.0,
+          "recall_at_3": 0.0,
+          "recall_at_10": 0.0
+        },
+        "latency": {
+          "n": 3,
+          "median_seconds": 0.344,
+          "p95_seconds": 0.353
+        },
+        "reranking_latency": {
+          "n": 2,
+          "median_seconds": 0.216,
+          "p95_seconds": 0.223
+        },
+        "failures": 1
+      }
+    },
+    "text": {
+      "baseline": {
+        "n": 14,
+        "ranked_cases_with_judgments": 14,
+        "rates": {
+          "recall_at_5": 0.75,
+          "mrr_at_10": 0.5012755102040817,
+          "ndcg_at_5": 0.5337270095118016,
+          "recall_at_1": 0.21428571428571427,
+          "recall_at_3": 0.6785714285714286,
+          "recall_at_10": 1.0
+        },
+        "latency": {
+          "n": 14,
+          "median_seconds": 0.138,
+          "p95_seconds": 0.251
+        },
+        "reranking_latency": null,
+        "failures": 3
+      },
+      "reranked": {
+        "n": 14,
+        "ranked_cases_with_judgments": 14,
+        "rates": {
+          "recall_at_5": 0.8571428571428571,
+          "mrr_at_10": 0.6428571428571429,
+          "ndcg_at_5": 0.6932356650412095,
+          "recall_at_1": 0.39285714285714285,
+          "recall_at_3": 0.8571428571428571,
+          "recall_at_10": 0.8571428571428571
+        },
+        "latency": {
+          "n": 14,
+          "median_seconds": 0.371,
+          "p95_seconds": 0.466
+        },
+        "reranking_latency": {
+          "n": 14,
+          "median_seconds": 0.233,
+          "p95_seconds": 0.33
+        },
+        "failures": 2
+      }
+    },
+    "visual": {
+      "baseline": {
+        "n": 5,
+        "ranked_cases_with_judgments": 5,
+        "rates": {
+          "recall_at_5": 1.0,
+          "mrr_at_10": 0.8,
+          "ndcg_at_5": 0.852371901428583,
+          "recall_at_1": 0.6,
+          "recall_at_3": 1.0,
+          "recall_at_10": 1.0
+        },
+        "latency": {
+          "n": 5,
+          "median_seconds": 0.134,
+          "p95_seconds": 0.139
+        },
+        "reranking_latency": null,
+        "failures": 0
+      },
+      "reranked": {
+        "n": 5,
+        "ranked_cases_with_judgments": 5,
+        "rates": {
+          "recall_at_5": 1.0,
+          "mrr_at_10": 0.8,
+          "ndcg_at_5": 0.852371901428583,
+          "recall_at_1": 0.6,
+          "recall_at_3": 1.0,
+          "recall_at_10": 1.0
+        },
+        "latency": {
+          "n": 5,
+          "median_seconds": 0.369,
+          "p95_seconds": 0.378
+        },
+        "reranking_latency": {
+          "n": 5,
+          "median_seconds": 0.233,
+          "p95_seconds": 0.242
+        },
+        "failures": 0
+      }
+    }
+  },
+  "by_equipment_type": {
+    "baie SAN": {
+      "clarification": {
+        "baseline": {
+          "n": 2,
+          "ranked_cases_with_judgments": 1,
+          "rates": {
+            "recall_at_5": 0.5,
+            "mrr_at_10": 0.5,
+            "ndcg_at_5": 0.38685280723454163,
+            "recall_at_1": 0.0,
+            "recall_at_3": 0.5,
+            "recall_at_10": 0.5
+          },
+          "latency": {
+            "n": 2,
+            "median_seconds": 0.135,
+            "p95_seconds": 0.136
+          },
+          "reranking_latency": null,
+          "failures": 0
+        },
+        "reranked": {
+          "n": 2,
+          "ranked_cases_with_judgments": 1,
+          "rates": {
+            "recall_at_5": 0.0,
+            "mrr_at_10": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_1": 0.0,
+            "recall_at_3": 0.0,
+            "recall_at_10": 0.0
+          },
+          "latency": {
+            "n": 2,
+            "median_seconds": 0.349,
+            "p95_seconds": 0.353
+          },
+          "reranking_latency": {
+            "n": 2,
+            "median_seconds": 0.216,
+            "p95_seconds": 0.223
+          },
+          "failures": 1
+        }
+      },
+      "text": {
+        "baseline": {
+          "n": 14,
+          "ranked_cases_with_judgments": 14,
+          "rates": {
+            "recall_at_5": 0.75,
+            "mrr_at_10": 0.5012755102040817,
+            "ndcg_at_5": 0.5337270095118016,
+            "recall_at_1": 0.21428571428571427,
+            "recall_at_3": 0.6785714285714286,
+            "recall_at_10": 1.0
+          },
+          "latency": {
+            "n": 14,
+            "median_seconds": 0.138,
+            "p95_seconds": 0.251
+          },
+          "reranking_latency": null,
+          "failures": 3
+        },
+        "reranked": {
+          "n": 14,
+          "ranked_cases_with_judgments": 14,
+          "rates": {
+            "recall_at_5": 0.8571428571428571,
+            "mrr_at_10": 0.6428571428571429,
+            "ndcg_at_5": 0.6932356650412095,
+            "recall_at_1": 0.39285714285714285,
+            "recall_at_3": 0.8571428571428571,
+            "recall_at_10": 0.8571428571428571
+          },
+          "latency": {
+            "n": 14,
+            "median_seconds": 0.371,
+            "p95_seconds": 0.466
+          },
+          "reranking_latency": {
+            "n": 14,
+            "median_seconds": 0.233,
+            "p95_seconds": 0.33
+          },
+          "failures": 2
+        }
+      },
+      "visual": {
+        "baseline": {
+          "n": 5,
+          "ranked_cases_with_judgments": 5,
+          "rates": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.8,
+            "ndcg_at_5": 0.852371901428583,
+            "recall_at_1": 0.6,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "latency": {
+            "n": 5,
+            "median_seconds": 0.134,
+            "p95_seconds": 0.139
+          },
+          "reranking_latency": null,
+          "failures": 0
+        },
+        "reranked": {
+          "n": 5,
+          "ranked_cases_with_judgments": 5,
+          "rates": {
+            "recall_at_5": 1.0,
+            "mrr_at_10": 0.8,
+            "ndcg_at_5": 0.852371901428583,
+            "recall_at_1": 0.6,
+            "recall_at_3": 1.0,
+            "recall_at_10": 1.0
+          },
+          "latency": {
+            "n": 5,
+            "median_seconds": 0.369,
+            "p95_seconds": 0.378
+          },
+          "reranking_latency": {
+            "n": 5,
+            "median_seconds": 0.233,
+            "p95_seconds": 0.242
+          },
+          "failures": 0
+        }
+      }
+    },
+    "équipement absent": {
+      "clarification": {
+        "baseline": {
+          "n": 1,
+          "ranked_cases_with_judgments": 0,
+          "rates": {},
+          "latency": {
+            "n": 1,
+            "median_seconds": 0.0,
+            "p95_seconds": 0.0
+          },
+          "reranking_latency": null,
+          "failures": 0
+        },
+        "reranked": {
+          "n": 1,
+          "ranked_cases_with_judgments": 0,
+          "rates": {},
+          "latency": {
+            "n": 1,
+            "median_seconds": 0.0,
+            "p95_seconds": 0.0
+          },
+          "reranking_latency": null,
+          "failures": 0
+        }
+      }
+    }
+  },
+  "training_scope_available": false,
+  "summary_unseen_failures": {
+    "count": null,
+    "file": null
+  }
+}

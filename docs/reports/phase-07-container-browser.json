@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "elapsed_seconds": 12.182,
+  "browser": "158.0.8127.109",
+  "results": {
+    "unauthenticated_gate": true,
+    "session_after_refresh": true,
+    "answer_with_page_3": true,
+    "wall_answer_seconds": 6.965,
+    "logout_returns_to_login": true
+  },
+  "image_id": "sha256:73328403e068c49fa14971b8e685715fb559226a4cd3798052472c28f2e7076e"
+}

@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-13T23:16:22+00:00",
+  "status": "passed",
+  "runtime": "Kiri",
+  "qdrant_image": "qdrant/qdrant:v1.20.0",
+  "project": "maintidoc-phase07-recovery-demo",
+  "source_url": "http://127.0.0.1:6333",
+  "target_url": "http://127.0.0.1:16333",
+  "catalog_sha256": "fbc9d488d4e5294502686b32d1cb36519e9f35f97b74b75683b55bf2059c7171",
+  "snapshots": {
+    "maintidoc_270e9813b36c4bcba23669ad688eaedd_image_aee3bb93d58b87ce7d7fc2dd": {
+      "sha256": "15774fe91f9cf035e95592bddf6d1c65fefbc40dbdc7e309f2ea45c500a624ce",
+      "bytes": 172093952,
+      "file": "maintidoc_270e9813b36c4bcba23669ad688eaedd_image_aee3bb93d58b87ce7d7fc2dd.snapshot",
+      "source": {
+        "count": 18,
+        "sha256": "dc499d3a6b24a561433529dd364f1751f6a6a983f35fcbb6b7a5a66a8ee7b5be"
+      },
+      "restored": {
+        "count": 18,
+        "sha256": "dc499d3a6b24a561433529dd364f1751f6a6a983f35fcbb6b7a5a66a8ee7b5be"
+      },
+      "restarted": {
+        "count": 18,
+        "sha256": "dc499d3a6b24a561433529dd364f1751f6a6a983f35fcbb6b7a5a66a8ee7b5be"
+      },
+      "recreated": {
+        "count": 18,
+        "sha256": "dc499d3a6b24a561433529dd364f1751f6a6a983f35fcbb6b7a5a66a8ee7b5be"
+      }
+    },
+    "maintidoc_270e9813b36c4bcba23669ad688eaedd_text_753bb18baf48eda31b284e3f": {
+      "sha256": "209c37c650bc2d2cb18f2ea4bb7bd1333f19619bf2c0b04b4db0ce72011bd60a",
+      "bytes": 205635584,
+      "file": "maintidoc_270e9813b36c4bcba23669ad688eaedd_text_753bb18baf48eda31b284e3f.snapshot",
+      "source": {
+        "count": 450,
+        "sha256": "3d3b5c4ab5058abdeb3249e38f75c8e519bd1d85f3ffcdc15a4a89b3524df2d9"
+      },
+      "restored": {
+        "count": 450,
+        "sha256": "3d3b5c4ab5058abdeb3249e38f75c8e519bd1d85f3ffcdc15a4a89b3524df2d9"
+      },
+      "restarted": {
+        "count": 450,
+        "sha256": "3d3b5c4ab5058abdeb3249e38f75c8e519bd1d85f3ffcdc15a4a89b3524df2d9"
+      },
+      "recreated": {
+        "count": 450,
+        "sha256": "3d3b5c4ab5058abdeb3249e38f75c8e519bd1d85f3ffcdc15a4a89b3524df2d9"
+      }
+    }
+  },
+  "startup_seconds": 6.153,
+  "restore_seconds": 2.634,
+  "restored": {
+    "readiness": true,
+    "denied_other_group": true,
+    "text_top": {
+      "id": "SAN-MAN-001:1.1:p5:table-1",
+      "page": 5,
+      "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+    },
+    "image_top": {
+      "id": "SAN-MAN-001:1.1:p5:image-1",
+      "page": 5,
+      "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+    }
+  },
+  "restart_seconds": 0.22,
+  "restarted": {
+    "readiness": true,
+    "denied_other_group": true,
+    "text_top": {
+      "id": "SAN-MAN-001:1.1:p5:table-1",
+      "page": 5,
+      "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+    },
+    "image_top": {
+      "id": "SAN-MAN-001:1.1:p5:image-1",
+      "page": 5,
+      "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+    }
+  },
+  "recreate_seconds": 5.813,
+  "recreated": {
+    "readiness": true,
+    "denied_other_group": true,
+    "text_top": {
+      "id": "SAN-MAN-001:1.1:p5:table-1",
+      "page": 5,
+      "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+    },
+    "image_top": {
+      "id": "SAN-MAN-001:1.1:p5:image-1",
+      "page": 5,
+      "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d"
+    }
+  },
+  "source_unchanged": true
+}

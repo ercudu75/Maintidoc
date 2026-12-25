@@ -1,0 +1,1857 @@
+{
+  "date": "2026-12-13T22:59:29+00:00",
+  "before_sha256": "8a55a8d260bc9092ed5e4f3234c9309db79729c3e5152fcd0759b8880bde12b2",
+  "index": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+  "reranker_enabled": false,
+  "repeats_after": 3,
+  "results": [
+    {
+      "profile": "cloud_chain",
+      "case_id": "WWPN",
+      "before_seconds": 15.018,
+      "before_attempts": [
+        {
+          "stage": "generation",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "outcome": "completed"
+        },
+        {
+          "stage": "review",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "outcome": "completed"
+        }
+      ],
+      "after_median_seconds": 2.11,
+      "passed": true,
+      "after": [
+        {
+          "case": {
+            "id": "WWPN",
+            "document_case": "WWPN",
+            "status": "answered",
+            "facts": [
+              "wwpn",
+              "port",
+              "identifi|identit"
+            ],
+            "mode": "text",
+            "simple": true,
+            "question": "Quel est le rôle du WWPN ?",
+            "source_ids": [
+              "SAN-MAN-001:1.1:p3:table-1"
+            ]
+          },
+          "profile": "cloud_chain",
+          "seconds": 2.423,
+          "execution": "finished",
+          "error": null,
+          "model_calls": 0,
+          "mcp_calls": 0,
+          "photo_sha256": null,
+          "response": {
+            "status": "answered",
+            "answer": "Dans le glossaire, WWPN : Identifiant de port Fibre Channel ; correspondance inventaire.",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p3:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 3
+              }
+            ],
+            "claims": [
+              {
+                "text": "Dans le glossaire, WWPN : Identifiant de port Fibre Channel ; correspondance inventaire.",
+                "citations": [
+                  "SAN-MAN-001:1.1:p3:table-1"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "score": {
+            "pass": true,
+            "criteria": {
+              "answer_status": true,
+              "expected_facts": true,
+              "expected_sources": true,
+              "structural_coverage": true
+            },
+            "valid_citations": 1,
+            "citations": 1,
+            "covered_claims": 1,
+            "claims": 1
+          },
+          "stages": [
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.654
+            },
+            {
+              "stage": "glossary_lookup",
+              "status": "completed",
+              "seconds": 0.777
+            },
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.98
+            }
+          ],
+          "review": {
+            "verdict": "APPROVED",
+            "issues_found": []
+          },
+          "model_attempts": [],
+          "photo_ocr": null,
+          "cited_excerpts": [
+            {
+              "id": "SAN-MAN-001:1.1:p3:table-1",
+              "document_id": "SAN-MAN-001",
+              "revision": "1.1",
+              "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+              "page": 3,
+              "type": "table",
+              "content": "WWPN | Identifiant de port Fibre Channel ; correspondance inventaire"
+            }
+          ]
+        },
+        {
+          "case": {
+            "id": "WWPN",
+            "document_case": "WWPN",
+            "status": "answered",
+            "facts": [
+              "wwpn",
+              "port",
+              "identifi|identit"
+            ],
+            "mode": "text",
+            "simple": true,
+            "question": "Quel est le rôle du WWPN ?",
+            "source_ids": [
+              "SAN-MAN-001:1.1:p3:table-1"
+            ]
+          },
+          "profile": "cloud_chain",
+          "seconds": 2.11,
+          "execution": "finished",
+          "error": null,
+          "model_calls": 0,
+          "mcp_calls": 0,
+          "photo_sha256": null,
+          "response": {
+            "status": "answered",
+            "answer": "Dans le glossaire, WWPN : Identifiant de port Fibre Channel ; correspondance inventaire.",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p3:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 3
+              }
+            ],
+            "claims": [
+              {
+                "text": "Dans le glossaire, WWPN : Identifiant de port Fibre Channel ; correspondance inventaire.",
+                "citations": [
+                  "SAN-MAN-001:1.1:p3:table-1"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "score": {
+            "pass": true,
+            "criteria": {
+              "answer_status": true,
+              "expected_facts": true,
+              "expected_sources": true,
+              "structural_coverage": true
+            },
+            "valid_citations": 1,
+            "citations": 1,
+            "covered_claims": 1,
+            "claims": 1
+          },
+          "stages": [
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.856
+            },
+            {
+              "stage": "glossary_lookup",
+              "status": "completed",
+              "seconds": 0.583
+            },
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.663
+            }
+          ],
+          "review": {
+            "verdict": "APPROVED",
+            "issues_found": []
+          },
+          "model_attempts": [],
+          "photo_ocr": null,
+          "cited_excerpts": [
+            {
+              "id": "SAN-MAN-001:1.1:p3:table-1",
+              "document_id": "SAN-MAN-001",
+              "revision": "1.1",
+              "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+              "page": 3,
+              "type": "table",
+              "content": "WWPN | Identifiant de port Fibre Channel ; correspondance inventaire"
+            }
+          ]
+        },
+        {
+          "case": {
+            "id": "WWPN",
+            "document_case": "WWPN",
+            "status": "answered",
+            "facts": [
+              "wwpn",
+              "port",
+              "identifi|identit"
+            ],
+            "mode": "text",
+            "simple": true,
+            "question": "Quel est le rôle du WWPN ?",
+            "source_ids": [
+              "SAN-MAN-001:1.1:p3:table-1"
+            ]
+          },
+          "profile": "cloud_chain",
+          "seconds": 2.061,
+          "execution": "finished",
+          "error": null,
+          "model_calls": 0,
+          "mcp_calls": 0,
+          "photo_sha256": null,
+          "response": {
+            "status": "answered",
+            "answer": "Dans le glossaire, WWPN : Identifiant de port Fibre Channel ; correspondance inventaire.",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p3:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 3
+              }
+            ],
+            "claims": [
+              {
+                "text": "Dans le glossaire, WWPN : Identifiant de port Fibre Channel ; correspondance inventaire.",
+                "citations": [
+                  "SAN-MAN-001:1.1:p3:table-1"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "score": {
+            "pass": true,
+            "criteria": {
+              "answer_status": true,
+              "expected_facts": true,
+              "expected_sources": true,
+              "structural_coverage": true
+            },
+            "valid_citations": 1,
+            "citations": 1,
+            "covered_claims": 1,
+            "claims": 1
+          },
+          "stages": [
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.64
+            },
+            {
+              "stage": "glossary_lookup",
+              "status": "completed",
+              "seconds": 0.705
+            },
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.708
+            }
+          ],
+          "review": {
+            "verdict": "APPROVED",
+            "issues_found": []
+          },
+          "model_attempts": [],
+          "photo_ocr": null,
+          "cited_excerpts": [
+            {
+              "id": "SAN-MAN-001:1.1:p3:table-1",
+              "document_id": "SAN-MAN-001",
+              "revision": "1.1",
+              "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+              "page": 3,
+              "type": "table",
+              "content": "WWPN | Identifiant de port Fibre Channel ; correspondance inventaire"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "cloud_chain",
+      "case_id": "MPIO",
+      "before_seconds": 14.544,
+      "before_attempts": [
+        {
+          "stage": "generation",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "outcome": "completed"
+        },
+        {
+          "stage": "review",
+          "provider": "Groq",
+          "model": "qwen/qwen3.8-27b",
+          "outcome": "completed"
+        }
+      ],
+      "after_median_seconds": 1.99,
+      "passed": true,
+      "after": [
+        {
+          "case": {
+            "id": "MPIO",
+            "document_case": "MPIO",
+            "status": "answered",
+            "facts": [
+              "chemins multiples|plusieurs chemins|chemins d.acc[eè]s multiples|multipathing",
+              "basculement|bascul"
+            ],
+            "source_ids": [
+              "SAN-MAN-001:1.1:p3:table-1"
+            ],
+            "mode": "text",
+            "question": "Que signifie MPIO dans ce manuel ?"
+          },
+          "profile": "cloud_chain",
+          "seconds": 1.928,
+          "execution": "finished",
+          "error": null,
+          "model_calls": 0,
+          "mcp_calls": 0,
+          "photo_sha256": null,
+          "response": {
+            "status": "answered",
+            "answer": "Dans le glossaire, MPIO : Gestion des chemins multiples et basculement selon configuration.",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p3:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 3
+              }
+            ],
+            "claims": [
+              {
+                "text": "Dans le glossaire, MPIO : Gestion des chemins multiples et basculement selon configuration.",
+                "citations": [
+                  "SAN-MAN-001:1.1:p3:table-1"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "score": {
+            "pass": true,
+            "criteria": {
+              "answer_status": true,
+              "expected_facts": true,
+              "expected_sources": true,
+              "structural_coverage": true
+            },
+            "valid_citations": 1,
+            "citations": 1,
+            "covered_claims": 1,
+            "claims": 1
+          },
+          "stages": [
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.637
+            },
+            {
+              "stage": "glossary_lookup",
+              "status": "completed",
+              "seconds": 0.548
+            },
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.736
+            }
+          ],
+          "review": {
+            "verdict": "APPROVED",
+            "issues_found": []
+          },
+          "model_attempts": [],
+          "photo_ocr": null,
+          "cited_excerpts": [
+            {
+              "id": "SAN-MAN-001:1.1:p3:table-1",
+              "document_id": "SAN-MAN-001",
+              "revision": "1.1",
+              "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+              "page": 3,
+              "type": "table",
+              "content": "MPIO | Gestion des chemins multiples et basculement selon configuration"
+            }
+          ]
+        },
+        {
+          "case": {
+            "id": "MPIO",
+            "document_case": "MPIO",
+            "status": "answered",
+            "facts": [
+              "chemins multiples|plusieurs chemins|chemins d.acc[eè]s multiples|multipathing",
+              "basculement|bascul"
+            ],
+            "source_ids": [
+              "SAN-MAN-001:1.1:p3:table-1"
+            ],
+            "mode": "text",
+            "question": "Que signifie MPIO dans ce manuel ?"
+          },
+          "profile": "cloud_chain",
+          "seconds": 2.237,
+          "execution": "finished",
+          "error": null,
+          "model_calls": 0,
+          "mcp_calls": 0,
+          "photo_sha256": null,
+          "response": {
+            "status": "answered",
+            "answer": "Dans le glossaire, MPIO : Gestion des chemins multiples et basculement selon configuration.",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p3:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 3
+              }
+            ],
+            "claims": [
+              {
+                "text": "Dans le glossaire, MPIO : Gestion des chemins multiples et basculement selon configuration.",
+                "citations": [
+                  "SAN-MAN-001:1.1:p3:table-1"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "score": {
+            "pass": true,
+            "criteria": {
+              "answer_status": true,
+              "expected_facts": true,
+              "expected_sources": true,
+              "structural_coverage": true
+            },
+            "valid_citations": 1,
+            "citations": 1,
+            "covered_claims": 1,
+            "claims": 1
+          },
+          "stages": [
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.863
+            },
+            {
+              "stage": "glossary_lookup",
+              "status": "completed",
+              "seconds": 0.684
+            },
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.681
+            }
+          ],
+          "review": {
+            "verdict": "APPROVED",
+            "issues_found": []
+          },
+          "model_attempts": [],
+          "photo_ocr": null,
+          "cited_excerpts": [
+            {
+              "id": "SAN-MAN-001:1.1:p3:table-1",
+              "document_id": "SAN-MAN-001",
+              "revision": "1.1",
+              "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+              "page": 3,
+              "type": "table",
+              "content": "MPIO | Gestion des chemins multiples et basculement selon configuration"
+            }
+          ]
+        },
+        {
+          "case": {
+            "id": "MPIO",
+            "document_case": "MPIO",
+            "status": "answered",
+            "facts": [
+              "chemins multiples|plusieurs chemins|chemins d.acc[eè]s multiples|multipathing",
+              "basculement|bascul"
+            ],
+            "source_ids": [
+              "SAN-MAN-001:1.1:p3:table-1"
+            ],
+            "mode": "text",
+            "question": "Que signifie MPIO dans ce manuel ?"
+          },
+          "profile": "cloud_chain",
+          "seconds": 1.99,
+          "execution": "finished",
+          "error": null,
+          "model_calls": 0,
+          "mcp_calls": 0,
+          "photo_sha256": null,
+          "response": {
+            "status": "answered",
+            "answer": "Dans le glossaire, MPIO : Gestion des chemins multiples et basculement selon configuration.",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p3:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 3
+              }
+            ],
+            "claims": [
+              {
+                "text": "Dans le glossaire, MPIO : Gestion des chemins multiples et basculement selon configuration.",
+                "citations": [
+                  "SAN-MAN-001:1.1:p3:table-1"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "score": {
+            "pass": true,
+            "criteria": {
+              "answer_status": true,
+              "expected_facts": true,
+              "expected_sources": true,
+              "structural_coverage": true
+            },
+            "valid_citations": 1,
+            "citations": 1,
+            "covered_claims": 1,
+            "claims": 1
+          },
+          "stages": [
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.735
+            },
+            {
+              "stage": "glossary_lookup",
+              "status": "completed",
+              "seconds": 0.584
+            },
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.663
+            }
+          ],
+          "review": {
+            "verdict": "APPROVED",
+            "issues_found": []
+          },
+          "model_attempts": [],
+          "photo_ocr": null,
+          "cited_excerpts": [
+            {
+              "id": "SAN-MAN-001:1.1:p3:table-1",
+              "document_id": "SAN-MAN-001",
+              "revision": "1.1",
+              "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+              "page": 3,
+              "type": "table",
+              "content": "MPIO | Gestion des chemins multiples et basculement selon configuration"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "gemini_text",
+      "case_id": "WWPN",
+      "before_seconds": 11.79,
+      "before_attempts": [
+        {
+          "stage": "generation",
+          "provider": "Gemini",
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "completed"
+        },
+        {
+          "stage": "review",
+          "provider": "Gemini",
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "completed"
+        }
+      ],
+      "after_median_seconds": 1.897,
+      "passed": true,
+      "after": [
+        {
+          "case": {
+            "id": "WWPN",
+            "document_case": "WWPN",
+            "status": "answered",
+            "facts": [
+              "wwpn",
+              "port",
+              "identifi|identit"
+            ],
+            "mode": "text",
+            "simple": true,
+            "question": "Quel est le rôle du WWPN ?",
+            "source_ids": [
+              "SAN-MAN-001:1.1:p3:table-1"
+            ]
+          },
+          "profile": "gemini_text",
+          "seconds": 1.96,
+          "execution": "finished",
+          "error": null,
+          "model_calls": 0,
+          "mcp_calls": 0,
+          "photo_sha256": null,
+          "response": {
+            "status": "answered",
+            "answer": "Dans le glossaire, WWPN : Identifiant de port Fibre Channel ; correspondance inventaire.",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p3:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 3
+              }
+            ],
+            "claims": [
+              {
+                "text": "Dans le glossaire, WWPN : Identifiant de port Fibre Channel ; correspondance inventaire.",
+                "citations": [
+                  "SAN-MAN-001:1.1:p3:table-1"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "score": {
+            "pass": true,
+            "criteria": {
+              "answer_status": true,
+              "expected_facts": true,
+              "expected_sources": true,
+              "structural_coverage": true
+            },
+            "valid_citations": 1,
+            "citations": 1,
+            "covered_claims": 1,
+            "claims": 1
+          },
+          "stages": [
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.676
+            },
+            {
+              "stage": "glossary_lookup",
+              "status": "completed",
+              "seconds": 0.65
+            },
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.627
+            }
+          ],
+          "review": {
+            "verdict": "APPROVED",
+            "issues_found": []
+          },
+          "model_attempts": [],
+          "photo_ocr": null,
+          "cited_excerpts": [
+            {
+              "id": "SAN-MAN-001:1.1:p3:table-1",
+              "document_id": "SAN-MAN-001",
+              "revision": "1.1",
+              "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+              "page": 3,
+              "type": "table",
+              "content": "WWPN | Identifiant de port Fibre Channel ; correspondance inventaire"
+            }
+          ]
+        },
+        {
+          "case": {
+            "id": "WWPN",
+            "document_case": "WWPN",
+            "status": "answered",
+            "facts": [
+              "wwpn",
+              "port",
+              "identifi|identit"
+            ],
+            "mode": "text",
+            "simple": true,
+            "question": "Quel est le rôle du WWPN ?",
+            "source_ids": [
+              "SAN-MAN-001:1.1:p3:table-1"
+            ]
+          },
+          "profile": "gemini_text",
+          "seconds": 1.897,
+          "execution": "finished",
+          "error": null,
+          "model_calls": 0,
+          "mcp_calls": 0,
+          "photo_sha256": null,
+          "response": {
+            "status": "answered",
+            "answer": "Dans le glossaire, WWPN : Identifiant de port Fibre Channel ; correspondance inventaire.",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p3:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 3
+              }
+            ],
+            "claims": [
+              {
+                "text": "Dans le glossaire, WWPN : Identifiant de port Fibre Channel ; correspondance inventaire.",
+                "citations": [
+                  "SAN-MAN-001:1.1:p3:table-1"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "score": {
+            "pass": true,
+            "criteria": {
+              "answer_status": true,
+              "expected_facts": true,
+              "expected_sources": true,
+              "structural_coverage": true
+            },
+            "valid_citations": 1,
+            "citations": 1,
+            "covered_claims": 1,
+            "claims": 1
+          },
+          "stages": [
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.699
+            },
+            {
+              "stage": "glossary_lookup",
+              "status": "completed",
+              "seconds": 0.565
+            },
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.625
+            }
+          ],
+          "review": {
+            "verdict": "APPROVED",
+            "issues_found": []
+          },
+          "model_attempts": [],
+          "photo_ocr": null,
+          "cited_excerpts": [
+            {
+              "id": "SAN-MAN-001:1.1:p3:table-1",
+              "document_id": "SAN-MAN-001",
+              "revision": "1.1",
+              "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+              "page": 3,
+              "type": "table",
+              "content": "WWPN | Identifiant de port Fibre Channel ; correspondance inventaire"
+            }
+          ]
+        },
+        {
+          "case": {
+            "id": "WWPN",
+            "document_case": "WWPN",
+            "status": "answered",
+            "facts": [
+              "wwpn",
+              "port",
+              "identifi|identit"
+            ],
+            "mode": "text",
+            "simple": true,
+            "question": "Quel est le rôle du WWPN ?",
+            "source_ids": [
+              "SAN-MAN-001:1.1:p3:table-1"
+            ]
+          },
+          "profile": "gemini_text",
+          "seconds": 1.83,
+          "execution": "finished",
+          "error": null,
+          "model_calls": 0,
+          "mcp_calls": 0,
+          "photo_sha256": null,
+          "response": {
+            "status": "answered",
+            "answer": "Dans le glossaire, WWPN : Identifiant de port Fibre Channel ; correspondance inventaire.",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p3:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 3
+              }
+            ],
+            "claims": [
+              {
+                "text": "Dans le glossaire, WWPN : Identifiant de port Fibre Channel ; correspondance inventaire.",
+                "citations": [
+                  "SAN-MAN-001:1.1:p3:table-1"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "score": {
+            "pass": true,
+            "criteria": {
+              "answer_status": true,
+              "expected_facts": true,
+              "expected_sources": true,
+              "structural_coverage": true
+            },
+            "valid_citations": 1,
+            "citations": 1,
+            "covered_claims": 1,
+            "claims": 1
+          },
+          "stages": [
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.646
+            },
+            {
+              "stage": "glossary_lookup",
+              "status": "completed",
+              "seconds": 0.563
+            },
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.614
+            }
+          ],
+          "review": {
+            "verdict": "APPROVED",
+            "issues_found": []
+          },
+          "model_attempts": [],
+          "photo_ocr": null,
+          "cited_excerpts": [
+            {
+              "id": "SAN-MAN-001:1.1:p3:table-1",
+              "document_id": "SAN-MAN-001",
+              "revision": "1.1",
+              "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+              "page": 3,
+              "type": "table",
+              "content": "WWPN | Identifiant de port Fibre Channel ; correspondance inventaire"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "gemini_text",
+      "case_id": "MPIO",
+      "before_seconds": 12.039,
+      "before_attempts": [
+        {
+          "stage": "generation",
+          "provider": "Gemini",
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "completed"
+        },
+        {
+          "stage": "review",
+          "provider": "Gemini",
+          "model": "gemini-3.1-flash-lite",
+          "outcome": "completed"
+        }
+      ],
+      "after_median_seconds": 1.813,
+      "passed": true,
+      "after": [
+        {
+          "case": {
+            "id": "MPIO",
+            "document_case": "MPIO",
+            "status": "answered",
+            "facts": [
+              "chemins multiples|plusieurs chemins|chemins d.acc[eè]s multiples|multipathing",
+              "basculement|bascul"
+            ],
+            "source_ids": [
+              "SAN-MAN-001:1.1:p3:table-1"
+            ],
+            "mode": "text",
+            "question": "Que signifie MPIO dans ce manuel ?"
+          },
+          "profile": "gemini_text",
+          "seconds": 1.824,
+          "execution": "finished",
+          "error": null,
+          "model_calls": 0,
+          "mcp_calls": 0,
+          "photo_sha256": null,
+          "response": {
+            "status": "answered",
+            "answer": "Dans le glossaire, MPIO : Gestion des chemins multiples et basculement selon configuration.",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p3:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 3
+              }
+            ],
+            "claims": [
+              {
+                "text": "Dans le glossaire, MPIO : Gestion des chemins multiples et basculement selon configuration.",
+                "citations": [
+                  "SAN-MAN-001:1.1:p3:table-1"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "score": {
+            "pass": true,
+            "criteria": {
+              "answer_status": true,
+              "expected_facts": true,
+              "expected_sources": true,
+              "structural_coverage": true
+            },
+            "valid_citations": 1,
+            "citations": 1,
+            "covered_claims": 1,
+            "claims": 1
+          },
+          "stages": [
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.617
+            },
+            {
+              "stage": "glossary_lookup",
+              "status": "completed",
+              "seconds": 0.567
+            },
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.634
+            }
+          ],
+          "review": {
+            "verdict": "APPROVED",
+            "issues_found": []
+          },
+          "model_attempts": [],
+          "photo_ocr": null,
+          "cited_excerpts": [
+            {
+              "id": "SAN-MAN-001:1.1:p3:table-1",
+              "document_id": "SAN-MAN-001",
+              "revision": "1.1",
+              "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+              "page": 3,
+              "type": "table",
+              "content": "MPIO | Gestion des chemins multiples et basculement selon configuration"
+            }
+          ]
+        },
+        {
+          "case": {
+            "id": "MPIO",
+            "document_case": "MPIO",
+            "status": "answered",
+            "facts": [
+              "chemins multiples|plusieurs chemins|chemins d.acc[eè]s multiples|multipathing",
+              "basculement|bascul"
+            ],
+            "source_ids": [
+              "SAN-MAN-001:1.1:p3:table-1"
+            ],
+            "mode": "text",
+            "question": "Que signifie MPIO dans ce manuel ?"
+          },
+          "profile": "gemini_text",
+          "seconds": 1.813,
+          "execution": "finished",
+          "error": null,
+          "model_calls": 0,
+          "mcp_calls": 0,
+          "photo_sha256": null,
+          "response": {
+            "status": "answered",
+            "answer": "Dans le glossaire, MPIO : Gestion des chemins multiples et basculement selon configuration.",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p3:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 3
+              }
+            ],
+            "claims": [
+              {
+                "text": "Dans le glossaire, MPIO : Gestion des chemins multiples et basculement selon configuration.",
+                "citations": [
+                  "SAN-MAN-001:1.1:p3:table-1"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "score": {
+            "pass": true,
+            "criteria": {
+              "answer_status": true,
+              "expected_facts": true,
+              "expected_sources": true,
+              "structural_coverage": true
+            },
+            "valid_citations": 1,
+            "citations": 1,
+            "covered_claims": 1,
+            "claims": 1
+          },
+          "stages": [
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.634
+            },
+            {
+              "stage": "glossary_lookup",
+              "status": "completed",
+              "seconds": 0.565
+            },
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.606
+            }
+          ],
+          "review": {
+            "verdict": "APPROVED",
+            "issues_found": []
+          },
+          "model_attempts": [],
+          "photo_ocr": null,
+          "cited_excerpts": [
+            {
+              "id": "SAN-MAN-001:1.1:p3:table-1",
+              "document_id": "SAN-MAN-001",
+              "revision": "1.1",
+              "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+              "page": 3,
+              "type": "table",
+              "content": "MPIO | Gestion des chemins multiples et basculement selon configuration"
+            }
+          ]
+        },
+        {
+          "case": {
+            "id": "MPIO",
+            "document_case": "MPIO",
+            "status": "answered",
+            "facts": [
+              "chemins multiples|plusieurs chemins|chemins d.acc[eè]s multiples|multipathing",
+              "basculement|bascul"
+            ],
+            "source_ids": [
+              "SAN-MAN-001:1.1:p3:table-1"
+            ],
+            "mode": "text",
+            "question": "Que signifie MPIO dans ce manuel ?"
+          },
+          "profile": "gemini_text",
+          "seconds": 1.806,
+          "execution": "finished",
+          "error": null,
+          "model_calls": 0,
+          "mcp_calls": 0,
+          "photo_sha256": null,
+          "response": {
+            "status": "answered",
+            "answer": "Dans le glossaire, MPIO : Gestion des chemins multiples et basculement selon configuration.",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p3:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 3
+              }
+            ],
+            "claims": [
+              {
+                "text": "Dans le glossaire, MPIO : Gestion des chemins multiples et basculement selon configuration.",
+                "citations": [
+                  "SAN-MAN-001:1.1:p3:table-1"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "score": {
+            "pass": true,
+            "criteria": {
+              "answer_status": true,
+              "expected_facts": true,
+              "expected_sources": true,
+              "structural_coverage": true
+            },
+            "valid_citations": 1,
+            "citations": 1,
+            "covered_claims": 1,
+            "claims": 1
+          },
+          "stages": [
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.607
+            },
+            {
+              "stage": "glossary_lookup",
+              "status": "completed",
+              "seconds": 0.565
+            },
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.626
+            }
+          ],
+          "review": {
+            "verdict": "APPROVED",
+            "issues_found": []
+          },
+          "model_attempts": [],
+          "photo_ocr": null,
+          "cited_excerpts": [
+            {
+              "id": "SAN-MAN-001:1.1:p3:table-1",
+              "document_id": "SAN-MAN-001",
+              "revision": "1.1",
+              "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+              "page": 3,
+              "type": "table",
+              "content": "MPIO | Gestion des chemins multiples et basculement selon configuration"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "local",
+      "case_id": "WWPN",
+      "before_seconds": 51.777,
+      "before_attempts": [
+        {
+          "stage": "generation",
+          "provider": "Ollama",
+          "model": "qwen3:4b",
+          "outcome": "completed"
+        },
+        {
+          "stage": "review",
+          "provider": "Ollama",
+          "model": "qwen3:4b",
+          "outcome": "completed"
+        }
+      ],
+      "after_median_seconds": 1.806,
+      "passed": true,
+      "after": [
+        {
+          "case": {
+            "id": "WWPN",
+            "document_case": "WWPN",
+            "status": "answered",
+            "facts": [
+              "wwpn",
+              "port",
+              "identifi|identit"
+            ],
+            "mode": "text",
+            "simple": true,
+            "question": "Quel est le rôle du WWPN ?",
+            "source_ids": [
+              "SAN-MAN-001:1.1:p3:table-1"
+            ]
+          },
+          "profile": "local",
+          "seconds": 1.787,
+          "execution": "finished",
+          "error": null,
+          "model_calls": 0,
+          "mcp_calls": 0,
+          "photo_sha256": null,
+          "response": {
+            "status": "answered",
+            "answer": "Dans le glossaire, WWPN : Identifiant de port Fibre Channel ; correspondance inventaire.",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p3:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 3
+              }
+            ],
+            "claims": [
+              {
+                "text": "Dans le glossaire, WWPN : Identifiant de port Fibre Channel ; correspondance inventaire.",
+                "citations": [
+                  "SAN-MAN-001:1.1:p3:table-1"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "score": {
+            "pass": true,
+            "criteria": {
+              "answer_status": true,
+              "expected_facts": true,
+              "expected_sources": true,
+              "structural_coverage": true
+            },
+            "valid_citations": 1,
+            "citations": 1,
+            "covered_claims": 1,
+            "claims": 1
+          },
+          "stages": [
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.619
+            },
+            {
+              "stage": "glossary_lookup",
+              "status": "completed",
+              "seconds": 0.554
+            },
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.607
+            }
+          ],
+          "review": {
+            "verdict": "APPROVED",
+            "issues_found": []
+          },
+          "model_attempts": [],
+          "photo_ocr": null,
+          "cited_excerpts": [
+            {
+              "id": "SAN-MAN-001:1.1:p3:table-1",
+              "document_id": "SAN-MAN-001",
+              "revision": "1.1",
+              "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+              "page": 3,
+              "type": "table",
+              "content": "WWPN | Identifiant de port Fibre Channel ; correspondance inventaire"
+            }
+          ]
+        },
+        {
+          "case": {
+            "id": "WWPN",
+            "document_case": "WWPN",
+            "status": "answered",
+            "facts": [
+              "wwpn",
+              "port",
+              "identifi|identit"
+            ],
+            "mode": "text",
+            "simple": true,
+            "question": "Quel est le rôle du WWPN ?",
+            "source_ids": [
+              "SAN-MAN-001:1.1:p3:table-1"
+            ]
+          },
+          "profile": "local",
+          "seconds": 1.806,
+          "execution": "finished",
+          "error": null,
+          "model_calls": 0,
+          "mcp_calls": 0,
+          "photo_sha256": null,
+          "response": {
+            "status": "answered",
+            "answer": "Dans le glossaire, WWPN : Identifiant de port Fibre Channel ; correspondance inventaire.",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p3:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 3
+              }
+            ],
+            "claims": [
+              {
+                "text": "Dans le glossaire, WWPN : Identifiant de port Fibre Channel ; correspondance inventaire.",
+                "citations": [
+                  "SAN-MAN-001:1.1:p3:table-1"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "score": {
+            "pass": true,
+            "criteria": {
+              "answer_status": true,
+              "expected_facts": true,
+              "expected_sources": true,
+              "structural_coverage": true
+            },
+            "valid_citations": 1,
+            "citations": 1,
+            "covered_claims": 1,
+            "claims": 1
+          },
+          "stages": [
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.617
+            },
+            {
+              "stage": "glossary_lookup",
+              "status": "completed",
+              "seconds": 0.563
+            },
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.619
+            }
+          ],
+          "review": {
+            "verdict": "APPROVED",
+            "issues_found": []
+          },
+          "model_attempts": [],
+          "photo_ocr": null,
+          "cited_excerpts": [
+            {
+              "id": "SAN-MAN-001:1.1:p3:table-1",
+              "document_id": "SAN-MAN-001",
+              "revision": "1.1",
+              "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+              "page": 3,
+              "type": "table",
+              "content": "WWPN | Identifiant de port Fibre Channel ; correspondance inventaire"
+            }
+          ]
+        },
+        {
+          "case": {
+            "id": "WWPN",
+            "document_case": "WWPN",
+            "status": "answered",
+            "facts": [
+              "wwpn",
+              "port",
+              "identifi|identit"
+            ],
+            "mode": "text",
+            "simple": true,
+            "question": "Quel est le rôle du WWPN ?",
+            "source_ids": [
+              "SAN-MAN-001:1.1:p3:table-1"
+            ]
+          },
+          "profile": "local",
+          "seconds": 1.819,
+          "execution": "finished",
+          "error": null,
+          "model_calls": 0,
+          "mcp_calls": 0,
+          "photo_sha256": null,
+          "response": {
+            "status": "answered",
+            "answer": "Dans le glossaire, WWPN : Identifiant de port Fibre Channel ; correspondance inventaire.",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p3:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 3
+              }
+            ],
+            "claims": [
+              {
+                "text": "Dans le glossaire, WWPN : Identifiant de port Fibre Channel ; correspondance inventaire.",
+                "citations": [
+                  "SAN-MAN-001:1.1:p3:table-1"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "score": {
+            "pass": true,
+            "criteria": {
+              "answer_status": true,
+              "expected_facts": true,
+              "expected_sources": true,
+              "structural_coverage": true
+            },
+            "valid_citations": 1,
+            "citations": 1,
+            "covered_claims": 1,
+            "claims": 1
+          },
+          "stages": [
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.607
+            },
+            {
+              "stage": "glossary_lookup",
+              "status": "completed",
+              "seconds": 0.589
+            },
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.617
+            }
+          ],
+          "review": {
+            "verdict": "APPROVED",
+            "issues_found": []
+          },
+          "model_attempts": [],
+          "photo_ocr": null,
+          "cited_excerpts": [
+            {
+              "id": "SAN-MAN-001:1.1:p3:table-1",
+              "document_id": "SAN-MAN-001",
+              "revision": "1.1",
+              "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+              "page": 3,
+              "type": "table",
+              "content": "WWPN | Identifiant de port Fibre Channel ; correspondance inventaire"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "local",
+      "case_id": "MPIO",
+      "before_seconds": 46.519,
+      "before_attempts": [
+        {
+          "stage": "generation",
+          "provider": "Ollama",
+          "model": "qwen3:4b",
+          "outcome": "completed"
+        },
+        {
+          "stage": "review",
+          "provider": "Ollama",
+          "model": "qwen3:4b",
+          "outcome": "completed"
+        }
+      ],
+      "after_median_seconds": 1.807,
+      "passed": true,
+      "after": [
+        {
+          "case": {
+            "id": "MPIO",
+            "document_case": "MPIO",
+            "status": "answered",
+            "facts": [
+              "chemins multiples|plusieurs chemins|chemins d.acc[eè]s multiples|multipathing",
+              "basculement|bascul"
+            ],
+            "source_ids": [
+              "SAN-MAN-001:1.1:p3:table-1"
+            ],
+            "mode": "text",
+            "question": "Que signifie MPIO dans ce manuel ?"
+          },
+          "profile": "local",
+          "seconds": 1.786,
+          "execution": "finished",
+          "error": null,
+          "model_calls": 0,
+          "mcp_calls": 0,
+          "photo_sha256": null,
+          "response": {
+            "status": "answered",
+            "answer": "Dans le glossaire, MPIO : Gestion des chemins multiples et basculement selon configuration.",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p3:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 3
+              }
+            ],
+            "claims": [
+              {
+                "text": "Dans le glossaire, MPIO : Gestion des chemins multiples et basculement selon configuration.",
+                "citations": [
+                  "SAN-MAN-001:1.1:p3:table-1"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "score": {
+            "pass": true,
+            "criteria": {
+              "answer_status": true,
+              "expected_facts": true,
+              "expected_sources": true,
+              "structural_coverage": true
+            },
+            "valid_citations": 1,
+            "citations": 1,
+            "covered_claims": 1,
+            "claims": 1
+          },
+          "stages": [
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.622
+            },
+            {
+              "stage": "glossary_lookup",
+              "status": "completed",
+              "seconds": 0.55
+            },
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.607
+            }
+          ],
+          "review": {
+            "verdict": "APPROVED",
+            "issues_found": []
+          },
+          "model_attempts": [],
+          "photo_ocr": null,
+          "cited_excerpts": [
+            {
+              "id": "SAN-MAN-001:1.1:p3:table-1",
+              "document_id": "SAN-MAN-001",
+              "revision": "1.1",
+              "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+              "page": 3,
+              "type": "table",
+              "content": "MPIO | Gestion des chemins multiples et basculement selon configuration"
+            }
+          ]
+        },
+        {
+          "case": {
+            "id": "MPIO",
+            "document_case": "MPIO",
+            "status": "answered",
+            "facts": [
+              "chemins multiples|plusieurs chemins|chemins d.acc[eè]s multiples|multipathing",
+              "basculement|bascul"
+            ],
+            "source_ids": [
+              "SAN-MAN-001:1.1:p3:table-1"
+            ],
+            "mode": "text",
+            "question": "Que signifie MPIO dans ce manuel ?"
+          },
+          "profile": "local",
+          "seconds": 1.807,
+          "execution": "finished",
+          "error": null,
+          "model_calls": 0,
+          "mcp_calls": 0,
+          "photo_sha256": null,
+          "response": {
+            "status": "answered",
+            "answer": "Dans le glossaire, MPIO : Gestion des chemins multiples et basculement selon configuration.",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p3:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 3
+              }
+            ],
+            "claims": [
+              {
+                "text": "Dans le glossaire, MPIO : Gestion des chemins multiples et basculement selon configuration.",
+                "citations": [
+                  "SAN-MAN-001:1.1:p3:table-1"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "score": {
+            "pass": true,
+            "criteria": {
+              "answer_status": true,
+              "expected_facts": true,
+              "expected_sources": true,
+              "structural_coverage": true
+            },
+            "valid_citations": 1,
+            "citations": 1,
+            "covered_claims": 1,
+            "claims": 1
+          },
+          "stages": [
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.611
+            },
+            {
+              "stage": "glossary_lookup",
+              "status": "completed",
+              "seconds": 0.569
+            },
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.62
+            }
+          ],
+          "review": {
+            "verdict": "APPROVED",
+            "issues_found": []
+          },
+          "model_attempts": [],
+          "photo_ocr": null,
+          "cited_excerpts": [
+            {
+              "id": "SAN-MAN-001:1.1:p3:table-1",
+              "document_id": "SAN-MAN-001",
+              "revision": "1.1",
+              "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+              "page": 3,
+              "type": "table",
+              "content": "MPIO | Gestion des chemins multiples et basculement selon configuration"
+            }
+          ]
+        },
+        {
+          "case": {
+            "id": "MPIO",
+            "document_case": "MPIO",
+            "status": "answered",
+            "facts": [
+              "chemins multiples|plusieurs chemins|chemins d.acc[eè]s multiples|multipathing",
+              "basculement|bascul"
+            ],
+            "source_ids": [
+              "SAN-MAN-001:1.1:p3:table-1"
+            ],
+            "mode": "text",
+            "question": "Que signifie MPIO dans ce manuel ?"
+          },
+          "profile": "local",
+          "seconds": 1.841,
+          "execution": "finished",
+          "error": null,
+          "model_calls": 0,
+          "mcp_calls": 0,
+          "photo_sha256": null,
+          "response": {
+            "status": "answered",
+            "answer": "Dans le glossaire, MPIO : Gestion des chemins multiples et basculement selon configuration.",
+            "citations": [
+              {
+                "id": "SAN-MAN-001:1.1:p3:table-1",
+                "document_id": "SAN-MAN-001",
+                "revision": "1.1",
+                "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+                "page": 3
+              }
+            ],
+            "claims": [
+              {
+                "text": "Dans le glossaire, MPIO : Gestion des chemins multiples et basculement selon configuration.",
+                "citations": [
+                  "SAN-MAN-001:1.1:p3:table-1"
+                ]
+              }
+            ],
+            "observations": [],
+            "uncertainties": [],
+            "clarification_question": null
+          },
+          "score": {
+            "pass": true,
+            "criteria": {
+              "answer_status": true,
+              "expected_facts": true,
+              "expected_sources": true,
+              "structural_coverage": true
+            },
+            "valid_citations": 1,
+            "citations": 1,
+            "covered_claims": 1,
+            "claims": 1
+          },
+          "stages": [
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.639
+            },
+            {
+              "stage": "glossary_lookup",
+              "status": "completed",
+              "seconds": 0.583
+            },
+            {
+              "stage": "context",
+              "status": "completed",
+              "seconds": 0.611
+            }
+          ],
+          "review": {
+            "verdict": "APPROVED",
+            "issues_found": []
+          },
+          "model_attempts": [],
+          "photo_ocr": null,
+          "cited_excerpts": [
+            {
+              "id": "SAN-MAN-001:1.1:p3:table-1",
+              "document_id": "SAN-MAN-001",
+              "revision": "1.1",
+              "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+              "page": 3,
+              "type": "table",
+              "content": "MPIO | Gestion des chemins multiples et basculement selon configuration"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

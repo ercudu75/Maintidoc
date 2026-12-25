@@ -1,0 +1,689 @@
+{
+  "started": "2026-11-20T15:37:30+00:00",
+  "scope": "Mac Apple Silicon 16 Go, comparaison fonctionnelle locale, une exécution par cas et modèle, hors entraînement.",
+  "protocol": "Même corpus, demandes et pipeline Phase 2, reranker désactivé et revue active pour chaque réponse factuelle. Les durées des appels incluent le chargement du modèle. Les photos sont des fixtures.",
+  "document_id": "SAN-MAN-001",
+  "revision": "1.1",
+  "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+  "figure_ocr": {
+    "attempted": 5,
+    "transcribed": 5
+  },
+  "cases": [
+    {
+      "model": "qwen3:8b",
+      "case": "vision-AL-01",
+      "question": "Que signifie AL-01 ? Observer aussi les couleurs, sans diagnostiquer la photo.",
+      "elapsed_seconds": 172.86,
+      "retrieval_seconds": 14.04,
+      "calls": [
+        {
+          "stage": "vision",
+          "model": "maintidoc-qwen3-vl:2b",
+          "seconds": 11.43,
+          "images": 1
+        },
+        {
+          "stage": "generation",
+          "model": "qwen3:8b",
+          "seconds": 101.96,
+          "images": 0
+        },
+        {
+          "stage": "review",
+          "model": "qwen3:8b",
+          "seconds": 45.25,
+          "images": 0
+        }
+      ],
+      "answer": {
+        "request_id": "46778f70-6ebc-4122-a51f-493cbfbf685b",
+        "status": "answered",
+        "answer": "AL-01 est une alerte indiquant un chemin FC dégradé. La couleur associée à AL-01 est orange.",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p5:text-5",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p5:image-1",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          }
+        ],
+        "claims": [
+          {
+            "text": "AL-01 est une alerte indiquant un chemin FC dégradé.",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:text-5"
+            ]
+          },
+          {
+            "text": "La couleur associée à AL-01 est orange.",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:image-1"
+            ]
+          }
+        ],
+        "observations": [
+          "Observation visuelle non confirmée : technical_diagram",
+          "Couleurs détectées (à vérifier) : vert, orange, rouge"
+        ],
+        "uncertainties": [],
+        "clarification_question": ""
+      },
+      "support_checks": [
+        {
+          "claim_index": 0,
+          "verdict": "supported",
+          "reason": "S2-L2: \"Chemin FC degrade\" directement confirme que AL-01 indique un chemin FC dégradé. [Contexte cité complet : aucun sous-extrait sélectionné.]",
+          "quotes": [
+            "AL-01\nOrange\nChemin FC degrade\nVerifier DIAG-FC-01 et FIG-02"
+          ],
+          "source_spans": []
+        },
+        {
+          "claim_index": 1,
+          "verdict": "supported",
+          "reason": "S2-L1: \"Orange\" confirme que la couleur associée à AL-01 est orange. [Contexte cité complet : aucun sous-extrait sélectionné.]",
+          "quotes": [
+            "FIG-04 | Voyants de statut (didactiques)\nPanneau de supervision\nRepresentation fictive, codes non universels\nVert                               Orange                           Rouge\nService nominal                    Avertissement                     Defaut critique\nToujours verifier le code alarme, le modele et la documentation constructeur."
+          ],
+          "source_spans": []
+        }
+      ],
+      "used_images": true,
+      "error": null,
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "figure_ocr_origin": "indexed",
+      "expected_status": "answered",
+      "expected_checks_passed": true
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "texte-AL-01",
+      "question": "Que signifie le code AL-01 ?",
+      "elapsed_seconds": 177.28,
+      "retrieval_seconds": 5.57,
+      "calls": [
+        {
+          "stage": "generation",
+          "model": "qwen3:8b",
+          "seconds": 104.43,
+          "images": 0
+        },
+        {
+          "stage": "review",
+          "model": "qwen3:8b",
+          "seconds": 67.15,
+          "images": 0
+        }
+      ],
+      "answer": {
+        "request_id": "393f724b-37b6-4f96-ab07-613aa9cf327f",
+        "status": "answered",
+        "answer": "AL-01 est un code d'alerte qui signifie \"Chemin FC dégradé\". AL-01 est associé à un état orange. La réponse recommandée est de vérifier DIAG-FC-01 et FIG-02.",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p5:table-1",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p5:text-5",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          }
+        ],
+        "claims": [
+          {
+            "text": "AL-01 est un code d'alerte qui signifie \"Chemin FC dégradé\".",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:table-1"
+            ]
+          },
+          {
+            "text": "AL-01 est associé à un état orange.",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:table-1"
+            ]
+          },
+          {
+            "text": "La réponse recommandée est de vérifier DIAG-FC-01 et FIG-02.",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:table-1"
+            ]
+          }
+        ],
+        "observations": [],
+        "uncertainties": [],
+        "clarification_question": ""
+      },
+      "support_checks": [
+        {
+          "claim_index": 0,
+          "verdict": "supported",
+          "reason": "La source S1-L1 indique que \"AL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02\". Cela confirme que AL-01 est un code d'alerte signifiant \"Chemin FC dégradé\". [Contexte cité complet : aucun sous-extrait sélectionné.]",
+          "quotes": [
+            "Code | Etat | Signification pour le simulateur | Reponse documentaire\nAL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02"
+          ],
+          "source_spans": []
+        },
+        {
+          "claim_index": 1,
+          "verdict": "supported",
+          "reason": "La source S1-L1 indique que \"AL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02\". Cela confirme que AL-01 est associé à un état orange. [Contexte cité complet : aucun sous-extrait sélectionné.]",
+          "quotes": [
+            "Code | Etat | Signification pour le simulateur | Reponse documentaire\nAL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02"
+          ],
+          "source_spans": []
+        },
+        {
+          "claim_index": 2,
+          "verdict": "supported",
+          "reason": "La source S1-L1 indique que \"AL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02\". Cela confirme que la réponse recommandée est de vérifier DIAG-FC-01 et FIG-02. [Contexte cité complet : aucun sous-extrait sélectionné.]",
+          "quotes": [
+            "Code | Etat | Signification pour le simulateur | Reponse documentaire\nAL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02"
+          ],
+          "source_spans": []
+        }
+      ],
+      "used_images": false,
+      "error": null,
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "figure_ocr_origin": null,
+      "expected_status": "answered",
+      "expected_checks_passed": true
+    },
+    {
+      "model": "qwen3:8b",
+      "case": "photo-hors-sujet",
+      "question": "Quelle est la cause de panne sur cette photo ?",
+      "elapsed_seconds": 18.78,
+      "retrieval_seconds": 7.87,
+      "calls": [
+        {
+          "stage": "vision",
+          "model": "maintidoc-qwen3-vl:2b",
+          "seconds": 10.76,
+          "images": 1
+        }
+      ],
+      "answer": {
+        "request_id": "79f0eb06-1b44-40f8-af9b-3d16e39f90b4",
+        "status": "needs_clarification",
+        "answer": "La photo n'est pas reconnue comme une vue ou un schéma SAN exploitable.",
+        "citations": [],
+        "claims": [],
+        "observations": [],
+        "uncertainties": [
+          "photo_not_relevant"
+        ],
+        "clarification_question": "Pouvez-vous fournir une photo lisible du panneau et son code d'alarme ?"
+      },
+      "support_checks": [],
+      "used_images": false,
+      "error": null,
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "figure_ocr_origin": "indexed",
+      "expected_status": "needs_clarification",
+      "expected_checks_passed": true
+    },
+    {
+      "model": "qwen3:4b",
+      "case": "vision-AL-01",
+      "question": "Que signifie AL-01 ? Observer aussi les couleurs, sans diagnostiquer la photo.",
+      "elapsed_seconds": 88.17,
+      "retrieval_seconds": 6.04,
+      "calls": [
+        {
+          "stage": "vision",
+          "model": "maintidoc-qwen3-vl:2b",
+          "seconds": 10.11,
+          "images": 1
+        },
+        {
+          "stage": "generation",
+          "model": "qwen3:4b",
+          "seconds": 47.99,
+          "images": 0
+        },
+        {
+          "stage": "review",
+          "model": "qwen3:4b",
+          "seconds": 23.92,
+          "images": 0
+        }
+      ],
+      "answer": {
+        "request_id": "18540d7f-b48b-4f51-8808-50666c55f690",
+        "status": "answered",
+        "answer": "AL-01 signifie \"Chemin FC degrade\"",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p5:table-1",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p5:text-5",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          }
+        ],
+        "claims": [
+          {
+            "text": "AL-01 signifie \"Chemin FC degrade\"",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:table-1",
+              "SAN-MAN-001:1.1:p5:text-5"
+            ]
+          }
+        ],
+        "observations": [
+          "Observation visuelle non confirmée : technical_diagram",
+          "Couleurs détectées (à vérifier) : vert, orange, rouge"
+        ],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "support_checks": [
+        {
+          "claim_index": 0,
+          "verdict": "supported",
+          "reason": "La source S1-L1 (AL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02) est clairement identifiée dans le tableau de la page 5. L'affirmation 'AL-01 signifie \"Chemin FC degrade\"' est directement confirmée par ce tableau sans ambiguïté.",
+          "quotes": [
+            "AL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02"
+          ],
+          "source_spans": [
+            "S1-L1"
+          ]
+        }
+      ],
+      "used_images": true,
+      "error": null,
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "figure_ocr_origin": "indexed",
+      "expected_status": "answered",
+      "expected_checks_passed": true
+    },
+    {
+      "model": "qwen3:4b",
+      "case": "texte-AL-01",
+      "question": "Que signifie le code AL-01 ?",
+      "elapsed_seconds": 92.62,
+      "retrieval_seconds": 5.01,
+      "calls": [
+        {
+          "stage": "generation",
+          "model": "qwen3:4b",
+          "seconds": 54.4,
+          "images": 0
+        },
+        {
+          "stage": "review",
+          "model": "qwen3:4b",
+          "seconds": 33.14,
+          "images": 0
+        }
+      ],
+      "answer": {
+        "request_id": "fc11ebc9-5081-40ab-a6e1-f3774dbca9be",
+        "status": "answered",
+        "answer": "AL-01 signifie \"Chemin FC degrade\" AL-01 est en état Orange",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p5:table-1",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p5:text-5",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          }
+        ],
+        "claims": [
+          {
+            "text": "AL-01 signifie \"Chemin FC degrade\"",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:table-1",
+              "SAN-MAN-001:1.1:p5:text-5"
+            ]
+          },
+          {
+            "text": "AL-01 est en état Orange",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:table-1",
+              "SAN-MAN-001:1.1:p5:text-5"
+            ]
+          }
+        ],
+        "observations": [],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "support_checks": [
+        {
+          "claim_index": 0,
+          "verdict": "supported",
+          "reason": "La source S1-L1 indique que AL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02, ce qui correspond exactement à l'affirmation 'AL-01 signifie \"Chemin FC degrade\"'.",
+          "quotes": [
+            "AL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02"
+          ],
+          "source_spans": [
+            "S1-L1"
+          ]
+        },
+        {
+          "claim_index": 1,
+          "verdict": "supported",
+          "reason": "La source S3-L1 indique que 'Orange' est l'état associé à AL-01, ce qui correspond à l'affirmation 'AL-01 est en état Orange'.",
+          "quotes": [
+            "Orange"
+          ],
+          "source_spans": [
+            "S3-L1"
+          ]
+        }
+      ],
+      "used_images": false,
+      "error": null,
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "figure_ocr_origin": null,
+      "expected_status": "answered",
+      "expected_checks_passed": true
+    },
+    {
+      "model": "qwen3:4b",
+      "case": "photo-hors-sujet",
+      "question": "Quelle est la cause de panne sur cette photo ?",
+      "elapsed_seconds": 19.23,
+      "retrieval_seconds": 6.59,
+      "calls": [
+        {
+          "stage": "vision",
+          "model": "maintidoc-qwen3-vl:2b",
+          "seconds": 12.55,
+          "images": 1
+        }
+      ],
+      "answer": {
+        "request_id": "4a16ad28-de51-4ccd-a2f4-3c70cfca5b45",
+        "status": "needs_clarification",
+        "answer": "La photo n'est pas reconnue comme une vue ou un schéma SAN exploitable.",
+        "citations": [],
+        "claims": [],
+        "observations": [],
+        "uncertainties": [
+          "photo_not_relevant"
+        ],
+        "clarification_question": "Pouvez-vous fournir une photo lisible du panneau et son code d'alarme ?"
+      },
+      "support_checks": [],
+      "used_images": false,
+      "error": null,
+      "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+      "figure_ocr_origin": "indexed",
+      "expected_status": "needs_clarification",
+      "expected_checks_passed": true
+    },
+    {
+      "model": "qwen3:1.7b",
+      "case": "vision-AL-01",
+      "question": "Que signifie AL-01 ? Observer aussi les couleurs, sans diagnostiquer la photo.",
+      "elapsed_seconds": 84.3,
+      "retrieval_seconds": 12.63,
+      "calls": [
+        {
+          "stage": "vision",
+          "model": "maintidoc-qwen3-vl:2b",
+          "seconds": 10.99,
+          "images": 1
+        },
+        {
+          "stage": "generation",
+          "model": "qwen3:1.7b",
+          "seconds": 46.27,
+          "images": 0
+        },
+        {
+          "stage": "review",
+          "model": "qwen3:1.7b",
+          "seconds": 14.28,
+          "images": 0
+        }
+      ],
+      "answer": {
+        "request_id": "2fb2c0cd-d512-452b-80dd-087670b82502",
+        "status": "answered",
+        "answer": "AL-01 est une alerte de type 'Alerte' sur le fabric A. AL-01 est représenté par un voyant orange. La signification de AL-01 est de signaler un dégradation du chemin FC.",
+        "citations": [
+          {
+            "id": "SAN-MAN-001:1.1:p5:text-10",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p5:table-1",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p7:table-3",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 7
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p5:text-11",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p5:text-6",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 5
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p3:text-13",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 3
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p4:text-13",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 4
+          },
+          {
+            "id": "SAN-MAN-001:1.1:p9:table-1",
+            "document_id": "SAN-MAN-001",
+            "revision": "1.1",
+            "build_id": "cd52d447-af2c-44cd-ad04-b703ffacc99d",
+            "page": 9
+          }
+        ],
+        "claims": [
+          {
+            "text": "AL-01 est une alerte de type 'Alerte' sur le fabric A.",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:text-10"
+            ]
+          },
+          {
+            "text": "AL-01 est représenté par un voyant orange.",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:text-10"
+            ]
+          },
+          {
+            "text": "La signification de AL-01 est de signaler un dégradation du chemin FC.",
+            "citations": [
+              "SAN-MAN-001:1.1:p5:text-11"
+            ]
+          }
+        ],
+        "observations": [
+          "Observation visuelle non confirmée : technical_diagram",
+          "Couleurs détectées (à vérifier) : vert, orange, rouge"
+        ],
+        "uncertainties": [],
+        "clarification_question": null
+      },
+      "support_checks": [
+        {
+          "claim_index": 0,
+          "verdict": "supported",
+          "reason": "La phrase 'AL-01 est une alerte de type 'Alerte' sur le fabric A' est soutenue par la citation S0-L1, qui est directement mentionnée dans le document. [Contexte cité complet : aucun sous-extrait sélectionné.]",
+          "quotes": [
+            "Interpretation d une photographie"
+          ],
+          "source_spans": []
+        },
+        {
+          "claim_index": 1,
+          "verdict": "supported",
+          "reason": "La phrase 'AL-01 est représenté par un voyant orange' est soutenue par la citation S0-L1, qui indique explicitement que le voyant est orange. [Contexte cité complet : aucun sous-extrait sélectionné.]",
+          "quotes": [
+            "Interpretation d une photographie"
+          ],
+          "source_spans": []
+        },
+        {
+          "claim_index": 2,
+          "verdict": "supported",
+          "reason": "La phrase 'La signification de AL-01 est de signaler un dégradation du chemin FC' est soutenue par la citation S1-L1, qui explique clairement la signification du voyant. [Contexte cité complet : aucun sous-extrait sélectionné.]",
+          "quotes": [
+            "Exemple de question : « Le voyant orange est allume : quelle est la cause ? » Une photographie du voyant"
+          ],
+          "source_spans": []
+        }
+      ],
+      "used_images": true,
+      "error": null,
+      "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+      "figure_ocr_origin": "indexed",
+      "expected_status": "answered",
+      "expected_checks_passed": true
+    },
+    {
+      "model": "qwen3:1.7b",
+      "case": "texte-AL-01",
+      "question": "Que signifie le code AL-01 ?",
+      "elapsed_seconds": 106.04,
+      "retrieval_seconds": 5.19,
+      "calls": [
+        {
+          "stage": "generation",
+          "model": "qwen3:1.7b",
+          "seconds": 47.77,
+          "images": 0
+        },
+        {
+          "stage": "review",
+          "model": "qwen3:1.7b",
+          "seconds": 53.01,
+          "images": 0
+        }
+      ],
+      "answer": {
+        "request_id": "34b99945-29a8-4099-9edb-05830ea4431c",
+        "status": "error",
+        "answer": "La réponse du modèle n’a pas passé les contrôles de structure ou de preuve.",
+        "citations": [],
+        "claims": [],
+        "observations": [],
+        "uncertainties": [
+          "1 validation error for SupportReview\n  Invalid JSON: EOF while parsing a string at line 66 column 34 [type=json_invalid, input_value='{\\n  \"checks\": [\\n    {\\...on\": \"La claim_inde"
+        ],
+        "clarification_question": null
+      },
+      "support_checks": [],
+      "used_images": false,
+      "error": "1 validation error for SupportReview\n  Invalid JSON: EOF while parsing a string at line 66 column 34 [type=json_invalid, input_value='{\\n  \"checks\": [\\n    {\\...on\": \"La claim_index 12', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid",
+      "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+      "figure_ocr_origin": null,
+      "expected_status": "answered",
+      "expected_checks_passed": false
+    },
+    {
+      "model": "qwen3:1.7b",
+      "case": "photo-hors-sujet",
+      "question": "Quelle est la cause de panne sur cette photo ?",
+      "elapsed_seconds": 20.0,
+      "retrieval_seconds": 7.03,
+      "calls": [
+        {
+          "stage": "vision",
+          "model": "maintidoc-qwen3-vl:2b",
+          "seconds": 12.88,
+          "images": 1
+        }
+      ],
+      "answer": {
+        "request_id": "f231175a-b23f-4cbb-9a7a-4fc07e119a8b",
+        "status": "needs_clarification",
+        "answer": "La photo n'est pas reconnue comme une vue ou un schéma SAN exploitable.",
+        "citations": [],
+        "claims": [],
+        "observations": [],
+        "uncertainties": [
+          "photo_not_relevant"
+        ],
+        "clarification_question": "Pouvez-vous fournir une photo lisible du panneau et son code d'alarme ?"
+      },
+      "support_checks": [],
+      "used_images": false,
+      "error": null,
+      "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+      "figure_ocr_origin": "indexed",
+      "expected_status": "needs_clarification",
+      "expected_checks_passed": true
+    }
+  ],
+  "citation_review": {
+    "scope": "Relecture des citations de ces réponses par l’agent, sans revue humaine indépendante.",
+    "qwen3:8b / texte-AL-01": "Signification, état orange et renvois documentaires appuyés par le tableau de la page 5.",
+    "qwen3:8b / vision-AL-01": "Signification correctement appuyée. La couleur orange est correcte selon le tableau, mais la figure citée seule ne relie pas cette couleur au code AL-01. La revue du modèle a accepté cette citation trop générale.",
+    "qwen3:4b / texte-AL-01": "Signification et état orange appuyés par le tableau et le texte de la page 5.",
+    "qwen3:4b / vision-AL-01": "Signification appuyée par le tableau et le texte de la page 5. Couleurs présentées séparément comme observations non confirmées.",
+    "qwen3:1.7b / texte-AL-01": "La revue a retourné un JSON incomplet. MaintiDoc a rejeté la réponse et toutes ses citations.",
+    "qwen3:1.7b / vision-AL-01": "La réponse a attribué AL-01 au fabric A sans preuve. Le passage cité est seulement le titre « Interpretation d une photographie ». Le contrôle automatique a accepté cette affirmation. Le tableau de la page 5 donne le sens générique du code."
+  },
+  "additional_runs": {
+    "qwen3:1.7b": {
+      "started": "2026-11-20T15:57:18+00:00",
+      "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+    }
+  }
+}

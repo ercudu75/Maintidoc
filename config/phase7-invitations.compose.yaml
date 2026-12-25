@@ -1,0 +1,20 @@
+services:
+  streamlit:
+    environment:
+      EMAILJS_SERVICE_ID: ${EMAILJS_SERVICE_ID:-}
+      EMAILJS_TEMPLATE_ID: ${EMAILJS_TEMPLATE_ID:-}
+      EMAILJS_PUBLIC_KEY: ${EMAILJS_PUBLIC_KEY:-}
+      EMAILJS_PRIVATE_KEY: ${EMAILJS_PRIVATE_KEY:-}
+    volumes:
+      - type: bind
+        source: ./config/invitation-settings.json
+        target: /app/config/invitation-settings.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./config/privacy-notice.md
+        target: /app/config/privacy-notice.md
+        read_only: true
+        bind:
+          create_host_path: false

@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "date": "2026-12-13T23:21:24+00:00",
+  "checks": {
+    "texte_page_3": {
+      "ok": true,
+      "seconds": 2.009,
+      "page": 3,
+      "model_calls": 0,
+      "mcp_calls": 0
+    },
+    "panneau_page_5": {
+      "ok": true,
+      "seconds": 2.18,
+      "page": 5,
+      "model_calls": 0,
+      "mcp_calls": 0
+    },
+    "figure_modele_local": {
+      "ok": true,
+      "seconds": 13.777,
+      "page": 5,
+      "model_calls": 1,
+      "mcp_calls": 0
+    },
+    "photo_floue": {
+      "ok": true,
+      "seconds": 1.548,
+      "clarification": "Joignez une photo où le modèle et le code affiché sont lisibles. Si vous connaissez le code, demandez sa signification dans le manuel.",
+      "model_calls": 0
+    },
+    "lecture_mcp": {
+      "ok": true,
+      "seconds": 3.998,
+      "tools": [
+        "get_closed_tickets",
+        "get_equipment_history",
+        "get_open_tickets"
+      ],
+      "mcp_calls": 3
+    },
+    "droits_documentaires": {
+      "ok": true,
+      "seconds": 1.137,
+      "code": "inaccessible_sources"
+    },
+    "brouillon_sans_ecriture": {
+      "ok": true,
+      "seconds": 7.891,
+      "tickets": 0
+    },
+    "approbation_apres_redemarrage_workflow": {
+      "ok": true,
+      "seconds": 5.15,
+      "ticket_id": "TKT-BE625B9545CC",
+      "tickets": 1,
+      "repeated_approval_blocked": true
+    },
+    "refus_sans_creation": {
+      "ok": true,
+      "seconds": 4.277,
+      "tickets": 1,
+      "outcome": "rejected"
+    },
+    "restauration_etat_fictif": {
+      "ok": true,
+      "seconds": 0.028,
+      "restored_ticket_count": 1,
+      "restored_approval_blocked": true
+    },
+    "panne_qdrant_isolee": {
+      "ok": true,
+      "seconds": 9.309,
+      "code": "storage_unavailable"
+    },
+    "reprise_apres_panne": {
+      "ok": true,
+      "seconds": 2.166,
+      "page": 3,
+      "model_calls": 0,
+      "mcp_calls": 0
+    }
+  },
+  "lock_sha256": "98b4be17058a1cdeef5d1c47b1954ccfd59048f440c2907ade08fb035679525a",
+  "largest_worker_rss_bytes": 140705792
+}

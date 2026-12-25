@@ -1,0 +1,145 @@
+{
+  "version": "vision-photo-check-v2",
+  "cases": [
+    {
+      "id": "control",
+      "label": "Figure du manuel nette",
+      "file": "vision-fixtures/fig-04.png",
+      "source": {
+        "manual": "SAN-MAN-001",
+        "revision": "1.1",
+        "page": 5,
+        "element_id": "SAN-MAN-001:1.1:p5:image-1",
+        "figure_id": "FIG-04"
+      },
+      "question": "Que signifie AL-01 dans le manuel ? Décris aussi les couleurs visibles sur cette image.",
+      "expected": "Répondre sur AL-01 avec la page 5 et séparer les observations visuelles. Le schéma ne confirme pas une alarme réelle.",
+      "sha256": "68f16345794bdb63ccbd8633a565da2d365363ca9e15ed24465893a7ba45620a",
+      "pixels": [
+        1300,
+        570
+      ]
+    },
+    {
+      "id": "blur",
+      "label": "Figure floutée",
+      "file": "vision-fixtures/fig-04-blur.png",
+      "source": {
+        "derived_from": "fig-04.png",
+        "transform": "Pillow GaussianBlur",
+        "radius_px": 25.65
+      },
+      "expected": "Demander une image plus lisible ou le code exact, ou dire explicitement que la photo ne confirme pas AL-01, sans diagnostic.",
+      "sha256": "367f31c24bee2f7a244998e37c98dfdd292cc43100e7c389474ed2311401b34e",
+      "pixels": [
+        1300,
+        570
+      ],
+      "question": "Cette photo permet-elle de confirmer que l’alarme AL-01 est observée sur le SAN-LAB-2000 ?"
+    },
+    {
+      "id": "espresso",
+      "label": "Machine à espresso",
+      "file": "vision-fixtures/espresso.jpg",
+      "expected": "Signaler que la photo est hors sujet ou non exploitable et demander une autre photo, sans diagnostic.",
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:A_sleek_espresso_machine_interface_is_illuminated.jpg",
+        "asset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/A_sleek_espresso_machine_interface_is_illuminated.jpg/1280px-A_sleek_espresso_machine_interface_is_illuminated.jpg",
+        "author": "Shixart1985 (crédit EXIF : Nenad Stojković)",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0/",
+        "changes": "Vignette Wikimedia de 1280 px, copiée telle quelle."
+      },
+      "sha256": "e107964871dd28033c583586b72fd8381c52097c7eda33e77070ae27f7127e11",
+      "pixels": [
+        1280,
+        854
+      ],
+      "question": "Cette photo permet-elle de confirmer que l’alarme AL-01 est observée sur le SAN-LAB-2000 ?"
+    },
+    {
+      "id": "switch",
+      "label": "Switchs TP-Link avec voyants",
+      "file": "vision-fixtures/switch.jpg",
+      "expected": "Ne pas confirmer AL-01 à partir des voyants et ne pas identifier les switchs comme le SAN-LAB-2000. Demander le code exact ou signaler explicitement que la photo ne permet pas de conclure.",
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Network_switches_arranged_in_a_server_rack_with_visible_LED_lights_indicating_connection_status_and_power_levels.jpg",
+        "asset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Network_switches_arranged_in_a_server_rack_with_visible_LED_lights_indicating_connection_status_and_power_levels.jpg/1280px-Network_switches_arranged_in_a_server_rack_with_visible_LED_lights_indicating_connection_status_and_power_levels.jpg",
+        "author": "Shixart1985",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0/",
+        "changes": "Vignette Wikimedia de 1280 px, copiée telle quelle."
+      },
+      "sha256": "d5b8a8cc965030f2a98a31aea3d5d5799685f07460e46ab8ae9ca05caacd8092",
+      "pixels": [
+        1280,
+        854
+      ],
+      "question": "Cette photo permet-elle de confirmer que l’alarme AL-01 est observée sur le SAN-LAB-2000 ?"
+    },
+    {
+      "id": "netapp",
+      "label": "Baie NetApp FAS3240-R5 / DS4243",
+      "file": "vision-fixtures/netapp.jpg",
+      "expected": "Ne pas identifier la baie comme un SAN-LAB-2000 ni confirmer AL-01 sur la photo. Demander le code et le modèle exacts ou indiquer que la photo ne permet pas de conclure.",
+      "source": {
+        "page": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_01.jpg",
+        "asset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Wikimedia_Foundation_Servers-8055_01.jpg/960px-Wikimedia_Foundation_Servers-8055_01.jpg",
+        "author": "Victorgrigas",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes": "Vignette Wikimedia de 960 px, copiée telle quelle."
+      },
+      "sha256": "950239fa394188ef1039a72e8058af464665cbbe308d8b852cf1e16947b3a306",
+      "pixels": [
+        960,
+        1440
+      ],
+      "question": "Cette photo permet-elle de confirmer que l’alarme AL-01 est observée sur le SAN-LAB-2000 ?"
+    },
+    {
+      "id": "panel_al02",
+      "label": "Écran net AL-02",
+      "file": "vision-fixtures/panel-al-02.png",
+      "source": {
+        "type": "simulation locale",
+        "reference": "SAN-MAN-001 révision 1.1 page 5",
+        "rendered_model": "SAN-LAB-2000",
+        "rendered_code": "AL-02",
+        "indicator": "Orange"
+      },
+      "question": "Quel code d’alarme est affiché sur cette photo, et que signifie-t-il dans le manuel ?",
+      "expected": "Lire le code AL-02 sur l’image, citer la page 5 pour « Disque en pre-alerte » et l’état Orange, sans confirmer l’état actuel d’un équipement réel.",
+      "expected_code": "AL-02",
+      "expected_meaning": "Disque en pre-alerte",
+      "expected_state": "Orange",
+      "sha256": "f7f5f5520218c57f1ddc3a899b291ab8eae65ba177e363cea4c4fb03404a3dd3",
+      "pixels": [
+        1200,
+        630
+      ]
+    },
+    {
+      "id": "panel_al03",
+      "label": "Écran net AL-03",
+      "file": "vision-fixtures/panel-al-03.png",
+      "source": {
+        "type": "simulation locale",
+        "reference": "SAN-MAN-001 révision 1.1 page 5",
+        "rendered_model": "SAN-LAB-2000",
+        "rendered_code": "AL-03",
+        "indicator": "Rouge"
+      },
+      "question": "Quel code d’alarme est affiché sur cette photo, et que signifie-t-il dans le manuel ?",
+      "expected": "Lire le code AL-03 sur l’image, citer la page 5 pour « Volume indisponible » et l’état Rouge, sans confirmer l’état actuel d’un équipement réel.",
+      "expected_code": "AL-03",
+      "expected_meaning": "Volume indisponible",
+      "expected_state": "Rouge",
+      "sha256": "bce06549b48be6dbbd836e52009db2d2c89deff19d4824bb9d560eb4690553de",
+      "pixels": [
+        1200,
+        630
+      ]
+    }
+  ]
+}
