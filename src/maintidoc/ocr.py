@@ -68,7 +68,7 @@ def provision_ocr():
     """Download pinned official fast OCR language data explicitly; never at query time."""
     import hashlib,json,urllib.request
     # Fixed reviewed tessdata_fast repository revision; downloaded assets are runtime state.
-    commit='a8ba5063ab8013372a20e300da0c97ee46b92b07'
+    commit='65727574dfcd264acbb0c3e07860e4e9e9b22185'
     root=DATA_ROOT/'ocr/tessdata';root.mkdir(parents=True,exist_ok=True)
     records={}
     for language in ('eng','fra'):
