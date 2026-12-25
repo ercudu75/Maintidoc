@@ -55,7 +55,7 @@ HF_HUB_CACHE="$PWD/data/container-model-cache" uv run --locked --all-extras main
 uv run --locked --all-extras maintidoc provision-audio
 ```
 
-This is the longest step. The app and the container share the search models in `data/container-model-cache`. The app never downloads a model by itself.
+This is the longest step. The app and the container share the search models in `data/container-model-cache`. The app never downloads a model by itself. The `provision` command also records your installed Ollama models in `config/generation-models.json`, so Git may show that file as modified.
 
 **3. Start Qdrant and index the manual**
 
@@ -96,7 +96,7 @@ Open <http://127.0.0.1:18501>. The container has its own accounts, tickets and c
 To use local voice messages in the container, download the audio models into its volume:
 
 ```bash
-docker compose --profile web exec -e HF_HUB_OFFLINE=0 streamlit /app/.venv/bin/python -m maintidoc.cli provision-audio
+docker compose --profile web exec -e HF_HUB_OFFLINE=0 -e HF_HOME=/tmp/hf streamlit /app/.venv/bin/python -m maintidoc.cli provision-audio
 ```
 
 | Action | Command |
@@ -161,7 +161,7 @@ Then open <https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024>.
 uv run --locked --all-extras python -m pytest -q
 ```
 
-Two tests need a real Qdrant server and are skipped by default. To include them:
+The full suite takes several minutes. Complete step 2 first, because one test needs the OCR language files. Tests that need a real Qdrant server are skipped by default. To include them:
 
 ```bash
 MAINTIDOC_TEST_QDRANT_URL=http://127.0.0.1:6333 uv run --locked --all-extras python -m pytest -q
